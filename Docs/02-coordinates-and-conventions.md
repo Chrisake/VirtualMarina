@@ -92,4 +92,4 @@ You can check a layout before loading it:
 IReadOnlyList<string> problems = layout.Validate();
 ```
 
-Messages (in `Errors`, in `BatchUpdateResult.Failures`, in exception text) come from the resource files, so they are in the [current UI culture](15-localization.md), and counts are worded for the number ("1 berth", "3 berths"). Do not parse them; the kind of exception and the ids you passed in are the stable part.
+Messages (in `Errors`, in `BatchUpdateResult.Failures`, in exception text) come from the resource files, so they are in the [current language](15-localization.md), and counts are worded for the number ("1 berth", "3 berths"). Do not parse them; the kind of exception and the ids you passed in are the stable part.

@@ -61,7 +61,7 @@ public sealed partial class MarinaDesigner
     {
         ArgumentNullException.ThrowIfNull(pierId);
         ArgumentException.ThrowIfNullOrWhiteSpace(newPierId);
-        var before = Marina.GetPier(pierId)?.Id ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var before = Marina.GetPier(pierId)?.Id ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
 
         using (BeginUpdate())
         using (var step = BeginStep(Strings.Format(Strings.UndoChangePierId, before, newPierId.Trim())))
@@ -123,7 +123,7 @@ public sealed partial class MarinaDesigner
     public IReadOnlyList<(string From, string To)> RenumberBerths(string pierId, string? pattern)
     {
         ArgumentNullException.ThrowIfNull(pierId);
-        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
 
         // Asked for outright, this puts every numbered berth right, including ones still carrying a prefix from an
         // id the pier had long ago. Only a berth named without a number on the end is taken to be named by hand.
@@ -150,7 +150,7 @@ public sealed partial class MarinaDesigner
     public string DefaultBerthPattern(string pierId)
     {
         ArgumentNullException.ThrowIfNull(pierId);
-        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
         return pier.BerthingSides is PierSides.Left or PierSides.Right ? "{pier}-{number}" : "{pier}-{side}{number}";
     }
 
@@ -184,7 +184,7 @@ public sealed partial class MarinaDesigner
     public BerthNamePlan PlanBerthNames(string pierId, string? pattern)
     {
         ArgumentNullException.ThrowIfNull(pierId);
-        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
         var wanted = string.IsNullOrWhiteSpace(pattern) ? DefaultBerthPattern(pier.Id) : pattern.Trim();
         return Naming.PlanFromScratch(pier, wanted, _berthNaming with { Pattern = wanted });
     }
@@ -202,8 +202,8 @@ public sealed partial class MarinaDesigner
     public IReadOnlyList<(string From, string To)> ApplyBerthNames(BerthNamePlan plan)
     {
         ArgumentNullException.ThrowIfNull(plan);
-        if (!plan.IsClear) throw new InvalidOperationException($"The names {string.Join(", ", plan.Clashes)} are already taken.");
-        if (Marina.GetPier(plan.PierId) is null) throw new InvalidOperationException($"Pier '{plan.PierId}' does not exist.");
+        if (!plan.IsClear) throw new InvalidOperationException(Strings.Format(Strings.ErrorNamesTaken, string.Join(", ", plan.Clashes)));
+        if (Marina.GetPier(plan.PierId) is null) throw new InvalidOperationException(Strings.Format(Strings.ErrorPierNotFound, plan.PierId));
 
         var moving = plan.Renames.Where(rename => !string.Equals(rename.From, rename.To, StringComparison.Ordinal)).ToArray();
         if (moving.Length == 0) return Array.Empty<(string, string)>();
@@ -232,7 +232,7 @@ public sealed partial class MarinaDesigner
     public Berth RenameBerth(string berthId, string newBerthId)
     {
         ArgumentNullException.ThrowIfNull(berthId);
-        var before = Marina.GetBerth(berthId)?.Id ?? throw new KeyNotFoundException($"Berth '{berthId}' does not exist.");
+        var before = Marina.GetBerth(berthId)?.Id ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorBerthNotFound, berthId));
         var renamed = Marina.RenameBerth(before, newBerthId);
         if (!string.Equals(before, renamed.Id, StringComparison.Ordinal))
         {
@@ -259,7 +259,7 @@ public sealed partial class MarinaDesigner
     {
         ArgumentNullException.ThrowIfNull(pierId);
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        var existing = Marina.GetPier(pierId) ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var existing = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
         name = name.Trim();
         if (string.Equals(existing.Name, name, StringComparison.Ordinal)) return existing;
 
@@ -333,7 +333,7 @@ public sealed partial class MarinaDesigner
         if (args.Cancel || args.Pier is not { } target || string.IsNullOrEmpty(pattern)) return null;
 
         var plan = PlanBerthNames(target.Id, pattern);
-        if (!plan.IsClear) return new InvalidOperationException($"The names {string.Join(", ", plan.Clashes)} are already taken.");
+        if (!plan.IsClear) return new InvalidOperationException(Strings.Format(Strings.ErrorNamesTaken, string.Join(", ", plan.Clashes)));
         ApplyBerthNames(plan);
         return null;
     }

@@ -56,7 +56,7 @@ public static class ReferenceImageLoader
     public static ReferenceImage FromBytes(byte[] encodedData, string contentType = PngType)
     {
         ArgumentNullException.ThrowIfNull(encodedData);
-        if (encodedData.Length == 0) throw new ArgumentException("The image data is empty.", nameof(encodedData));
+        if (encodedData.Length == 0) throw new ArgumentException(Strings.ImageDataEmpty, nameof(encodedData));
 
         using var stream = new MemoryStream(encodedData, writable: false);
         using var source = Image.FromStream(stream);

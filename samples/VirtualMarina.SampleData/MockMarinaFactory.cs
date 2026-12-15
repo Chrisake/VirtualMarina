@@ -2,6 +2,7 @@
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Core.Mathematics;
+using VirtualMarina.SampleData.Resources;
 
 namespace VirtualMarina.SampleData;
 
@@ -64,20 +65,20 @@ public static class MockMarinaFactory
         Berth PopulateExtra(Berth berth, BoatType[] preferred) => WithRandomOccupancy(berth, extraRng, preferred, now);
         Berth Stored(Berth berth, BoatType[] preferred) => PopulateExtra(berth, preferred) with
         {
-            Metadata = new Dictionary<string, string> { ["Kind"] = "Dry storage", ["Power"] = "16A", ["DailyRate"] = $"{Math.Round(berth.Length * 2.0, 0)} EUR" },
+            Metadata = new Dictionary<string, string> { ["Kind"] = Strings.KindDryStorage, ["Power"] = "16A", ["DailyRate"] = $"{Math.Round(berth.Length * 2.0, 0)} EUR" },
         };
 
         const float quayEdge = -6f;
         const float quayHeight = 1.0f;
-        var layout = new MarinaLayoutBuilder("VirtualMarina Test Harbor")
+        var layout = new MarinaLayoutBuilder(Strings.MarinaName)
             .AddLandArea(new LandArea("quay", new[] { new Vector2(-130f, -32f), new Vector2(150f, -32f), new Vector2(150f, quayEdge), new Vector2(-130f, quayEdge) }, quayHeight)
             {
-                Name = "Main quay",
+                Name = Strings.MainQuay,
             })
             // Boatyard south-west of the quay: hard standing with two rows of land berths, bows facing the lane between them.
             .AddLandArea(new LandArea(BoatyardId, new[] { new Vector2(-130f, -32f), new Vector2(-44f, -32f), new Vector2(-60f, -74f), new Vector2(-130f, -74f) }, quayHeight)
             {
-                Name = "Boatyard",
+                Name = Strings.Boatyard,
             }, yard => yard
                 .AddBerths("Y-A", new Vector2(-122f, -40f), rowHeadingDegrees: 90f, count: 9, berthWidth: 5.5f, berthLength: 12f,
                     (_, s) => Stored(s, mixed), gap: 0.8f, boatHeadingDegrees: 180f)
@@ -86,7 +87,7 @@ public static class MockMarinaFactory
             // East mole: a tapered spit with a maintenance row; pier E runs along its west edge.
             .AddLandArea(new LandArea(EastMoleId, new[] { new Vector2(112f, quayEdge), new Vector2(150f, quayEdge), new Vector2(150f, 38f), new Vector2(138f, 50f), new Vector2(112f, 50f) }, quayHeight)
             {
-                Name = "East mole (maintenance)",
+                Name = Strings.EastMole,
             }, mole => mole
                 .AddBerths("M-", new Vector2(137f, 2f), rowHeadingDegrees: 0f, count: 5, berthWidth: 6.5f, berthLength: 16f,
                     (_, s) => Stored(s, cats), gap: 1f, boatHeadingDegrees: 270f))
@@ -94,7 +95,7 @@ public static class MockMarinaFactory
             // a real application would store them with the land area (the designer generates them once, when the lawn is drawn).
             .AddLandArea(new LandArea("lawn", LawnOutline, 1.15f, LandKind.Grass)
             {
-                Name = "Park",
+                Name = Strings.Park,
                 Trees = LandArea.GenerateTrees(LawnOutline, treesPer1000SquareMeters: 12f, new Random(seed + 101)),
             })
             .AddLandArea(new LandArea("breakwater-north", Band(new[]
@@ -106,28 +107,28 @@ public static class MockMarinaFactory
                 new Vector2(-134f, -8f), new Vector2(-137f, 25f), new Vector2(-131f, 52f), new Vector2(-116f, 68f),
             }, 9f), 2.2f, LandKind.Breakwater))
             // Single-sided piers: berths, mooring points and fenders only on the water side.
-            .AddPier(new Pier("E", "Pier E (along the mole)", new Vector2(110.75f, quayEdge), 0f, 50f, 2.5f, PierType.FloatingConcrete)
+            .AddPier(new Pier("E", Strings.PierE, new Vector2(110.75f, quayEdge), 0f, 50f, 2.5f, PierType.FloatingConcrete)
             {
                 BerthingSides = PierSides.Right,
                 Services = PierServices.PowerAndWater,   // pedestals beside the berths
             }, pier => pier
                 .AddBerths(PierSide.Right, 9, 5f, 10f, (_, s) => PopulateExtra(s, small), gap: 0.4f, dividers: DividerType.SinglePile))
-            .AddPier(new Pier("W", "Pier W (quay wall)", new Vector2(-119f, quayEdge + 1.5f), 90f, 22f, 3f, PierType.Concrete)
+            .AddPier(new Pier("W", Strings.PierW, new Vector2(-119f, quayEdge + 1.5f), 90f, 22f, 3f, PierType.Concrete)
             {
                 BerthingSides = PierSides.Right,
             }, pier => pier
                 .AddBerths(PierSide.Right, 3, 6f, 12f, (_, s) => PopulateExtra(s, mixed), startOffset: 2f, dividers: DividerType.Piles))
-            .AddPier("A", "Pier A (Concrete)", new Vector2(80f, quayEdge), 0f, 72f, pier => pier
+            .AddPier("A", Strings.PierA, new Vector2(80f, quayEdge), 0f, 72f, pier => pier
                 .AddBerths(PierSide.Left, 12, 5.5f, 13f, (_, s) => Populate(s, mixed))
                 .AddBerths(PierSide.Right, 12, 5.5f, 13f, (_, s) => Populate(s, mixed), dividers: DividerType.Piles),
                 width: 3.5f, type: PierType.Concrete)
-            .AddPier("B", "Pier B", new Vector2(35f, quayEdge), 0f, 66f, pier => pier
+            .AddPier("B", Strings.PierB, new Vector2(35f, quayEdge), 0f, 66f, pier => pier
                 .AddBerths(PierSide.Left, 12, 5f, 11f, (_, s) => Populate(s, small))
                 .AddBerths(PierSide.Right, 12, 5f, 11f, (_, s) => Populate(s, small)))
-            .AddPier("C", "Pier C (Multihulls)", new Vector2(-12f, quayEdge), 0f, 74f, pier => pier
+            .AddPier("C", Strings.PierC, new Vector2(-12f, quayEdge), 0f, 74f, pier => pier
                 .AddBerths(PierSide.Left, 8, 8.5f, 15f, (_, s) => Populate(s, cats))
                 .AddBerths(PierSide.Right, 8, 8.5f, 15f, (_, s) => Populate(s, cats)), width: 3f, type: PierType.FloatingConcrete)
-            .AddPier("D", "Pier D (Superyacht / PWC)", new Vector2(-72f, quayEdge), 0f, 72f, pier => pier
+            .AddPier("D", Strings.PierD, new Vector2(-72f, quayEdge), 0f, 72f, pier => pier
                 .AddBerths(PierSide.Left, 9, 7.5f, 23f, (_, s) => Populate(s, yachts))
                 .AddBerths(PierSide.Right, 16, 4f, 8f, (_, s) => Populate(s, personal), dividers: DividerType.Boom), width: 3f)
             .AddMultiBerth(new MultiBerth(
@@ -176,10 +177,10 @@ public static class MockMarinaFactory
         {
             Berths = layout.Berths.Select(s => s.Id switch
             {
-                "C-R08" or "C-R07" => s with { IsDisabled = true, Label = $"{s.Id} (maintenance)" },
+                "C-R08" or "C-R07" => s with { IsDisabled = true, Label = Strings.Format(Strings.BerthUnderMaintenance, s.Id) },
                 "D-L09" or "A-L01" => s with { IsReadOnly = true },
                 "B-R12" => s with { IsVisible = false },
-                "M-05" => s with { IsDisabled = true, Label = "M-05 (lift)" },
+                "M-05" => s with { IsDisabled = true, Label = Strings.Format(Strings.BerthLift, s.Id) },
                 "Y-A09" => s with { IsReadOnly = true },
                 _ => s,
             }).ToArray(),
@@ -302,9 +303,9 @@ public static class MockMarinaFactory
 
         return new Berth(id, pier.Id, center, MarinaMath.DirectionToHeading(-pier.Direction), length, width)
         {
-            Label = $"{pier.Id} Guest {index}",
+            Label = Strings.Format(Strings.GuestBerthLabel, pier.Id, index),
             HasFingerPiers = false,
-            Metadata = new Dictionary<string, string> { ["Kind"] = "Guest berth" },
+            Metadata = new Dictionary<string, string> { ["Kind"] = Strings.KindGuestBerth },
         };
     }
 
@@ -316,7 +317,7 @@ public static class MockMarinaFactory
             Metadata = new Dictionary<string, string>
             {
                 ["Power"] = rng.NextDouble() < 0.7 ? "32A" : "16A",
-                ["Water"] = "Yes",
+                ["Water"] = Strings.Yes,
                 ["DailyRate"] = $"{Math.Round(berth.Length * 4.5, 0)} EUR",
             },
             MaxDraft = MathF.Round(2f + (float)rng.NextDouble() * 2f, 1),

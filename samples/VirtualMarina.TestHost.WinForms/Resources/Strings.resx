@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Displayed text for VirtualMarina.TestHost.WinForms. To translate it, copy this file next to it as Strings.<culture>.resx
+    (e.g. Strings.el.resx), translate the <value> elements only, and leave the names untouched.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- Designer panel -->
+  <data name="WindowTitle">
+    <value>VirtualMarina – Berth Desk (WinForms sample)</value>
+  </data>
+  <data name="GroupEvents">
+    <value>Events raised by the library</value>
+  </data>
+  <data name="GroupView">
+    <value>View</value>
+  </data>
+  <data name="GroupBerth">
+    <value>Selected berth</value>
+  </data>
+  <data name="ResetView">
+    <value>Reset view</value>
+  </data>
+  <data name="Camera">
+    <value>Camera:</value>
+  </data>
+  <data name="BerthNames">
+    <value>Berth names:</value>
+  </data>
+  <data name="LabelsNone">
+    <value>None</value>
+  </data>
+  <data name="LabelsOnlyFree">
+    <value>Only free berths</value>
+  </data>
+  <data name="LabelsNonOccupied">
+    <value>Non-occupied berths</value>
+  </data>
+  <data name="LabelsAll">
+    <value>All berths</value>
+  </data>
+  <data name="FilterFree">
+    <value>Free</value>
+  </data>
+  <data name="FilterOccupied">
+    <value>Occupied</value>
+  </data>
+  <data name="FilterReserved">
+    <value>Reserved</value>
+  </data>
+  <data name="FilterTemporarilyFree">
+    <value>Temporarily free</value>
+  </data>
+  <data name="MouseHelp">
+    <value>Click: info | Ctrl/Shift+click: multi-select | Right-click: actions | Drag: pan | Right-drag: orbit | Wheel: zoom | Esc: close</value>
+  </data>
+  <data name="CameraPose">
+    <value>Camera: yaw {0:0}°, pitch {1:0}°, distance {2:0} m</value>
+  </data>
+  <data name="Statistics">
+    <value>{0} berths · {1} free · {2} occupied · {3} reserved · {4} temp. free · {5:P0} occupancy</value>
+    <comment>{0} = all berths, {1} to {4} = by status, {5} = occupancy rate.</comment>
+  </data>
+  <data name="CheckIn">
+    <value>Check in</value>
+  </data>
+  <data name="Reserve">
+    <value>Reserve</value>
+  </data>
+  <data name="OwnerAway">
+    <value>Owner away</value>
+  </data>
+  <data name="CheckOut">
+    <value>Check out</value>
+  </data>
+  <data name="FocusTopDown">
+    <value>Focus (top down)</value>
+  </data>
+  <data name="ShowActions">
+    <value>Show actions…</value>
+  </data>
+  <data name="SelectPier">
+    <value>Select pier / land</value>
+  </data>
+  <data name="Maintenance">
+    <value>Maintenance (disable)</value>
+  </data>
+  <data name="Lock">
+    <value>Lock (read-only)</value>
+  </data>
+  <data name="EnableAll">
+    <value>Enable all berths</value>
+  </data>
+  <data name="MoorYacht">
+    <value>Moor yacht alongside selection</value>
+  </data>
+  <data name="ReleaseMultiBerth">
+    <value>Release multi-berth</value>
+  </data>
+  <data name="MenuFile">
+    <value>&amp;File</value>
+  </data>
+  <data name="MenuOpenDesign">
+    <value>&amp;Open design…</value>
+  </data>
+  <data name="MenuSaveDesign">
+    <value>&amp;Save design…</value>
+  </data>
+  <data name="MenuExit">
+    <value>E&amp;xit</value>
+  </data>
+  <data name="MenuEdit">
+    <value>&amp;Edit</value>
+  </data>
+  <data name="MenuUndo">
+    <value>&amp;Undo</value>
+  </data>
+  <data name="MenuRedo">
+    <value>&amp;Redo</value>
+  </data>
+  <data name="MenuView">
+    <value>&amp;View</value>
+  </data>
+  <data name="MenuResetView">
+    <value>&amp;Reset view</value>
+  </data>
+  <data name="TabBerthDesk">
+    <value>Berth desk</value>
+  </data>
+  <data name="TabDesigner">
+    <value>Designer</value>
+  </data>
+  <data name="TabAppearance">
+    <value>Appearance</value>
+  </data>
+  <data name="NewEmptyMarina">
+    <value>New empty marina</value>
+  </data>
+  <data name="LoadSampleMarina">
+    <value>Load sample marina</value>
+  </data>
+  <data name="ExportObjects">
+    <value>Export objects…</value>
+  </data>
+  <data name="OpenDesign">
+    <value>Open design…</value>
+  </data>
+  <data name="SaveDesign">
+    <value>Save design…</value>
+  </data>
+  <data name="NewMarinaName">
+    <value>New marina</value>
+  </data>
+  <data name="OpenDesignTitle">
+    <value>Open a marina design</value>
+  </data>
+  <data name="SaveDesignTitle">
+    <value>Save the marina design</value>
+  </data>
+  <data name="OpenDesignCaption">
+    <value>Open design</value>
+    <comment>Caption of the message box when a design could not be loaded.</comment>
+  </data>
+  <data name="SaveDesignCaption">
+    <value>Save design</value>
+    <comment>Caption of the message box when a design could not be saved.</comment>
+  </data>
+  <data name="DefaultFileName">
+    <value>marina</value>
+    <comment>File name suggested when saving, without the extension.</comment>
+  </data>
+  <data name="ObjectCount">
+    <value>{0} objects</value>
+    <comment>Heads the list of exported objects. {0} = how many.</comment>
+  </data>
+  <data name="CheckedIn">
+    <value>Checked in</value>
+  </data>
+  <data name="BoatArrived">
+    <value>Boat arrived</value>
+  </data>
+  <data name="CancelReservation">
+    <value>Cancel reservation</value>
+  </data>
+  <data name="OwnerAwayAction">
+    <value>Owner away (temporarily free)</value>
+  </data>
+  <data name="OwnerReturned">
+    <value>Owner returned</value>
+  </data>
+  <data name="EndContract">
+    <value>End contract</value>
+  </data>
+  <data name="FocusCamera">
+    <value>Focus camera</value>
+  </data>
+  <data name="MaintenanceAction">
+    <value>Maintenance (disable)</value>
+  </data>
+  <data name="LockAction">
+    <value>Lock (read-only)</value>
+  </data>
+  <data name="MoorOneYacht">
+    <value>Moor one yacht alongside</value>
+  </data>
+  <data name="MoorNeeds">
+    <value>Needs two or more free berths on the same pier.</value>
+  </data>
+  <data name="CheckOutBerths">
+    <value>Check out {0} berths</value>
+    <comment>{0} = number of berths.</comment>
+  </data>
+  <data name="FocusCameraAll">
+    <value>Focus camera on all</value>
+  </data>
+  <data name="MaintenanceAll">
+    <value>Maintenance (disable all)</value>
+  </data>
+  <data name="RenderErrorTitle">
+    <value>Render error</value>
+  </data>
+  <data name="RenderErrorBody" xml:space="preserve">
+    <value>The 3D view could not draw the marina:
+
+{0}
+
+Try again?</value>
+    <comment>{0} = the error message.</comment>
+  </data>
+  <data name="MoorAlongsideTitle">
+    <value>Moor alongside</value>
+  </data>
+  <data name="MoorAlongsideSelect">
+    <value>Select two or more free berths on the same pier (Ctrl+click or Shift+click).</value>
+  </data>
+  <data name="VisitingYacht">
+    <value>Visiting yacht</value>
+    <comment>Name given to the yacht moored alongside.</comment>
+  </data>
+  <data name="DetailsNothing">
+    <value>Click a berth in the 3D view.</value>
+  </data>
+  <data name="DetailsNothingMore">
+    <value>Ctrl+click or Shift+click selects several, right-click shows actions.</value>
+  </data>
+  <data name="DetailsSeveral">
+    <value>{0} berths selected:</value>
+    <comment>{0} = 2 or more.</comment>
+  </data>
+  <data name="DetailsOnLand">
+    <value>on land: {0}</value>
+    <comment>{0} = land area name.</comment>
+  </data>
+  <data name="DetailsBerth">
+    <value>Berth:   {0}  ({1})</value>
+    <comment>{0} = berth, {1} = where it is. Keep the values of these lines lined up.</comment>
+  </data>
+  <data name="DetailsStatus">
+    <value>Status:  {0}</value>
+  </data>
+  <data name="DetailsStatusLocked">
+    <value>Status:  {0} (locked)</value>
+  </data>
+  <data name="DetailsSize">
+    <value>Size:    {0:0.0} x {1:0.0} m</value>
+    <comment>{0} = length, {1} = width.</comment>
+  </data>
+  <data name="DetailsBoat">
+    <value>Boat:    {0} ({1}, {2:0.0} m)</value>
+    <comment>{0} = name, {1} = type, {2} = length.</comment>
+  </data>
+  <data name="DetailsOwner">
+    <value>Owner:   {0}</value>
+  </data>
+  <data name="DetailsMultiBerth">
+    <value>Berth:   part of multi-berth {0}</value>
+  </data>
+  <data name="DetailsCheckedIn">
+    <value>Checked in: {0:g}</value>
+  </data>
+  <data name="LogDesignerOn">
+    <value>Designer on</value>
+  </data>
+  <data name="LogDesignerOff">
+    <value>Designer off</value>
+  </data>
+  <data name="LogTool">
+    <value>Tool: {0}</value>
+    <comment>{0} = the DesignTool value.</comment>
+  </data>
+  <data name="LogDrawing">
+    <value>Drawing {0}: {1}, {2} point(s)</value>
+    <comment>{0} = the DesignTool value, {1} = the DesignDraftChange value, {2} = how many points.</comment>
+  </data>
+  <data name="LogDrawingLast">
+    <value>, last {0}</value>
+    <comment>Appended to LogDrawing. {0} = coordinates.</comment>
+  </data>
+  <data name="LogCreatedLand">
+    <value>Created land area {0} ({1}, {2} corners, {3:0} m²)</value>
+    <comment>{0} = id, {1} = kind, {2} = corners, {3} = area.</comment>
+  </data>
+  <data name="LogCreatedPier">
+    <value>Created pier {0} ({1}, {2:0.0} x {3:0.0} m, {4})</value>
+    <comment>{0} = id, {1} = type, {2} = length, {3} = width, {4} = the PierSides value.</comment>
+  </data>
+  <data name="LogCreatedBerths">
+    <value>Created {0} berth(s): {1}</value>
+    <comment>{0} = how many, {1} = their ids.</comment>
+  </data>
+  <data name="LogErased">
+    <value>Erased {0} {1} ({2} berth(s), {3} divider(s))</value>
+    <comment>{0} = type name, {1} = id, {2} and {3} = what went with it.</comment>
+  </data>
+  <data name="LogUndone">
+    <value>Undone: {0} ({1} step(s) left)</value>
+    <comment>{0} = the step, {1} = steps left.</comment>
+  </data>
+  <data name="LogScaleLine">
+    <value>Scale line drawn: {0:0.0} m at the current image scale</value>
+  </data>
+  <data name="LogTrees">
+    <value>{0} trees on {1} now (had {2})</value>
+    <comment>{0} = trees now, {1} = land area id, {2} = trees before.</comment>
+  </data>
+  <data name="LogReferenceImage">
+    <value>Reference image {0}: {1:0.####} m/px, center {2}</value>
+    <comment>{0} = the ReferenceImageChange value, {1} = scale, {2} = coordinates.</comment>
+  </data>
+  <data name="LogLoaded">
+    <value>Loaded {0}: {1} berths, {2} piers, written by {3} in format {4}</value>
+    <comment>{0} = file, {1} and {2} = what it holds, {3} = the program that wrote it, {4} = format version.</comment>
+  </data>
+  <data name="LogUnknownTool">
+    <value>an unknown tool</value>
+    <comment>Fills {3} of LogLoaded.</comment>
+  </data>
+  <data name="LogLoadFailed">
+    <value>The design could not be loaded: {0}</value>
+    <comment>{0} = why.</comment>
+  </data>
+  <data name="LogSaved">
+    <value>Saved {0}</value>
+    <comment>{0} = file.</comment>
+  </data>
+  <data name="LogSaveFailed">
+    <value>The design could not be saved: {0}</value>
+    <comment>{0} = why.</comment>
+  </data>
+  <data name="LogSelected">
+    <value>Selected {0} ({1}) by {2}</value>
+    <comment>{0} = berth, {1} = status, {2} = the SelectionReason value.</comment>
+  </data>
+  <data name="LogSelectedSeveral">
+    <value>Selected {0} berths: {1}</value>
+    <comment>{0} = how many, {1} = their ids.</comment>
+  </data>
+  <data name="LogAction">
+    <value>Action '{0}' on {1}</value>
+    <comment>{0} = action id, {1} = berth ids.</comment>
+  </data>
+  <data name="LogNoPier">
+    <value>There is no pier to select yet.</value>
+  </data>
+  <data name="LogNotSelected">
+    <value>Not selected: {0} ({1})</value>
+    <comment>{0} = berth id, {1} = the rejection reason value.</comment>
+  </data>
+  <data name="LogRenderError">
+    <value>Render error: {0}</value>
+    <comment>{0} = the error message.</comment>
+  </data>
+  <data name="LogSelectFirst">
+    <value>Select a berth first.</value>
+  </data>
+  <data name="HeaderWater">
+    <value>Water and waves</value>
+  </data>
+  <data name="WaveHeight">
+    <value>Wave height (m)</value>
+  </data>
+  <data name="WaveFrequency">
+    <value>Wave frequency</value>
+  </data>
+  <data name="WaveSpeed">
+    <value>Wave speed</value>
+  </data>
+  <data name="SkyReflections">
+    <value>Sky reflections</value>
+  </data>
+  <data name="Ripples">
+    <value>Ripples</value>
+  </data>
+  <data name="SunGlints">
+    <value>Sun glints</value>
+  </data>
+  <data name="BoatMotion">
+    <value>Boat motion</value>
+  </data>
+  <data name="Fog">
+    <value>Fog</value>
+  </data>
+  <data name="HeaderBerths">
+    <value>Berths and boats</value>
+  </data>
+  <data name="PadOpacity">
+    <value>Pad opacity</value>
+  </data>
+  <data name="OccupiedBoats">
+    <value>Occupied boats</value>
+  </data>
+  <data name="ReservedBoats">
+    <value>Reserved boats</value>
+  </data>
+  <data name="TemporarilyFreeBoats">
+    <value>Temp. free boats</value>
+  </data>
+  <data name="MarkerSize">
+    <value>Marker size</value>
+  </data>
+  <data name="StatusBuoys">
+    <value>Status buoys</value>
+  </data>
+  <data name="SelectionMarker">
+    <value>Selection marker</value>
+  </data>
+  <data name="PulseSelection">
+    <value>Pulse selection</value>
+  </data>
+  <data name="Trees">
+    <value>Trees</value>
+  </data>
+  <data name="CalmWater">
+    <value>Calm, clear water</value>
+  </data>
+  <data name="ResetStyle">
+    <value>Reset style</value>
+  </data>
+</root>

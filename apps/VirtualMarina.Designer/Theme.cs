@@ -54,7 +54,7 @@ internal static class Theme
 
         var header = new Label
         {
-            Text = title.ToUpperInvariant(),
+            Text = Capitals(title),
             Font = Caption,
             ForeColor = TextSoft,
             AutoSize = true,
@@ -148,7 +148,7 @@ internal static class Theme
     {
         var label = FullRow(table, new Label
         {
-            Text = text.ToUpperInvariant(),
+            Text = Capitals(text),
             AutoSize = true,
             Font = Caption,
             ForeColor = TextSoft,
@@ -302,9 +302,34 @@ internal static class Theme
     /// </summary>
     private sealed class CardPanel : Panel
     {
+        private int _measuredWidth = -1;
+
         public CardPanel()
         {
             SetStyle(ControlStyles.ResizeRedraw | ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint, true);
+        }
+
+        /// <summary>The height the card's content needs at the width the card has.</summary>
+        /// <remarks>
+        /// An ordinary auto-sized panel asks its content how tall it is without saying how wide it may be. A hint that
+        /// wraps, or a row of buttons that folds over, then counts for less than it takes, and the bottom of the card is
+        /// cut off by the difference: the longer the language's words, the more of it.
+        /// </remarks>
+        public override Size GetPreferredSize(Size proposedSize)
+        {
+            // Asked without a width (0 or 1) or with more than there is, the card answers for the width it stands at.
+            var width = proposedSize.Width > 1 && (Width <= 1 || proposedSize.Width < Width) ? proposedSize.Width : Width;
+            var inner = new Size(Math.Max(1, width - Padding.Horizontal), 0);
+            return new Size(width, Padding.Vertical + Controls.Cast<Control>().Sum(control => control.GetPreferredSize(inner).Height));
+        }
+
+        /// <summary>At another width the text wraps differently, so whatever holds the card has to ask it again.</summary>
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            if (Width == _measuredWidth) return;
+            _measuredWidth = Width;
+            Parent?.PerformLayout(this, nameof(PreferredSize));
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -363,4 +388,19 @@ internal static class Theme
             public override Color SeparatorLight => Border;
         }
     }
+
+    /// <summary>
+    /// A heading in capitals. Greek ones are written without the accents of the small letters, which ToUpper keeps.
+    /// </summary>
+    private static string Capitals(string text) => string.Concat(text.ToUpperInvariant().Select(letter => letter switch
+    {
+        'Ά' => 'Α',
+        'Έ' => 'Ε',
+        'Ή' => 'Η',
+        'Ί' => 'Ι',
+        'Ό' => 'Ο',
+        'Ύ' => 'Υ',
+        'Ώ' => 'Ω',
+        _ => letter,
+    }));
 }

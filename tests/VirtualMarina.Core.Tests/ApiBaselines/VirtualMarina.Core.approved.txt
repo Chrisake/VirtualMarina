@@ -2171,6 +2171,7 @@ sealed class VirtualMarina.Core.Serialization.MarinaDocument
     static VirtualMarina.Core.Serialization.MarinaDocument Load(string path, bool allowNewerVersion = false)
     static VirtualMarina.Core.Serialization.MarinaDocument Parse(ReadOnlySpan<byte> utf8Json, bool allowNewerVersion = false)
     static VirtualMarina.Core.Serialization.MarinaDocument Parse(string json, bool allowNewerVersion = false)
+    static string LocalizedFileDialogFilter { get; }
     string Name { get; set; }
     string ToJson(bool indented = true, bool stripOccupancy = true)
     string? Description { get; set; }

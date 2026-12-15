@@ -37,7 +37,7 @@ That is the whole integration: `ApplyTo` sets the style (so the water grid is bu
 | `SetExtension(key, value, typeInfo)` / `GetExtension(key, typeInfo)` | Your own data, stored next to the marina, serialized with your own (source-generated) metadata |
 | `SetExtension(key, value)` / `GetExtension<T>(key)` | The same through reflection; not for trimmed or AOT-compiled applications |
 
-`MarinaDocument.FileExtension` is `.marina.json` and `MarinaDocument.FileDialogFilter` is ready for an open/save dialog. A file that cannot be read raises `MarinaFormatException` — reading never throws anything else — and a file whose layout is unsound raises `MarinaLayoutException` from `ApplyTo`.
+`MarinaDocument.FileExtension` is `.marina.json` and `MarinaDocument.LocalizedFileDialogFilter` is ready for an open/save dialog, in the [current language](15-localization.md) (`FileDialogFilter` is the same in English, as a constant). A file that cannot be read raises `MarinaFormatException` — reading never throws anything else — and a file whose layout is unsound raises `MarinaLayoutException` from `ApplyTo`.
 
 ### Bytes, streams and large files
 

@@ -11,7 +11,7 @@ internal static class Strings
 {
     private static readonly ResourceText Text = new("VirtualMarina.WinForms.Resources.Strings", typeof(Strings).Assembly);
 
-    /// <summary>Culture used to look the text up; null (the default) follows <see cref="CultureInfo.CurrentUICulture"/>.</summary>
+    /// <summary>Culture used for this assembly's text alone; null (the default) settles it as <see cref="ResourceText.DisplayCulture"/> says.</summary>
     internal static CultureInfo? Culture { get => Text.Culture; set => Text.Culture = value; }
 
     /// <summary>The text of a resource by name, or the name itself when the resource is missing.</summary>
@@ -198,4 +198,7 @@ internal static class Strings
 
     /// <summary>"Rendering failed"</summary>
     internal static string RenderFailedTitle => Get("RenderFailedTitle");
+
+    /// <summary>"The image data is empty."</summary>
+    internal static string ImageDataEmpty => Get("ImageDataEmpty");
 }

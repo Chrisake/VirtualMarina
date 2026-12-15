@@ -2,6 +2,7 @@ using System.Globalization;
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Design;
 using VirtualMarina.Core.Domain;
+using VirtualMarina.Designer.Resources;
 
 namespace VirtualMarina.Designer;
 
@@ -30,7 +31,8 @@ public static class DesignerChoices
     public static IReadOnlyList<PierType> PierTypes { get; } = Enum.GetValues<PierType>();
 
     /// <summary>The compass buttons that turn the bow of a berth ashore: the letter shown and the heading it sets.</summary>
-    public static IReadOnlyList<(string Text, float Heading)> CompassHeadings { get; } = [("N", 0f), ("E", 90f), ("S", 180f), ("W", -90f)];
+    public static IReadOnlyList<(string Text, float Heading)> CompassHeadings =>
+        [(Strings.CompassNorth, 0f), (Strings.CompassEast, 90f), (Strings.CompassSouth, 180f), (Strings.CompassWest, -90f)];
 
     /// <summary>The name a value is shown under in a drop-down: the one the core library gives it.</summary>
     /// <typeparam name="T">One of the enums above.</typeparam>

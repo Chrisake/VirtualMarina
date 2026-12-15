@@ -65,6 +65,7 @@ html, body {
 }
 
 fieldset {
+    min-width: 0;
     border: 1px solid var(--border);
     border-radius: 6px;
     margin: 0;
@@ -85,6 +86,9 @@ button, select {
     cursor: pointer;
 }
 
+/* A long camera name must not push the side panel wider than it is. */
+select { max-width: 100%; }
+
 button:hover { background: #eef3f7; }
 
 button.free { border-color: var(--free); color: var(--free); }
@@ -92,7 +96,7 @@ button.occupied { border-color: var(--occupied); color: var(--occupied); }
 button.reserved { border-color: var(--reserved); color: var(--reserved); }
 button.temporarily-free { border-color: var(--temporarily-free); color: var(--temporarily-free); }
 
-label.check { margin-right: 12px; user-select: none; }
+label.check { display: inline-block; margin-right: 12px; user-select: none; white-space: nowrap; }
 
 pre.details {
     margin: 0;

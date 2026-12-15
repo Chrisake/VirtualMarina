@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    The Greek text for VirtualMarina.WinForms. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!--
+    The Greek text for VirtualMarina.WinForms. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <data name="SectionDesigner">
+    <value>Σχεδίαση</value>
+  </data>
+  <data name="DesignMode">
+    <value>Λειτουργία σχεδίασης</value>
+  </data>
+  <data name="Undo">
+    <value>Αναίρεση (Ctrl+Z)</value>
+  </data>
+  <data name="NothingToUndo">
+    <value>Τίποτα προς αναίρεση</value>
+  </data>
+  <data name="UndoLastPoint">
+    <value>Το τελευταίο σημείο</value>
+  </data>
+  <data name="Redo">
+    <value>Επανάληψη (Ctrl+Y)</value>
+  </data>
+  <data name="NothingToRedo">
+    <value>Τίποτα προς επανάληψη</value>
+  </data>
+  <data name="TurnOnDesignMode">
+    <value>Ενεργοποιήστε τη λειτουργία σχεδίασης για να σχεδιάσετε χερσαίες περιοχές, προβλήτες και θέσεις.</value>
+  </data>
+  <data name="SectionLandArea">
+    <value>Χερσαία περιοχή</value>
+  </data>
+  <data name="LandType">
+    <value>Τύπος</value>
+  </data>
+  <data name="LandHeight">
+    <value>Ύψος (m)</value>
+  </data>
+  <data name="TreeCoverage">
+    <value>Κάλυψη δέντρων</value>
+  </data>
+  <data name="TreeDensity">
+    <value>{0:0} δέντρα / 1000 m²</value>
+  </data>
+  <data name="NoTrees">
+    <value>χωρίς δέντρα</value>
+  </data>
+  <data name="SectionPier">
+    <value>Προβλήτα</value>
+  </data>
+  <data name="PierType">
+    <value>Τύπος</value>
+  </data>
+  <data name="PierWidth">
+    <value>Πλάτος (m)</value>
+  </data>
+  <data name="PierBerths">
+    <value>Θέσεις</value>
+  </data>
+  <data name="SectionBerths">
+    <value>Θέσεις</value>
+  </data>
+  <data name="BerthWidth">
+    <value>Πλάτος (m)</value>
+  </data>
+  <data name="BerthLength">
+    <value>Μήκος (m)</value>
+  </data>
+  <data name="BerthDepth">
+    <value>Βάθος (m)</value>
+  </data>
+  <data name="SectionDividers">
+    <value>Διαχωριστικά</value>
+  </data>
+  <data name="DividerType">
+    <value>Τύπος</value>
+  </data>
+  <data name="DividerInterval">
+    <value>Ανά (θέσεις)</value>
+  </data>
+  <data name="BerthGap">
+    <value>Κενό μεταξύ (m)</value>
+  </data>
+  <data name="AlignBerths">
+    <value>Ευθυγράμμιση με τις υπάρχουσες θέσεις</value>
+  </data>
+  <data name="BerthServices">
+    <value>Πίλαρ</value>
+  </data>
+  <data name="LandBerthHeading">
+    <value>Πλώρη στην ξηρά (°)</value>
+  </data>
+  <data name="SectionReferenceImage">
+    <value>Εικόνα αναφοράς (βορράς επάνω)</value>
+  </data>
+  <data name="LoadImage">
+    <value>Φόρτωση εικόνας…</value>
+  </data>
+  <data name="RemoveImage">
+    <value>Αφαίρεση</value>
+  </data>
+  <data name="ViewImage">
+    <value>Προβολή εικόνας</value>
+  </data>
+  <data name="TopViewNorthUp">
+    <value>Κάτοψη, βορράς επάνω</value>
+  </data>
+  <data name="ShowImage">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="ImageAboveScene">
+    <value>Πάνω από στεριά και προβλήτες</value>
+  </data>
+  <data name="ImageOpacity">
+    <value>Αδιαφάνεια</value>
+  </data>
+  <data name="ScaleBarLength">
+    <value>Κλίμακα (m)</value>
+  </data>
+  <data name="ApplyScale">
+    <value>Εφαρμογή κλίμακας</value>
+  </data>
+  <data name="MetersPerPixel">
+    <value>Μέτρα / pixel</value>
+  </data>
+  <data name="OpenImageTitle">
+    <value>Εικόνα κάτοψης της μαρίνας (βορράς επάνω)</value>
+  </data>
+  <data name="ImageLoadFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση της εικόνας:
+
+{0}</value>
+  </data>
+  <data name="ImageLoadFailedTitle">
+    <value>Εικόνα αναφοράς</value>
+  </data>
+  <data name="NoImageYet">
+    <value>Φορτώστε μια εικόνα κάτοψης για να αποτυπώσετε τη μαρίνα.</value>
+  </data>
+  <data name="ScaleLineDrawn">
+    <value>Γραμμή κλίμακας: τώρα {0:0.0} m. Δώστε το πραγματικό μήκος:</value>
+  </data>
+  <data name="ImageSizeHint">
+    <value>{0:0} × {1:0} m. Χαράξτε γραμμή πάνω στην κλίμακα του χάρτη.</value>
+  </data>
+  <data name="PopupClose">
+    <value>Κλείσιμο (Esc)</value>
+  </data>
+  <data name="AccessibleActionPress">
+    <value>Πάτημα</value>
+  </data>
+  <data name="FileDialogFilterImages">
+    <value>Εικόνες (*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff)</value>
+  </data>
+  <data name="FileDialogFilterAll">
+    <value>Όλα τα αρχεία (*.*)</value>
+  </data>
+  <data name="DesignTimeTitle">
+    <value>Τρισδιάστατη προβολή VirtualMarina</value>
+  </data>
+  <data name="DesignTimeSubtitle">
+    <value>Η μαρίνα σχεδιάζεται εδώ κατά την εκτέλεση (OpenGL 3.3).</value>
+  </data>
+  <data name="RendererNotInitialized">
+    <value>OpenGL (δεν έχει αρχικοποιηθεί)</value>
+  </data>
+  <data name="RenderFailedTitle">
+    <value>Η σχεδίαση απέτυχε</value>
+  </data>
+  <data name="ImageDataEmpty">
+    <value>Τα δεδομένα της εικόνας είναι κενά.</value>
+  </data>
+</root>

@@ -70,7 +70,7 @@ so they stay right as the layout grows. The pier views stand off the pier's shor
 > +Z at the top (yaw 180°). See [coordinate conventions](20-coordinate-conventions.md).
 
 **Names and keys.** A preset's `Name` is what a person reads: it comes from the resource files, so it is translated
-with the [current culture](15-localization.md), and a pier view is named after the pier ("Pier: A"; two piers with
+with the [current language](15-localization.md), and a pier view is named after the pier ("Pier: A"; two piers with
 the same name get "Pier: A (A2)" so both stay reachable). Its `Key` never changes with the language or a pier's
 rename, so it is what a host should store. `ApplyCameraPreset`, `ApplyBuiltInCameraPreset` and
 `SetCameraPresetEnabled` accept either, and try the key first. Saved views have no key (`Key` is null).

@@ -6,6 +6,7 @@ using VirtualMarina.Core.Design;
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Core.Serialization;
 using VirtualMarina.SampleData;
+using VirtualMarina.TestHost.WinForms.Resources;
 using VirtualMarina.WinForms;
 
 namespace VirtualMarina.TestHost.WinForms;
@@ -46,6 +47,7 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+        LocalizeControls();
         _headerFont = new Font(Font, FontStyle.Bold);
         Disposed += (_, _) =>
         {
@@ -75,6 +77,46 @@ public partial class MainForm : Form
         statusStrip.Items.Insert(statusStrip.Items.IndexOf(lblHelp), _lblRenderer);
     }
 
+    /// <summary>
+    /// Captions the controls of MainForm.Designer.cs in the display language. The texts in that file are what the Windows
+    /// Forms designer shows while the form is being laid out; these replace them.
+    /// </summary>
+    private void LocalizeControls()
+    {
+        Text = Strings.WindowTitle;
+        grpEvents.Text = Strings.GroupEvents;
+        grpView.Text = Strings.GroupView;
+        grpBerth.Text = Strings.GroupBerth;
+        btnResetView.Text = Strings.ResetView;
+        lblCamera.Text = Strings.Camera;
+        lblLabels.Text = Strings.BerthNames;
+        chkFree.Text = Strings.FilterFree;
+        chkOccupied.Text = Strings.FilterOccupied;
+        chkReserved.Text = Strings.FilterReserved;
+        chkTemporarilyFree.Text = Strings.FilterTemporarilyFree;
+        btnCheckIn.Text = Strings.CheckIn;
+        btnReserve.Text = Strings.Reserve;
+        btnOwnerAway.Text = Strings.OwnerAway;
+        btnCheckOut.Text = Strings.CheckOut;
+        btnFocus.Text = Strings.FocusTopDown;
+        btnShowActions.Text = Strings.ShowActions;
+        btnSelectPier.Text = Strings.SelectPier;
+        btnMaintenance.Text = Strings.Maintenance;
+        btnReadOnly.Text = Strings.Lock;
+        btnResetFlags.Text = Strings.EnableAll;
+        btnMoorAlongside.Text = Strings.MoorYacht;
+        btnReleaseBerth.Text = Strings.ReleaseMultiBerth;
+        lblHelp.Text = Strings.MouseHelp;
+
+        cmbLabelMode.Items.Clear();
+        cmbLabelMode.Items.AddRange([Strings.LabelsNone, Strings.LabelsOnlyFree, Strings.LabelsNonOccupied, Strings.LabelsAll]);
+
+        // The check boxes are as wide as their text, so each starts where the one before it ends.
+        chkOccupied.Left = chkFree.Right + LogicalToDeviceUnits(8);
+        chkReserved.Left = chkOccupied.Right + LogicalToDeviceUnits(8);
+        chkTemporarilyFree.Left = chkReserved.Right + LogicalToDeviceUnits(8);
+    }
+
     // ---- Menu ----------------------------------------------------------------------------------------
 
     /// <summary>
@@ -85,15 +127,15 @@ public partial class MainForm : Form
     private void SetUpMenu()
     {
         var designer = marinaView.Marina.Designer;
-        var file = new ToolStripMenuItem("&File");
-        file.DropDownItems.Add(MenuItem("&Open design…", Keys.Control | Keys.O, OpenDesign));
-        file.DropDownItems.Add(MenuItem("&Save design…", Keys.Control | Keys.S, SaveDesign));
+        var file = new ToolStripMenuItem(Strings.MenuFile);
+        file.DropDownItems.Add(MenuItem(Strings.MenuOpenDesign, Keys.Control | Keys.O, OpenDesign));
+        file.DropDownItems.Add(MenuItem(Strings.MenuSaveDesign, Keys.Control | Keys.S, SaveDesign));
         file.DropDownItems.Add(new ToolStripSeparator());
-        file.DropDownItems.Add(MenuItem("E&xit", Keys.Alt | Keys.F4, Close));
+        file.DropDownItems.Add(MenuItem(Strings.MenuExit, Keys.Alt | Keys.F4, Close));
 
-        var undo = MenuItem("&Undo", Keys.Control | Keys.Z, () => designer.TryUndo());
-        var redo = MenuItem("&Redo", Keys.Control | Keys.Y, () => designer.TryRedo());
-        var edit = new ToolStripMenuItem("&Edit");
+        var undo = MenuItem(Strings.MenuUndo, Keys.Control | Keys.Z, () => designer.TryUndo());
+        var redo = MenuItem(Strings.MenuRedo, Keys.Control | Keys.Y, () => designer.TryRedo());
+        var edit = new ToolStripMenuItem(Strings.MenuEdit);
         edit.DropDownItems.Add(undo);
         edit.DropDownItems.Add(redo);
 
@@ -114,8 +156,8 @@ public partial class MainForm : Form
             redo.Enabled = true;
         };
 
-        var view = new ToolStripMenuItem("&View");
-        view.DropDownItems.Add(MenuItem("&Reset view", Keys.Control | Keys.R, () => marinaView.Marina.ResetCamera()));
+        var view = new ToolStripMenuItem(Strings.MenuView);
+        view.DropDownItems.Add(MenuItem(Strings.MenuResetView, Keys.Control | Keys.R, () => marinaView.Marina.ResetCamera()));
 
         var menu = new MenuStrip { ShowItemToolTips = true };
         menu.Items.AddRange(new ToolStripItem[] { file, edit, view });
@@ -144,22 +186,22 @@ public partial class MainForm : Form
         panel2.Controls.Remove(grpView);
 
         _tabs = new TabControl { Dock = DockStyle.Top, Height = LogicalToDeviceUnits(540) };
-        var deskPage = new TabPage("Berth desk") { Padding = new Padding(3), AutoScroll = true };
+        var deskPage = new TabPage(Strings.TabBerthDesk) { Padding = new Padding(3), AutoScroll = true };
         deskPage.Controls.Add(grpView);
         deskPage.Controls.Add(grpBerth);
-        _designerPage = new TabPage("Designer") { Padding = new Padding(3) };
+        _designerPage = new TabPage(Strings.TabDesigner) { Padding = new Padding(3) };
 
         var designerPanel = new MarinaDesignerPanel { Dock = DockStyle.Fill, Marina = marina };
         var commands = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(0, 0, 0, 4) };
-        commands.Controls.Add(CreateButton("New empty marina", (_, _) => StartEmptyMarina()));
-        commands.Controls.Add(CreateButton("Load sample marina", (_, _) =>
+        commands.Controls.Add(CreateButton(Strings.NewEmptyMarina, (_, _) => StartEmptyMarina()));
+        commands.Controls.Add(CreateButton(Strings.LoadSampleMarina, (_, _) =>
         {
             _document = null;
             marina.InitializeLayout(MockMarinaFactory.CreateSampleMarina());
         }));
-        commands.Controls.Add(CreateButton("Export objects…", (_, _) => ShowExport()));
-        commands.Controls.Add(CreateButton("Open design…", (_, _) => OpenDesign()));
-        commands.Controls.Add(CreateButton("Save design…", (_, _) => SaveDesign()));
+        commands.Controls.Add(CreateButton(Strings.ExportObjects, (_, _) => ShowExport()));
+        commands.Controls.Add(CreateButton(Strings.OpenDesign, (_, _) => OpenDesign()));
+        commands.Controls.Add(CreateButton(Strings.SaveDesign, (_, _) => SaveDesign()));
         _designerPage.Controls.Add(designerPanel);
         _designerPage.Controls.Add(commands);
 
@@ -176,23 +218,23 @@ public partial class MainForm : Form
         var designer = marina.Designer;
         designer.ActiveChanged += (_, _) =>
         {
-            Log($"Designer {(designer.IsActive ? "on" : "off")}");
+            Log(designer.IsActive ? Strings.LogDesignerOn : Strings.LogDesignerOff);
             if (designer.IsActive && _tabs.SelectedTab != _designerPage) _tabs.SelectedTab = _designerPage;
         };
-        designer.ToolChanged += (_, e) => Log($"Tool: {e.Current}");
-        designer.DraftChanged += (_, e) => Log($"Drawing {e.Tool}: {e.Change}, {e.Points.Count} point(s)" +
-            (e.Points.Count > 0 ? $", last {Format(e.Points[^1])}" : ""));
+        designer.ToolChanged += (_, e) => Log(Strings.Format(Strings.LogTool, e.Current));
+        designer.DraftChanged += (_, e) => Log(Strings.Format(Strings.LogDrawing, e.Tool, e.Change, e.Points.Count) +
+            (e.Points.Count > 0 ? Strings.Format(Strings.LogDrawingLast, Format(e.Points[^1])) : ""));
         designer.ElementCreated += (_, e) => Log(e switch
         {
-            { LandArea: { } land } => $"Created land area {land.Id} ({land.Kind}, {land.Points.Count} corners, {land.Area:0} m²)",
-            { Pier: { } pier } => $"Created pier {pier.Id} ({Core.Domain.Pier.GetDisplayName(pier.Type)}, {pier.Length:0.0} x {pier.Width:0.0} m, {pier.BerthingSides})",
-            _ => $"Created {e.Berths.Count} berth(s): {string.Join(", ", e.Berths.Select(s => s.Id))}",
+            { LandArea: { } land } => Strings.Format(Strings.LogCreatedLand, land.Id, land.Kind, land.Points.Count, land.Area),
+            { Pier: { } pier } => Strings.Format(Strings.LogCreatedPier, pier.Id, Core.Domain.Pier.GetDisplayName(pier.Type), pier.Length, pier.Width, pier.BerthingSides),
+            _ => Strings.Format(Strings.LogCreatedBerths, e.Berths.Count, string.Join(", ", e.Berths.Select(s => s.Id))),
         });
-        designer.ElementErased += (_, e) => Log($"Erased {e.Element.GetType().Name} {IdOf(e.Element)} ({e.RemovedBerths.Count} berth(s), {e.RemovedDividers.Count} divider(s))");
-        designer.ActionUndone += (_, e) => Log($"Undone: {e.Description} ({e.RemainingSteps} step(s) left)");
-        designer.ScaleLineDrawn += (_, e) => Log($"Scale line drawn: {e.MeasuredLength:0.0} m at the current image scale");
-        designer.TreesPlanted += (_, e) => Log($"{e.LandArea.Trees.Count} trees on {e.LandArea.Id} now (had {e.PreviousCount})");
-        designer.ReferenceImageChanged += (_, e) => Log($"Reference image {e.Change}: {e.MetersPerPixel:0.####} m/px, center {Format(e.Center)}");
+        designer.ElementErased += (_, e) => Log(Strings.Format(Strings.LogErased, e.Element.GetType().Name, IdOf(e.Element), e.RemovedBerths.Count, e.RemovedDividers.Count));
+        designer.ActionUndone += (_, e) => Log(Strings.Format(Strings.LogUndone, e.Description, e.RemainingSteps));
+        designer.ScaleLineDrawn += (_, e) => Log(Strings.Format(Strings.LogScaleLine, e.MeasuredLength));
+        designer.TreesPlanted += (_, e) => Log(Strings.Format(Strings.LogTrees, e.LandArea.Trees.Count, e.LandArea.Id, e.PreviousCount));
+        designer.ReferenceImageChanged += (_, e) => Log(Strings.Format(Strings.LogReferenceImage, e.Change, e.MetersPerPixel, Format(e.Center)));
     }
 
     /// <summary>Clears the marina so a new one can be drawn from scratch.</summary>
@@ -200,7 +242,7 @@ public partial class MainForm : Form
     {
         var marina = marinaView.Marina;
         _document = null;
-        marina.InitializeLayout(new MarinaLayout { Name = "New marina" });
+        marina.InitializeLayout(new MarinaLayout { Name = Strings.NewMarinaName });
         marina.Designer.IsActive = true;
         marina.Designer.Tool = DesignTool.DrawLandArea;
         marina.Designer.ViewTopDown(immediate: true);
@@ -212,7 +254,7 @@ public partial class MainForm : Form
     /// </summary>
     private void OpenDesign()
     {
-        using var dialog = new OpenFileDialog { Filter = MarinaDocument.FileDialogFilter, Title = "Open a marina design" };
+        using var dialog = new OpenFileDialog { Filter = MarinaDocument.LocalizedFileDialogFilter, Title = Strings.OpenDesignTitle };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
         try
@@ -220,13 +262,14 @@ public partial class MainForm : Form
             var document = MarinaDocument.Load(dialog.FileName);
             document.ApplyTo(marinaView.Marina);
             _document = document;
-            Log($"Loaded {Path.GetFileName(dialog.FileName)}: {document.Layout.Berths.Count} berths, {document.Layout.Piers.Count} piers, " +
-                $"written by {document.Generator ?? "an unknown tool"} in format {document.Version}");
+            Log(Strings.Format(
+                Strings.LogLoaded, Path.GetFileName(dialog.FileName), document.Layout.Berths.Count, document.Layout.Piers.Count,
+                document.Generator ?? Strings.LogUnknownTool, document.Version));
         }
         catch (Exception ex) when (ex is MarinaFormatException or MarinaLayoutException or IOException or UnauthorizedAccessException)
         {
-            Log("The design could not be loaded: " + ex.Message);
-            MessageBox.Show(this, ex.Message, "Open design", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Log(Strings.Format(Strings.LogLoadFailed, ex.Message));
+            MessageBox.Show(this, ex.Message, Strings.OpenDesignCaption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 
@@ -238,9 +281,9 @@ public partial class MainForm : Form
     {
         using var dialog = new SaveFileDialog
         {
-            Filter = MarinaDocument.FileDialogFilter,
-            FileName = "marina" + MarinaDocument.FileExtension,
-            Title = "Save the marina design",
+            Filter = MarinaDocument.LocalizedFileDialogFilter,
+            FileName = Strings.DefaultFileName + MarinaDocument.FileExtension,
+            Title = Strings.SaveDesignTitle,
         };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
@@ -250,12 +293,12 @@ public partial class MainForm : Form
             if (_document is null) _document = MarinaDocument.FromVisualizer(marinaView.Marina, generator);
             else _document.UpdateFrom(marinaView.Marina, generator);
             _document.Save(dialog.FileName);
-            Log($"Saved {Path.GetFileName(dialog.FileName)}");
+            Log(Strings.Format(Strings.LogSaved, Path.GetFileName(dialog.FileName)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Log("The design could not be saved: " + ex.Message);
-            MessageBox.Show(this, ex.Message, "Save design", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Log(Strings.Format(Strings.LogSaveFailed, ex.Message));
+            MessageBox.Show(this, ex.Message, Strings.SaveDesignCaption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 
@@ -263,7 +306,7 @@ public partial class MainForm : Form
     private void ShowExport()
     {
         var objects = marinaView.Marina.ExportObjects();
-        var text = new StringBuilder($"{objects.Length} objects").AppendLine().AppendLine();
+        var text = new StringBuilder(Strings.Format(Strings.ObjectCount, objects.Length)).AppendLine().AppendLine();
         foreach (var element in objects)
         {
             text.AppendLine(element switch
@@ -313,57 +356,57 @@ public partial class MainForm : Form
     /// <summary>A single berth was selected: add our data to the tooltip and offer the commands that make sense for it.</summary>
     private void OnBerthSelected(object? sender, BerthSelectedEventArgs e)
     {
-        Log($"Selected {e.BerthId} ({e.Status}) by {e.Reason}");
+        Log(Strings.Format(Strings.LogSelected, e.BerthId, e.Status, e.Reason));
 
         if (e.ExternalData.TryGet<DateTime>(CheckedInAtKey, out var checkedInAt))
         {
-            e.Tooltip.AddLine("Checked in", checkedInAt.ToString("g"));
+            e.Tooltip.AddLine(Strings.CheckedIn, checkedInAt.ToString("g"));
         }
 
         switch (e.Status)
         {
             case BerthStatus.Free:
-                e.Actions.Add(CheckIn, "Check in", icon: "⚓").Style = BerthActionStyle.Primary;
-                e.Actions.Add(Reserve, "Reserve", icon: "📅");
+                e.Actions.Add(CheckIn, Strings.CheckIn, icon: "⚓").Style = BerthActionStyle.Primary;
+                e.Actions.Add(Reserve, Strings.Reserve, icon: "📅");
                 break;
             case BerthStatus.Reserved:
-                e.Actions.Add(CheckIn, "Boat arrived", icon: "⚓").Style = BerthActionStyle.Primary;
-                e.Actions.Add(CheckOut, "Cancel reservation", icon: "✖").Style = BerthActionStyle.Danger;
+                e.Actions.Add(CheckIn, Strings.BoatArrived, icon: "⚓").Style = BerthActionStyle.Primary;
+                e.Actions.Add(CheckOut, Strings.CancelReservation, icon: "✖").Style = BerthActionStyle.Danger;
                 break;
             case BerthStatus.Occupied:
-                e.Actions.Add(OwnerAway, "Owner away (temporarily free)", icon: "⛵");
-                e.Actions.Add(CheckOut, "Check out", icon: "⇥").Style = BerthActionStyle.Danger;
+                e.Actions.Add(OwnerAway, Strings.OwnerAwayAction, icon: "⛵");
+                e.Actions.Add(CheckOut, Strings.CheckOut, icon: "⇥").Style = BerthActionStyle.Danger;
                 break;
             case BerthStatus.TemporarilyFree:
-                e.Actions.Add(CheckIn, "Owner returned", icon: "⚓").Style = BerthActionStyle.Primary;
-                e.Actions.Add(CheckOut, "End contract", icon: "⇥").Style = BerthActionStyle.Danger;
+                e.Actions.Add(CheckIn, Strings.OwnerReturned, icon: "⚓").Style = BerthActionStyle.Primary;
+                e.Actions.Add(CheckOut, Strings.EndContract, icon: "⇥").Style = BerthActionStyle.Danger;
                 break;
         }
 
-        if (e.Berth is not null) e.Actions.Add(ReleaseMultiBerth, "Release multi-berth", icon: "⛓");
+        if (e.Berth is not null) e.Actions.Add(ReleaseMultiBerth, Strings.ReleaseMultiBerth, icon: "⛓");
 
-        e.Actions.Add(FocusCamera, "Focus camera", icon: "🎯").BeginGroup = true;
-        e.Actions.Add(Maintenance, "Maintenance (disable)", icon: "🛠");
-        e.Actions.Add(Lock, "Lock (read-only)", icon: "🔒");
+        e.Actions.Add(FocusCamera, Strings.FocusCamera, icon: "🎯").BeginGroup = true;
+        e.Actions.Add(Maintenance, Strings.MaintenanceAction, icon: "🛠");
+        e.Actions.Add(Lock, Strings.LockAction, icon: "🔒");
     }
 
     /// <summary>Several berths are selected (Ctrl+click or Shift+click): offer commands for all of them.</summary>
     private void OnMultiBerthSelected(object? sender, MultiBerthSelectedEventArgs e)
     {
-        Log($"Selected {e.Berths.Count} berths: {string.Join(", ", e.BerthIds)}");
+        Log(Strings.Format(Strings.LogSelectedSeveral, e.Berths.Count, string.Join(", ", e.BerthIds)));
 
-        var moor = e.Actions.Add(MoorAlongside, "Moor one yacht alongside", enabled: CanMoorAlongside(e.Berths), icon: "🛥");
+        var moor = e.Actions.Add(MoorAlongside, Strings.MoorOneYacht, enabled: CanMoorAlongside(e.Berths), icon: "🛥");
         moor.Style = BerthActionStyle.Primary;
-        moor.Description = "Needs two or more free berths on the same pier.";
-        e.Actions.Add(CheckOut, $"Check out {e.ActionableBerths.Count} berths", icon: "⇥").Style = BerthActionStyle.Danger;
-        e.Actions.Add(FocusCamera, "Focus camera on all", icon: "🎯").BeginGroup = true;
-        e.Actions.Add(Maintenance, "Maintenance (disable all)", icon: "🛠");
+        moor.Description = Strings.MoorNeeds;
+        e.Actions.Add(CheckOut, Strings.Format(Strings.CheckOutBerths, e.ActionableBerths.Count), icon: "⇥").Style = BerthActionStyle.Danger;
+        e.Actions.Add(FocusCamera, Strings.FocusCameraAll, icon: "🎯").BeginGroup = true;
+        e.Actions.Add(Maintenance, Strings.MaintenanceAll, icon: "🛠");
     }
 
     /// <summary>The user clicked an action in the 3D view: run the same command as the button on the form.</summary>
     private void OnBerthActionInvoked(object? sender, BerthActionInvokedEventArgs e)
     {
-        Log($"Action '{e.ActionId}' on {string.Join(", ", e.Berths.Select(s => s.Id))}");
+        Log(Strings.Format(Strings.LogAction, e.ActionId, string.Join(", ", e.Berths.Select(s => s.Id))));
         RunCommand(e.ActionId, e.ActionableBerths);
     }
 
@@ -416,7 +459,7 @@ public partial class MainForm : Form
         var pierId = marina.SelectedBerth?.PierId ?? (marina.GetPiers() is { Count: > 0 } piers ? piers[0].Id : null);
         if (marina.SelectedBerth?.LandAreaId is null && pierId is null)
         {
-            Log("There is no pier to select yet.");
+            Log(Strings.LogNoPier);
             return;
         }
 
@@ -425,7 +468,7 @@ public partial class MainForm : Form
             : marina.GetBerthsByPier(pierId!).Select(s => s.Id);
 
         var result = marina.SetSelection(berthIds, focusCamera: true);
-        foreach (var rejected in result.Rejected) Log($"Not selected: {rejected.BerthId} ({rejected.Reason})");
+        foreach (var rejected in result.Rejected) Log(Strings.Format(Strings.LogNotSelected, rejected.BerthId, rejected.Reason));
     }
 
     /// <summary>Clears Disabled / Read-only on every berth.</summary>
@@ -476,11 +519,11 @@ public partial class MainForm : Form
     /// </summary>
     private void OnMarinaViewRenderError(object? sender, ThreadExceptionEventArgs e)
     {
-        Log("Render error: " + e.Exception.Message);
+        Log(Strings.Format(Strings.LogRenderError, e.Exception.Message));
         var answer = MessageBox.Show(
             this,
-            $"The 3D view could not draw the marina:\n\n{e.Exception.Message}\n\nTry again?",
-            "Render error",
+            Strings.Format(Strings.RenderErrorBody, e.Exception.Message),
+            Strings.RenderErrorTitle,
             MessageBoxButtons.RetryCancel,
             MessageBoxIcon.Error);
         if (answer == DialogResult.Retry) marinaView.RetryRendering();
@@ -489,7 +532,7 @@ public partial class MainForm : Form
     private void OnStatusTimerTick(object sender, EventArgs e)
     {
         var pose = marinaView.Marina.Camera.Pose;
-        lblCameraPose.Text = $"Camera: yaw {pose.YawDegrees % 360:0}°, pitch {pose.PitchDegrees:0}°, distance {pose.Distance:0} m";
+        lblCameraPose.Text = Strings.Format(Strings.CameraPose, pose.YawDegrees % 360, pose.PitchDegrees, pose.Distance);
         if (string.IsNullOrEmpty(_lblRenderer.Text) && marinaView.RendererDescription is { Length: > 0 } renderer) _lblRenderer.Text = renderer;
     }
 
@@ -500,7 +543,7 @@ public partial class MainForm : Form
         var marina = marinaView.Marina;
         if (berths.Count == 0)
         {
-            Log("Select a berth first.");
+            Log(Strings.LogSelectFirst);
             return;
         }
 
@@ -553,12 +596,12 @@ public partial class MainForm : Form
             case MoorAlongside:
                 if (!CanMoorAlongside(berths))
                 {
-                    MessageBox.Show(this, "Select two or more free berths on the same pier (Ctrl+click or Shift+click).", "Moor alongside");
+                    MessageBox.Show(this, Strings.MoorAlongsideSelect, Strings.MoorAlongsideTitle);
                     return;
                 }
 
                 var span = berths.Sum(s => s.Width);
-                var yacht = new Boat($"YACHT-{_random.Next(1000, 9999)}", "Visiting yacht", BoatType.MotorYacht)
+                var yacht = new Boat($"YACHT-{_random.Next(1000, 9999)}", Strings.VisitingYacht, BoatType.MotorYacht)
                 {
                     LengthMeters = span - 1.5f,
                     BeamMeters = Math.Clamp(span * 0.25f, 3f, berths.Min(s => s.Length) - 2f),
@@ -592,31 +635,31 @@ public partial class MainForm : Form
 
         if (berths.Count == 0)
         {
-            text.AppendLine("Click a berth in the 3D view.");
-            text.AppendLine("Ctrl+click or Shift+click selects several, right-click shows actions.");
+            text.AppendLine(Strings.DetailsNothing);
+            text.AppendLine(Strings.DetailsNothingMore);
         }
         else if (berths.Count > 1)
         {
-            text.AppendLine($"{berths.Count} berths selected:");
+            text.AppendLine(Strings.Format(Strings.DetailsSeveral, berths.Count));
             foreach (var s in berths) text.AppendLine($"  {s.DisplayName,-10} {s.Status.GetDisplayName(),-17} {s.Boat?.Name}");
         }
         else
         {
             var berth = berths[0];
             var where = berth.LandAreaId is { } landAreaId
-                ? $"on land: {marinaView.Marina.GetLandArea(landAreaId)?.DisplayName}"
+                ? Strings.Format(Strings.DetailsOnLand, marinaView.Marina.GetLandArea(landAreaId)?.DisplayName)
                 : marinaView.Marina.GetPier(berth.PierId!)?.Name;
-            text.AppendLine($"Berth:   {berth.DisplayName}  ({where})");
-            text.AppendLine($"Status:  {berth.Status.GetDisplayName()}{(berth.IsReadOnly ? " (locked)" : "")}");
-            text.AppendLine($"Size:    {berth.Length:0.0} x {berth.Width:0.0} m");
+            text.AppendLine(Strings.Format(Strings.DetailsBerth, berth.DisplayName, where));
+            text.AppendLine(Strings.Format(berth.IsReadOnly ? Strings.DetailsStatusLocked : Strings.DetailsStatus, berth.Status.GetDisplayName()));
+            text.AppendLine(Strings.Format(Strings.DetailsSize, berth.Length, berth.Width));
             if (berth.Boat is { } boat)
             {
-                text.AppendLine($"Boat:    {boat.Name} ({boat.TypeDisplayName}, {boat.LengthMeters:0.0} m)");
-                text.AppendLine($"Owner:   {boat.OwnerName}");
+                text.AppendLine(Strings.Format(Strings.DetailsBoat, boat.Name, boat.TypeDisplayName, boat.LengthMeters));
+                text.AppendLine(Strings.Format(Strings.DetailsOwner, boat.OwnerName));
             }
 
-            if (berth.MultiBerthId is not null) text.AppendLine($"Berth:   part of multi-berth {berth.MultiBerthId}");
-            if (berth.ExternalData.TryGet<DateTime>(CheckedInAtKey, out var checkedInAt)) text.AppendLine($"Checked in: {checkedInAt:g}");
+            if (berth.MultiBerthId is not null) text.AppendLine(Strings.Format(Strings.DetailsMultiBerth, berth.MultiBerthId));
+            if (berth.ExternalData.TryGet<DateTime>(CheckedInAtKey, out var checkedInAt)) text.AppendLine(Strings.Format(Strings.DetailsCheckedIn, checkedInAt));
         }
 
         txtBerthDetails.Text = text.ToString();
@@ -625,7 +668,7 @@ public partial class MainForm : Form
     private void ShowStatistics()
     {
         var s = marinaView.Marina.GetStatistics();
-        lblStatistics.Text = $"{s.TotalBerths} berths · {s.Free} free · {s.Occupied} occupied · {s.Reserved} reserved · {s.TemporarilyFree} temp. free · {s.OccupancyRate:P0} occupancy";
+        lblStatistics.Text = Strings.Format(Strings.Statistics, s.TotalBerths, s.Free, s.Occupied, s.Reserved, s.TemporarilyFree, s.OccupancyRate);
     }
 
     /// <summary>Lists the views that are switched on, keeping the one chosen (the Overview at first) selected.</summary>

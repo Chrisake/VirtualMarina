@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    The Greek text for VirtualMarina.SampleData. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!--
+    The Greek text for VirtualMarina.SampleData. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <data name="MarinaName">
+    <value>Δοκιμαστικό λιμάνι VirtualMarina</value>
+  </data>
+  <data name="MainQuay">
+    <value>Κεντρικό κρηπίδωμα</value>
+  </data>
+  <data name="Boatyard">
+    <value>Καρνάγιο</value>
+  </data>
+  <data name="EastMole">
+    <value>Ανατολικός μώλος (συντήρηση)</value>
+  </data>
+  <data name="Park">
+    <value>Πάρκο</value>
+  </data>
+  <data name="PierA">
+    <value>Προβλήτα A (σκυρόδεμα)</value>
+  </data>
+  <data name="PierB">
+    <value>Προβλήτα B</value>
+  </data>
+  <data name="PierC">
+    <value>Προβλήτα C (πολύγαστρα)</value>
+  </data>
+  <data name="PierD">
+    <value>Προβλήτα D (θαλαμηγοί / τζετ σκι)</value>
+  </data>
+  <data name="PierE">
+    <value>Προβλήτα E (κατά μήκος του μώλου)</value>
+  </data>
+  <data name="PierW">
+    <value>Προβλήτα W (τοίχος κρηπιδώματος)</value>
+  </data>
+  <data name="BerthUnderMaintenance">
+    <value>{0} (συντήρηση)</value>
+  </data>
+  <data name="BerthLift">
+    <value>{0} (ανυψωτικό)</value>
+  </data>
+  <data name="GuestBerthLabel">
+    <value>{0} Επισκέπτης {1}</value>
+  </data>
+  <data name="KindDryStorage">
+    <value>Φύλαξη στην ξηρά</value>
+  </data>
+  <data name="KindGuestBerth">
+    <value>Θέση επισκεπτών</value>
+  </data>
+  <data name="Yes">
+    <value>Ναι</value>
+  </data>
+  <data name="Contract">
+    <value>Συμβόλαιο</value>
+  </data>
+  <data name="Balance">
+    <value>Υπόλοιπο</value>
+  </data>
+  <data name="DailyRate">
+    <value>Ημερήσια χρέωση</value>
+  </data>
+  <data name="OpenedTimes">
+    <value>Άνοιξε {0} φορές σε αυτή τη συνεδρία</value>
+  </data>
+  <data name="CombinedWidth">
+    <value>Συνολικό πλάτος</value>
+  </data>
+  <data name="CheckIn">
+    <value>Άφιξη σκάφους χωρίς κράτηση</value>
+  </data>
+  <data name="Reserve">
+    <value>Κράτηση…</value>
+  </data>
+  <data name="MarkArrived">
+    <value>Καταχώριση άφιξης</value>
+  </data>
+  <data name="CancelReservation">
+    <value>Ακύρωση κράτησης</value>
+  </data>
+  <data name="OwnerAway">
+    <value>Απουσία ιδιοκτήτη (προσωρινά ελεύθερη)</value>
+  </data>
+  <data name="CheckOut">
+    <value>Αναχώρηση</value>
+  </data>
+  <data name="OwnerReturned">
+    <value>Επιστροφή ιδιοκτήτη</value>
+  </data>
+  <data name="EndContract">
+    <value>Λήξη συμβολαίου (ελεύθερη θέση)</value>
+  </data>
+  <data name="ReleaseMultiBerth">
+    <value>Αποδέσμευση πολλαπλής θέσης ({0} θέσεις)</value>
+  </data>
+  <data name="LaunchNoBerth">
+    <value>Καθέλκυση (δεν χωρά σε ελεύθερη θέση)</value>
+  </data>
+  <data name="LaunchTo">
+    <value>Καθέλκυση στη θέση {0}</value>
+  </data>
+  <data name="HaulOutFull">
+    <value>Ανέλκυση (το καρνάγιο είναι πλήρες)</value>
+  </data>
+  <data name="HaulOutTo">
+    <value>Ανέλκυση στη θέση {0}</value>
+  </data>
+  <data name="OpenContract">
+    <value>Άνοιγμα συμβολαίου…</value>
+  </data>
+  <data name="NoBoatAssigned">
+    <value>Η θέση δεν έχει σκάφος.</value>
+  </data>
+  <data name="FocusTopDown">
+    <value>Εστίαση κάμερας (κάτοψη)</value>
+  </data>
+  <data name="LockBerth">
+    <value>Κλείδωμα θέσης (μόνο για ανάγνωση)</value>
+  </data>
+  <data name="PutUnderMaintenance">
+    <value>Σε συντήρηση (απενεργοποίηση)</value>
+  </data>
+  <data name="HideBerth">
+    <value>Απόκρυψη θέσης</value>
+  </data>
+  <data name="MoorAlongsideBerths">
+    <value>Πλαγιοδέτηση μιας θαλαμηγού σε {0} θέσεις</value>
+  </data>
+  <data name="MoorAlongsideNeeds">
+    <value>Επιλέξτε δύο ή περισσότερες ελεύθερες θέσεις της ίδιας προβλήτας (καμία κλειδωμένη).</value>
+  </data>
+  <data name="FocusAll">
+    <value>Εστίαση και στις {0} (κάτοψη)</value>
+  </data>
+  <data name="MarkTemporarilyFree">
+    <value>Κατειλημμένες σε προσωρινά ελεύθερες</value>
+  </data>
+  <data name="FreeBerths">
+    <value>Αποδέσμευση θέσεων ({0})</value>
+  </data>
+  <data name="LockAll">
+    <value>Κλείδωμα όλων (μόνο για ανάγνωση)</value>
+  </data>
+  <data name="AllUnderMaintenance">
+    <value>Όλες σε συντήρηση</value>
+  </data>
+  <data name="GuestYachtName">
+    <value>Επισκέπτης σε πλαγιοδέτηση</value>
+  </data>
+  <data name="GuestYachtOwner">
+    <value>Θαλαμηγός επισκέπτης</value>
+  </data>
+  <data name="LogWouldOpenContract" xml:space="preserve">
+    <value>  -&gt; θα άνοιγε το συμβόλαιο {0} για: {1}</value>
+  </data>
+  <data name="LogNoContract">
+    <value>(κανένα)</value>
+  </data>
+  <data name="LogSelectTwoBerths">
+    <value>Επιλέξτε τουλάχιστον δύο θέσεις (Ctrl+κλικ ή Shift+κλικ) για πλαγιοδέτηση θαλαμηγού.</value>
+  </data>
+  <data name="LogYachtAlongside">
+    <value>Θέση           {0}: θαλαμηγός {1:0.0} m σε πλαγιοδέτηση στις {2}</value>
+  </data>
+  <data name="LogCannotMoor">
+    <value>Η πλαγιοδέτηση δεν είναι δυνατή: {0}</value>
+  </data>
+  <data name="LogNoBerthFits">
+    <value>Το σκάφος δεν χωρά σε καμία ελεύθερη θέση.</value>
+  </data>
+  <data name="LogBoatyardFull">
+    <value>Το καρνάγιο δεν έχει ελεύθερη θέση για αυτό το σκάφος.</value>
+  </data>
+  <data name="LogLaunched">
+    <value>Καθέλκυση      {0}: {1} -&gt; {2} (αλλαγές: {3})</value>
+  </data>
+  <data name="LogHauledOut">
+    <value>Ανέλκυση       {0}: {1} -&gt; {2} (αλλαγές: {3})</value>
+  </data>
+  <data name="LogFlagsReset">
+    <value>Καθαρίστηκαν οι σημάνσεις σε {0} θέσεις</value>
+  </data>
+  <data name="LogContractLoaded" xml:space="preserve">
+    <value>  -&gt; φορτώθηκε το συμβόλαιο {0} για τη θέση {1} στο ExternalData</value>
+  </data>
+</root>

@@ -200,7 +200,7 @@ public partial class MarinaView : ComponentBase, IAsyncDisposable
 
         if (JS is not IJSInProcessRuntime)
         {
-            await FailAsync("MarinaView requires Blazor WebAssembly (synchronous JS interop).");
+            await FailAsync(Strings.WebAssemblyRequired);
             return;
         }
 
@@ -219,7 +219,7 @@ public partial class MarinaView : ComponentBase, IAsyncDisposable
             _viewId = _module.Invoke<int>("createView", _canvas, _selfReference, _popupElement);
             if (_viewId < 0)
             {
-                await FailAsync("WebGL 2 is not available in this browser.");
+                await FailAsync(Strings.WebGlUnavailable);
                 return;
             }
 

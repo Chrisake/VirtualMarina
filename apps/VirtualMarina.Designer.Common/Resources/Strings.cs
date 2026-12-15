@@ -11,7 +11,7 @@ internal static class Strings
 {
     private static readonly ResourceText Text = new("VirtualMarina.Designer.Resources.Strings", typeof(Strings).Assembly);
 
-    /// <summary>Culture used to look the text up; null (the default) follows <see cref="CultureInfo.CurrentUICulture"/>.</summary>
+    /// <summary>Culture used for this assembly's text alone; null (the default) settles it as <see cref="ResourceText.DisplayCulture"/> says.</summary>
     internal static CultureInfo? Culture { get => Text.Culture; set => Text.Culture = value; }
 
     /// <summary>The text of a resource by name, or the name itself when the resource is missing.</summary>
@@ -1208,4 +1208,55 @@ internal static class Strings
 
     /// <summary>"No"</summary>
     internal static string DialogNo => Get("DialogNo");
+
+    // ---- Compass ----------------------------------------------------------------------------------------
+
+    /// <summary>"N"</summary>
+    internal static string CompassNorth => Get("CompassNorth");
+
+    /// <summary>"E"</summary>
+    internal static string CompassEast => Get("CompassEast");
+
+    /// <summary>"S"</summary>
+    internal static string CompassSouth => Get("CompassSouth");
+
+    /// <summary>"W"</summary>
+    internal static string CompassWest => Get("CompassWest");
+
+    // ---- Files in the browser ---------------------------------------------------------------------------
+
+    /// <summary>"Marina design"</summary>
+    internal static string DesignFileType => Get("DesignFileType");
+
+    /// <summary>"Permission to write the file was refused."</summary>
+    internal static string FileWriteRefused => Get("FileWriteRefused");
+
+    // ---- Desktop launcher -------------------------------------------------------------------------------
+
+    /// <summary>"{0} is running at {1}"</summary>
+    internal static string LauncherRunning => Get("LauncherRunning");
+
+    /// <summary>"no browser (--no-browser)"</summary>
+    internal static string LauncherNoBrowserAsked => Get("LauncherNoBrowserAsked");
+
+    /// <summary>"the default browser"</summary>
+    internal static string LauncherDefaultBrowser => Get("LauncherDefaultBrowser");
+
+    /// <summary>"No browser could be opened. Open this address in one: {0}"</summary>
+    internal static string LauncherOpenThisAddress => Get("LauncherOpenThisAddress");
+
+    /// <summary>"Opened in {0}. Close the window, or press Ctrl+C here, to stop."</summary>
+    internal static string LauncherOpenedIn => Get("LauncherOpenedIn");
+
+    /// <summary>"No browser was opened: open that address in a browser. The designer stops a few seconds after its last window closes, or with Ctrl+C here."</summary>
+    internal static string LauncherNotOpened => Get("LauncherNotOpened");
+
+    /// <summary>"No designer window connected within a minute; stopping."</summary>
+    internal static string LauncherNeverConnected => Get("LauncherNeverConnected");
+
+    /// <summary>"The designer window was closed; stopping."</summary>
+    internal static string LauncherWindowClosed => Get("LauncherWindowClosed");
+
+    /// <summary>"Stopping."</summary>
+    internal static string LauncherStopping => Get("LauncherStopping");
 }

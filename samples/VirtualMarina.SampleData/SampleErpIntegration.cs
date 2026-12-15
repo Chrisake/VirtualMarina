@@ -2,6 +2,7 @@
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Camera;
 using VirtualMarina.Core.Domain;
+using VirtualMarina.SampleData.Resources;
 
 namespace VirtualMarina.SampleData;
 
@@ -60,31 +61,31 @@ public sealed class SampleErpIntegration : IDisposable
         if (berth.Boat is not null && berth.Status != BerthStatus.Reserved)
         {
             var contract = e.ExternalData.GetOrAdd(ContractKey, () => CreateContract(berth));
-            e.Tooltip.AddLine("Contract", contract.Number);
-            e.Tooltip.AddLine("Balance", contract.Balance.ToString("C", CultureInfo.GetCultureInfo("el-GR")), emphasize: contract.Balance > 0);
+            e.Tooltip.AddLine(Strings.Contract, contract.Number);
+            e.Tooltip.AddLine(Strings.Balance, contract.Balance.ToString("C", CultureInfo.GetCultureInfo("el-GR")), emphasize: contract.Balance > 0);
         }
 
-        if (berth.Metadata.TryGetValue("DailyRate", out var rate)) e.Tooltip.AddLine("Daily rate", rate);
-        if (e.ExternalData.Get<int>(ViewCountKey) is > 1 and var views) e.Tooltip.Footer = $"Opened {views} times this session";
+        if (berth.Metadata.TryGetValue("DailyRate", out var rate)) e.Tooltip.AddLine(Strings.DailyRate, rate);
+        if (e.ExternalData.Get<int>(ViewCountKey) is > 1 and var views) e.Tooltip.Footer = Strings.Format(Strings.OpenedTimes, views);
 
         // Actions depend on the berth's state.
         var a = e.Actions;
         AddStatusActions(a, berth.Status);
 
-        if (e.MultiBerth is not null) Danger(a.Add("release-berth", $"Release multi-berth ({e.MultiBerth.BerthIds.Count} berths)", icon: "⛓"));
+        if (e.MultiBerth is not null) Danger(a.Add("release-berth", Strings.Format(Strings.ReleaseMultiBerth, e.MultiBerth.BerthIds.Count), icon: "⛓"));
 
         // Moving boats between the water and the boatyard.
         if (berth.Boat is { } stored && berth.Status == BerthStatus.Occupied && e.MultiBerth is null) AddMoveAction(a, berth, stored);
 
-        var contractAction = a.Add("contract", "Open contract…", enabled: berth.Boat is not null, icon: "📄");
+        var contractAction = a.Add("contract", Strings.OpenContract, enabled: berth.Boat is not null, icon: "📄");
         contractAction.BeginGroup = true;
         contractAction.ShortcutText = "Ctrl+O";
-        if (berth.Boat is null) contractAction.Description = "No boat is assigned to this berth.";
+        if (berth.Boat is null) contractAction.Description = Strings.NoBoatAssigned;
 
-        a.Add("focus", "Focus camera (top down)", icon: "🎯");
-        a.Add("readonly", "Lock berth (read-only)", icon: "🔒").BeginGroup = true;
-        Danger(a.Add("maintenance", "Put under maintenance (disable)", icon: "🛠"));
-        a.Add("hide", "Hide berth", icon: "🙈");
+        a.Add("focus", Strings.FocusTopDown, icon: "🎯");
+        a.Add("readonly", Strings.LockBerth, icon: "🔒").BeginGroup = true;
+        Danger(a.Add("maintenance", Strings.PutUnderMaintenance, icon: "🛠"));
+        a.Add("hide", Strings.HideBerth, icon: "🙈");
     }
 
     /// <summary>What can be done with a berth in its current state.</summary>
@@ -93,20 +94,20 @@ public sealed class SampleErpIntegration : IDisposable
         switch (status)
         {
             case BerthStatus.Free:
-                Primary(a.Add("checkin", "Check in walk-in boat", icon: "⚓"));
-                a.Add("reserve", "Reserve…", icon: "📅");
+                Primary(a.Add("checkin", Strings.CheckIn, icon: "⚓"));
+                a.Add("reserve", Strings.Reserve, icon: "📅");
                 break;
             case BerthStatus.Reserved:
-                Primary(a.Add("arrive", "Mark arrived", icon: "⚓"));
-                Danger(a.Add("cancel", "Cancel reservation", icon: "✖"));
+                Primary(a.Add("arrive", Strings.MarkArrived, icon: "⚓"));
+                Danger(a.Add("cancel", Strings.CancelReservation, icon: "✖"));
                 break;
             case BerthStatus.Occupied:
-                a.Add("tempfree", "Owner away (temporarily free)", icon: "⛵");
-                Danger(a.Add("checkout", "Check out", icon: "⇥"));
+                a.Add("tempfree", Strings.OwnerAway, icon: "⛵");
+                Danger(a.Add("checkout", Strings.CheckOut, icon: "⇥"));
                 break;
             case BerthStatus.TemporarilyFree:
-                Primary(a.Add("returned", "Owner returned", icon: "⚓"));
-                a.Add("checkout", "End contract (free berth)", icon: "⇥");
+                Primary(a.Add("returned", Strings.OwnerReturned, icon: "⚓"));
+                a.Add("checkout", Strings.EndContract, icon: "⇥");
                 break;
         }
     }
@@ -117,13 +118,13 @@ public sealed class SampleErpIntegration : IDisposable
         if (berth.IsOnLand)
         {
             var target = MockMarinaFactory.FindFreeWaterBerth(_marina, stored);
-            var launch = a.Add("launch", target is null ? "Launch (no free berth fits)" : $"Launch to {target.DisplayName}", enabled: target is not null, icon: "🌊");
+            var launch = a.Add("launch", target is null ? Strings.LaunchNoBerth : Strings.Format(Strings.LaunchTo, target.DisplayName), enabled: target is not null, icon: "🌊");
             launch.BeginGroup = true;
         }
         else
         {
             var target = MockMarinaFactory.FindFreeLandBerth(_marina, stored);
-            var haulOut = a.Add("haulout", target is null ? "Haul out (boatyard full)" : $"Haul out to {target.DisplayName}", enabled: target is not null, icon: "🏗");
+            var haulOut = a.Add("haulout", target is null ? Strings.HaulOutFull : Strings.Format(Strings.HaulOutTo, target.DisplayName), enabled: target is not null, icon: "🏗");
             haulOut.BeginGroup = true;
         }
     }
@@ -134,23 +135,23 @@ public sealed class SampleErpIntegration : IDisposable
 
         var actionable = e.ActionableBerths;
         var width = actionable.Sum(s => s.Width);
-        e.Tooltip.AddLine("Combined width", string.Format(CultureInfo.CurrentCulture, "{0:0.0} m", width));
+        e.Tooltip.AddLine(Strings.CombinedWidth, string.Format(CultureInfo.CurrentCulture, "{0:0.0} m", width));
 
         // Any number of berths (two or more) can take one boat alongside.
         var canMoorAlongside = actionable.Count >= 2 && actionable.Count == e.Berths.Count &&
             actionable.All(s => s.Status == BerthStatus.Free && s.MultiBerthId is null) &&
             actionable.All(s => s.PierId is not null) &&
             actionable.Select(s => s.PierId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1;
-        var moor = e.Actions.Add("moor-alongside", $"Moor one yacht alongside {actionable.Count} berths", enabled: canMoorAlongside, icon: "🛥");
+        var moor = e.Actions.Add("moor-alongside", Strings.Format(Strings.MoorAlongsideBerths, actionable.Count), enabled: canMoorAlongside, icon: "🛥");
         moor.Style = BerthActionStyle.Primary;
-        if (!canMoorAlongside) moor.Description = "Select two or more free berths on the same pier (none read-only).";
+        if (!canMoorAlongside) moor.Description = Strings.MoorAlongsideNeeds;
 
-        var focus = e.Actions.Add("focus-all", $"Focus camera on all {e.Berths.Count} (top down)", icon: "🎯");
+        var focus = e.Actions.Add("focus-all", Strings.Format(Strings.FocusAll, e.Berths.Count), icon: "🎯");
         focus.KeepOpen = true;
-        e.Actions.Add("tempfree-all", "Mark occupied berths temporarily free", enabled: actionable.Any(s => s.Status == BerthStatus.Occupied), icon: "⛵");
-        Danger(e.Actions.Add("free-all", $"Free {actionable.Count} berth(s)", enabled: actionable.Count > 0, icon: "⇥"));
-        e.Actions.Add("readonly-all", "Lock all (read-only)", icon: "🔒").BeginGroup = true;
-        Danger(e.Actions.Add("maintenance-all", "Put all under maintenance", icon: "🛠"));
+        e.Actions.Add("tempfree-all", Strings.MarkTemporarilyFree, enabled: actionable.Any(s => s.Status == BerthStatus.Occupied), icon: "⛵");
+        Danger(e.Actions.Add("free-all", Strings.Format(Strings.FreeBerths, actionable.Count), enabled: actionable.Count > 0, icon: "⇥"));
+        e.Actions.Add("readonly-all", Strings.LockAll, icon: "🔒").BeginGroup = true;
+        Danger(e.Actions.Add("maintenance-all", Strings.AllUnderMaintenance, icon: "🛠"));
     }
 
     private void OnBerthActionInvoked(object? sender, BerthActionInvokedEventArgs e)
@@ -188,7 +189,7 @@ public sealed class SampleErpIntegration : IDisposable
                 break;
             case "contract":
                 var contract = berth.ExternalData.Get<SampleContract>(ContractKey);
-                _log($"  -> would open contract {contract?.Number ?? "(none)"} for {berth.Boat?.Name}");
+                _log(Strings.Format(Strings.LogWouldOpenContract, contract?.Number ?? Strings.LogNoContract, berth.Boat?.Name));
                 e.KeepPopupOpen = true;
                 break;
             case "focus":
@@ -227,28 +228,28 @@ public sealed class SampleErpIntegration : IDisposable
         var berths = berthIds.Select(_marina.GetBerth).OfType<Berth>().ToList();
         if (berths.Count < 2)
         {
-            _log("Select at least two berths (Ctrl+click or Shift+click) to moor a yacht alongside.");
+            _log(Strings.LogSelectTwoBerths);
             return null;
         }
 
         var span = berths.Sum(s => s.Width);
         var depth = berths.Min(s => s.Length);
-        var boat = new Boat($"BT-{_rng.Next(10000, 99999)}", "Alongside Guest", BoatType.MotorYacht)
+        var boat = new Boat($"BT-{_rng.Next(10000, 99999)}", Strings.GuestYachtName, BoatType.MotorYacht)
         {
             LengthMeters = MathF.Round(MathF.Max(6f, span - 1.2f), 1),
             BeamMeters = MathF.Round(Math.Clamp((span - 1.2f) * 0.28f, 2.5f, depth - 1.5f), 1),
-            OwnerName = "Visiting yacht",
+            OwnerName = Strings.GuestYachtOwner,
         };
 
         try
         {
             var berth = _marina.MoorAlongside(berths.Select(s => s.Id), boat);
-            _log($"Berth           {berth.Id}: {boat.LengthMeters:0.0} m yacht alongside {string.Join(", ", berth.BerthIds)}");
+            _log(Strings.Format(Strings.LogYachtAlongside, berth.Id, boat.LengthMeters, string.Join(", ", berth.BerthIds)));
             return berth;
         }
         catch (Exception ex) when (ex is InvalidOperationException or MarinaLayoutException)
         {
-            _log("Cannot moor alongside: " + ex.Message);
+            _log(Strings.Format(Strings.LogCannotMoor, ex.Message));
             return null;
         }
     }
@@ -261,12 +262,12 @@ public sealed class SampleErpIntegration : IDisposable
         var target = launch ? MockMarinaFactory.FindFreeWaterBerth(_marina, boat) : MockMarinaFactory.FindFreeLandBerth(_marina, boat);
         if (target is null)
         {
-            _log(launch ? "No free berth fits this boat." : "The boatyard has no free spot for this boat.");
+            _log(launch ? Strings.LogNoBerthFits : Strings.LogBoatyardFull);
             return null;
         }
 
         var result = _marina.BatchUpdate(new[] { BerthUpdate.Free(from.Id), BerthUpdate.Occupy(target.Id, boat) });
-        _log($"{(launch ? "Launched" : "Hauled out"),-15} {boat.Name}: {from.DisplayName} -> {target.DisplayName} (applied {result.AppliedCount})");
+        _log(Strings.Format(launch ? Strings.LogLaunched : Strings.LogHauledOut, boat.Name, from.DisplayName, target.DisplayName, result.AppliedCount));
         _marina.SelectBerth(target.Id, focusCamera: true);
         return _marina.GetBerth(target.Id);
     }
@@ -275,14 +276,14 @@ public sealed class SampleErpIntegration : IDisposable
     public void ResetAllFlags()
     {
         var result = _marina.SetBerthFlags(_marina.GetBerths().Select(s => s.Id), visible: true, disabled: false, readOnly: false);
-        _log($"Flags reset on {result.AppliedCount} berths");
+        _log(Strings.Format(Strings.LogFlagsReset, result.AppliedCount));
     }
 
     private SampleContract CreateContract(Berth berth)
     {
         var today = _clock.GetLocalNow().Date;
         var number = $"CT-{today.Year}-{_rng.Next(1000, 9999)}";
-        _log($"  -> loaded contract {number} for {berth.Id} into ExternalData");
+        _log(Strings.Format(Strings.LogContractLoaded, number, berth.Id));
         return new SampleContract(number, berth.Boat?.OwnerName ?? "-", _rng.Next(0, 4) == 0 ? _rng.Next(50, 900) : 0m, DateOnly.FromDateTime(today.AddMonths(_rng.Next(1, 12))));
     }
 

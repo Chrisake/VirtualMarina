@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
+using VirtualMarina.Designer.Resources;
 
 namespace VirtualMarina.Designer.Desktop;
 
@@ -119,7 +120,7 @@ internal static class BrowserLauncher
         // No app mode to be had: an ordinary tab in whatever the user browses with.
         var shell = TryStart(new ProcessStartInfo(url) { UseShellExecute = true });
         shell?.Dispose();
-        return new BrowserWindow("the default browser", null, shell is not null);
+        return new BrowserWindow(Strings.LauncherDefaultBrowser, null, shell is not null);
     }
 
     /// <summary>Starts a process, or returns null when the executable is missing or refuses to start.</summary>

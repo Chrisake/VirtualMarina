@@ -11,14 +11,23 @@
 </head>
 <body>
     <div id="app">
-        <div class="loading">Loading VirtualMarina (.NET WebAssembly)…</div>
+        <div class="loading" id="vm-loading">Loading VirtualMarina (.NET WebAssembly)…</div>
     </div>
 
     <div id="blazor-error-ui">
-        An unhandled error has occurred.
-        <a href="" class="reload">Reload</a>
+        <span id="vm-error">An unhandled error has occurred.</span>
+        <a href="" class="reload" id="vm-reload">Reload</a>
         <a class="dismiss">🗙</a>
     </div>
+    <script>
+        // The few words shown before .NET is there to translate them, in the browser's language as the app itself is.
+        if (/^el\b/i.test(navigator.language)) {
+            document.documentElement.lang = "el";
+            document.getElementById("vm-loading").textContent = "Φόρτωση του VirtualMarina (.NET WebAssembly)…";
+            document.getElementById("vm-error").textContent = "Παρουσιάστηκε σφάλμα.";
+            document.getElementById("vm-reload").textContent = "Επαναφόρτωση";
+        }
+    </script>
     <script src="_framework/blazor.webassembly.js"></script>
     <script>
         // Saves a marina design from the test host; a real application would post it to its own backend instead.

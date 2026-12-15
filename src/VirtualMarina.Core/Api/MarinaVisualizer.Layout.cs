@@ -94,7 +94,7 @@ public sealed partial class MarinaVisualizer
     {
         ArgumentNullException.ThrowIfNull(pier);
         ThrowIfInvalid(pier.Validate());
-        if (_piers.ContainsKey(pier.Id)) throw new InvalidOperationException($"Pier '{pier.Id}' already exists.");
+        if (_piers.ContainsKey(pier.Id)) throw new InvalidOperationException(Strings.Format(Strings.ErrorPierExists, pier.Id));
 
         _piers[pier.Id] = pier;
         InvalidateLayoutGeometry();
@@ -107,7 +107,7 @@ public sealed partial class MarinaVisualizer
     {
         ArgumentNullException.ThrowIfNull(pier);
         ThrowIfInvalid(pier.Validate());
-        if (!_piers.TryGetValue(pier.Id, out var existing)) throw new KeyNotFoundException($"Pier '{pier.Id}' does not exist.");
+        if (!_piers.TryGetValue(pier.Id, out var existing)) throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pier.Id));
 
         _piers[existing.Id] = pier with { Id = existing.Id };
         InvalidateLayoutGeometry();
@@ -120,7 +120,7 @@ public sealed partial class MarinaVisualizer
     public Pier UpdatePier(PierUpdate update)
     {
         ArgumentNullException.ThrowIfNull(update);
-        var existing = GetPier(update.PierId) ?? throw new KeyNotFoundException($"Pier '{update.PierId}' does not exist.");
+        var existing = GetPier(update.PierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, update.PierId));
         var updated = update.ApplyTo(existing);
         UpdatePier(updated);
         return _piers[existing.Id];
@@ -135,7 +135,7 @@ public sealed partial class MarinaVisualizer
         var berthIds = BerthsOfPier(pier.Id).Select(berth => berth.Id).ToList();
         if (berthIds.Count > 0 && !removeBerths)
         {
-            throw new InvalidOperationException($"Pier '{pierId}' still has {berthIds.Count} berth(s).");
+            throw new InvalidOperationException(Strings.Format(Strings.ErrorPierHasBerths, pierId, berthIds.Count));
         }
 
         using (BeginUpdate())
@@ -164,7 +164,7 @@ public sealed partial class MarinaVisualizer
     {
         ArgumentNullException.ThrowIfNull(divider);
         ValidateDividerForStorage(divider);
-        if (_dividers.ContainsKey(divider.Id)) throw new InvalidOperationException($"Divider '{divider.Id}' already exists.");
+        if (_dividers.ContainsKey(divider.Id)) throw new InvalidOperationException(Strings.Format(Strings.ErrorDividerExists, divider.Id));
 
         _dividers[divider.Id] = divider;
         InvalidateLayoutGeometry();
@@ -187,7 +187,7 @@ public sealed partial class MarinaVisualizer
     {
         ArgumentNullException.ThrowIfNull(divider);
         ValidateDividerForStorage(divider);
-        if (!_dividers.TryGetValue(divider.Id, out var existing)) throw new KeyNotFoundException($"Divider '{divider.Id}' does not exist.");
+        if (!_dividers.TryGetValue(divider.Id, out var existing)) throw new KeyNotFoundException(Strings.Format(Strings.ErrorDividerNotFound, divider.Id));
 
         _dividers[existing.Id] = divider with { Id = existing.Id };
         InvalidateLayoutGeometry();
@@ -224,7 +224,7 @@ public sealed partial class MarinaVisualizer
     {
         ArgumentNullException.ThrowIfNull(berth);
         ValidateBerthForStorage(berth);
-        if (_berths.ContainsKey(berth.Id)) throw new InvalidOperationException($"Berth '{berth.Id}' already exists.");
+        if (_berths.ContainsKey(berth.Id)) throw new InvalidOperationException(Strings.Format(Strings.ErrorBerthExists, berth.Id));
         if (_multiBerths.ContainsKey(berth.Id))
         {
             throw new MarinaLayoutException(new[] { Strings.Format(Strings.ErrorBerthIdIsMultiBerthId, berth.Id) });
@@ -322,7 +322,7 @@ public sealed partial class MarinaVisualizer
             return existing.Id == newBerthId ? existing : ReplaceBerthId(existing, newBerthId);
         }
 
-        if (_berths.ContainsKey(newBerthId)) throw new InvalidOperationException($"Berth '{newBerthId}' already exists.");
+        if (_berths.ContainsKey(newBerthId)) throw new InvalidOperationException(Strings.Format(Strings.ErrorBerthExists, newBerthId));
         return ReplaceBerthId(existing, newBerthId);
     }
 
@@ -331,12 +331,12 @@ public sealed partial class MarinaVisualizer
     {
         ArgumentNullException.ThrowIfNull(pierId);
         ArgumentException.ThrowIfNullOrWhiteSpace(newPierId);
-        var existing = _piers.TryGetValue(pierId, out var found) ? found : throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var existing = _piers.TryGetValue(pierId, out var found) ? found : throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
         newPierId = newPierId.Trim();
 
         if (!IdComparer.Equals(existing.Id, newPierId) && _piers.ContainsKey(newPierId))
         {
-            throw new InvalidOperationException($"Pier '{newPierId}' already exists.");
+            throw new InvalidOperationException(Strings.Format(Strings.ErrorPierExists, newPierId));
         }
 
         if (existing.Id == newPierId) return existing;
@@ -381,7 +381,7 @@ public sealed partial class MarinaVisualizer
     {
         ArgumentNullException.ThrowIfNull(landArea);
         ThrowIfInvalid(landArea.Validate());
-        if (_landAreas.ContainsKey(landArea.Id)) throw new InvalidOperationException($"Land area '{landArea.Id}' already exists.");
+        if (_landAreas.ContainsKey(landArea.Id)) throw new InvalidOperationException(Strings.Format(Strings.ErrorLandExists, landArea.Id));
 
         _landAreas[landArea.Id] = landArea;
         RegisterLandMesh(landArea);
@@ -402,7 +402,7 @@ public sealed partial class MarinaVisualizer
         var existing = GetLandArea(landArea.Id);
         var sameOutline = existing is not null && existing.Points.SequenceEqual(landArea.Points);
         ThrowIfInvalid(landArea.Validate(checkOutline: !sameOutline));
-        if (existing is null) throw new KeyNotFoundException($"Land area '{landArea.Id}' does not exist.");
+        if (existing is null) throw new KeyNotFoundException(Strings.Format(Strings.ErrorLandNotFound, landArea.Id));
 
         var updated = landArea with { Id = existing.Id };
         _landAreas[existing.Id] = updated;
@@ -423,7 +423,7 @@ public sealed partial class MarinaVisualizer
         var berthIds = BerthsOfLandArea(land.Id).Select(berth => berth.Id).ToList();
         if (berthIds.Count > 0 && !removeBerths)
         {
-            throw new InvalidOperationException($"Land area '{landAreaId}' still has {berthIds.Count} berth(s).");
+            throw new InvalidOperationException(Strings.Format(Strings.ErrorLandHasBerths, landAreaId, berthIds.Count));
         }
 
         // Removing land berths too is coalesced into one BatchUpdated notification.
@@ -634,9 +634,9 @@ public sealed partial class MarinaVisualizer
         var moving = new List<(Berth Existing, string To)>(renames.Count);
         foreach (var (from, to) in renames)
         {
-            if (string.IsNullOrWhiteSpace(to)) throw new ArgumentException("A berth cannot be renamed to a blank name.", nameof(renames));
+            if (string.IsNullOrWhiteSpace(to)) throw new ArgumentException(Strings.ErrorRenameToBlank, nameof(renames));
             var existing = RequireBerth(from);
-            if (!sources.Add(existing.Id)) throw new ArgumentException($"Berth '{existing.Id}' is renamed twice.", nameof(renames));
+            if (!sources.Add(existing.Id)) throw new ArgumentException(Strings.Format(Strings.ErrorRenamedTwice, existing.Id), nameof(renames));
             var target = to.Trim();
             if (existing.Id != target) moving.Add((existing, target));
         }
@@ -654,8 +654,8 @@ public sealed partial class MarinaVisualizer
         var arriving = new HashSet<string>(IdComparer);
         foreach (var (_, to) in moving)
         {
-            if (!arriving.Add(to)) throw new InvalidOperationException($"Two berths cannot both be named '{to}'.");
-            if (_berths.TryGetValue(to, out var holder) && !leaving.Contains(holder.Id)) throw new InvalidOperationException($"Berth '{to}' already exists.");
+            if (!arriving.Add(to)) throw new InvalidOperationException(Strings.Format(Strings.ErrorBerthNameTwice, to));
+            if (_berths.TryGetValue(to, out var holder) && !leaving.Contains(holder.Id)) throw new InvalidOperationException(Strings.Format(Strings.ErrorBerthExists, to));
         }
 
         var renamed = new List<Berth>(moving.Count);
@@ -706,7 +706,7 @@ public sealed partial class MarinaVisualizer
     {
         if (!IdComparer.Equals(existing.Id, replacement.Id))
         {
-            throw new InvalidOperationException("A berth's id cannot be changed; remove it and add a new berth instead.");
+            throw new InvalidOperationException(Strings.ErrorBerthIdFixed);
         }
 
         ValidateBerthForStorage(replacement);

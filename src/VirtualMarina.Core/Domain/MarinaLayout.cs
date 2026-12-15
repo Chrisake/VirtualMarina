@@ -300,7 +300,7 @@ public sealed class MarinaLayoutException : Exception
     /// <summary>Creates the exception from a list of validation problems.</summary>
     /// <param name="errors">Human-readable problems, e.g. "Duplicate berth id 'A-L01'."</param>
     public MarinaLayoutException(IReadOnlyList<string> errors)
-        : base("Invalid marina definition: " + string.Join(" ", errors))
+        : base(Strings.Format(Strings.ErrorInvalidLayout, string.Join(" ", errors)))
     {
         Errors = errors;
     }

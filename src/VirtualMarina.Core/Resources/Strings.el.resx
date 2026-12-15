@@ -1,0 +1,975 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    The Greek text for VirtualMarina.Core. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!--
+    The Greek text for VirtualMarina.Core. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <data name="StatusFree">
+    <value>Ελεύθερη</value>
+  </data>
+  <data name="StatusOccupied">
+    <value>Κατειλημμένη</value>
+  </data>
+  <data name="StatusReserved">
+    <value>Κρατημένη</value>
+  </data>
+  <data name="StatusTemporarilyFree">
+    <value>Προσωρινά ελεύθερη</value>
+  </data>
+  <data name="BerthLabelsNone">
+    <value>Καμία</value>
+  </data>
+  <data name="BerthLabelsOnlyFree">
+    <value>Μόνο ελεύθερες</value>
+  </data>
+  <data name="BerthLabelsNonOccupied">
+    <value>Μη κατειλημμένες</value>
+  </data>
+  <data name="BerthLabelsAll">
+    <value>Όλες</value>
+  </data>
+  <data name="BoatTypeMonohullSailboat">
+    <value>Ιστιοφόρο μονής γάστρας</value>
+  </data>
+  <data name="BoatTypeCatamaranSailboat">
+    <value>Ιστιοφόρο καταμαράν</value>
+  </data>
+  <data name="BoatTypeDayMotorBoat">
+    <value>Μηχανοκίνητο ημερήσιας χρήσης</value>
+  </data>
+  <data name="BoatTypeCatamaranMotorboat">
+    <value>Μηχανοκίνητο καταμαράν</value>
+  </data>
+  <data name="BoatTypeMotorYacht">
+    <value>Μηχανοκίνητη θαλαμηγός</value>
+  </data>
+  <data name="BoatTypeFishingBoat">
+    <value>Αλιευτικό σκάφος</value>
+  </data>
+  <data name="BoatTypeJetSki">
+    <value>Τζετ σκι</value>
+  </data>
+  <data name="BoatTypeFerry">
+    <value>Οχηματαγωγό</value>
+  </data>
+  <data name="PierTypeFloatingWooden">
+    <value>Πλωτή (ξύλινη)</value>
+  </data>
+  <data name="PierTypeFloatingConcrete">
+    <value>Πλωτή (από σκυρόδεμα)</value>
+  </data>
+  <data name="PierTypeConcrete">
+    <value>Σταθερή από σκυρόδεμα</value>
+  </data>
+  <data name="MooringAlongside">
+    <value>Πλαγιοδέτηση</value>
+  </data>
+  <data name="MooringBowIn">
+    <value>Πρωροδέτηση</value>
+  </data>
+  <data name="TooltipOnLand">
+    <value>Στην ξηρά · {0}</value>
+  </data>
+  <data name="TooltipStatus">
+    <value>Κατάσταση</value>
+  </data>
+  <data name="TooltipBerthSize">
+    <value>Διαστάσεις θέσης</value>
+  </data>
+  <data name="TooltipSize">
+    <value>{0:0.0} × {1:0.0} m</value>
+  </data>
+  <data name="TooltipDraftSuffix">
+    <value>, βύθισμα {0:0.0} m</value>
+  </data>
+  <data name="TooltipBoat">
+    <value>Σκάφος</value>
+  </data>
+  <data name="TooltipBoatType">
+    <value>Τύπος σκάφους</value>
+  </data>
+  <data name="TooltipBoatSize">
+    <value>Διαστάσεις σκάφους</value>
+  </data>
+  <data name="TooltipOwner">
+    <value>Ιδιοκτήτης</value>
+  </data>
+  <data name="TooltipRegistration">
+    <value>Αριθμός νηολογίου</value>
+  </data>
+  <data name="TooltipReturns">
+    <value>Επιστροφή</value>
+  </data>
+  <data name="TooltipExpected">
+    <value>Αναμένεται</value>
+  </data>
+  <data name="TooltipBoatLies">
+    <value>Πρόσδεση</value>
+  </data>
+  <data name="TooltipAcrossBerths">
+    <value>{0} στις θέσεις {1}</value>
+  </data>
+  <data name="TooltipAccess">
+    <value>Πρόσβαση</value>
+  </data>
+  <data name="TooltipReadOnly">
+    <value>Μόνο για ανάγνωση</value>
+  </data>
+  <data name="TooltipBerthsSelected_One">
+    <value>{0} επιλεγμένη θέση</value>
+  </data>
+  <data name="TooltipBerthsSelected_Other">
+    <value>{0} επιλεγμένες θέσεις</value>
+  </data>
+  <data name="TooltipBerthAndBoat">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="TooltipAndMore">
+    <value>και {0} ακόμη</value>
+  </data>
+  <data name="ToolNavigate">
+    <value>Πλοήγηση</value>
+  </data>
+  <data name="ToolDrawLandArea">
+    <value>Χερσαία περιοχή</value>
+  </data>
+  <data name="ToolDrawPier">
+    <value>Προβλήτα</value>
+  </data>
+  <data name="ToolAddBerths">
+    <value>Θέσεις</value>
+  </data>
+  <data name="ToolAddLandBerths">
+    <value>Θέσεις ξηράς</value>
+  </data>
+  <data name="ToolPlantTrees">
+    <value>Δέντρα</value>
+  </data>
+  <data name="ToolErase">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="ToolRename">
+    <value>Μετονομασία</value>
+  </data>
+  <data name="ToolEditServices">
+    <value>Πίλαρ</value>
+  </data>
+  <data name="ToolSelectArea">
+    <value>Επιλογή</value>
+  </data>
+  <data name="ToolMoveReferenceImage">
+    <value>Μετακίνηση εικόνας</value>
+  </data>
+  <data name="ToolMeasureScale">
+    <value>Γραμμή κλίμακας</value>
+  </data>
+  <data name="ToolDrawShoreline">
+    <value>Ακτή</value>
+  </data>
+  <data name="ToolPlaceDividers">
+    <value>Διαχωριστικά</value>
+  </data>
+  <data name="ServicesNone">
+    <value>Καμία παροχή</value>
+  </data>
+  <data name="ServicesPower">
+    <value>Μόνο ρεύμα</value>
+  </data>
+  <data name="ServicesWater">
+    <value>Μόνο νερό</value>
+  </data>
+  <data name="ServicesPowerAndWater">
+    <value>Ρεύμα και νερό</value>
+  </data>
+  <data name="PierSidesBoth">
+    <value>Σκάφη και στις δύο πλευρές</value>
+  </data>
+  <data name="PierSidesLeft">
+    <value>Σκάφη μόνο αριστερά</value>
+  </data>
+  <data name="PierSidesRight">
+    <value>Σκάφη μόνο δεξιά</value>
+  </data>
+  <data name="LandKindQuay">
+    <value>Κρηπίδωμα ή ακρομώλιο</value>
+  </data>
+  <data name="LandKindBreakwater">
+    <value>Κυματοθραύστης από ογκόλιθους</value>
+  </data>
+  <data name="LandKindGrass">
+    <value>Γκαζόν ή πάρκο</value>
+  </data>
+  <data name="SceneryNone">
+    <value>Γυμνό έδαφος</value>
+  </data>
+  <data name="SceneryCountryside">
+    <value>Ύπαιθρος</value>
+  </data>
+  <data name="SceneryFields">
+    <value>Χωράφια</value>
+  </data>
+  <data name="SceneryTown">
+    <value>Πόλη</value>
+  </data>
+  <data name="DividerFingerPier">
+    <value>Βραχίονας πρόσδεσης</value>
+  </data>
+  <data name="DividerPiles">
+    <value>Πάσσαλοι πρόσδεσης</value>
+  </data>
+  <data name="DividerBoom">
+    <value>Πλωτή δοκός</value>
+  </data>
+  <data name="DividerSinglePile">
+    <value>Μονός πάσσαλος</value>
+  </data>
+  <data name="HintDrawLandAreaFirst">
+    <value>Κάντε κλικ για να τοποθετήσετε την πρώτη γωνία της χερσαίας περιοχής.</value>
+  </data>
+  <data name="HintDrawLandAreaCorners">
+    <value>Κάντε κλικ για να προσθέσετε γωνίες (τουλάχιστον 3). Το Backspace αφαιρεί την τελευταία, το Esc ακυρώνει.</value>
+  </data>
+  <data name="HintDrawLandAreaFinish">
+    <value>Κάντε κλικ για να προσθέσετε γωνίες· για ολοκλήρωση: διπλό κλικ, Enter, δεξί κλικ ή κλικ στην πρώτη γωνία.</value>
+  </data>
+  <data name="HintDrawPierStart">
+    <value>Κάντε κλικ στο άκρο της προβλήτας που ακουμπά στη στεριά.</value>
+  </data>
+  <data name="HintDrawPierEnd">
+    <value>Κάντε κλικ στο άλλο άκρο της προβλήτας. Ευθυγραμμίζεται με το κρηπίδωμα και τις υπάρχουσες προβλήτες· κρατήστε Alt για ελεύθερη σχεδίαση, Shift για βήματα 15°. Το Esc ακυρώνει.</value>
+  </data>
+  <data name="HintAddBerthsStart">
+    <value>Κάντε κλικ δίπλα σε μια προβλήτα, εκεί όπου θα μπει η πρώτη θέση.</value>
+  </data>
+  <data name="HintAddBerthsEnd">
+    <value>Κάντε κλικ εκεί όπου τελειώνει η σειρά θέσεων (στο ίδιο σημείο: μία θέση). Το Esc ακυρώνει.</value>
+  </data>
+  <data name="HintAddLandBerthsStart">
+    <value>Κάντε κλικ σε μια χερσαία περιοχή, εκεί όπου θα σταθεί το σκάφος.</value>
+  </data>
+  <data name="HintAddLandBerthsHeading">
+    <value>Κάντε κλικ προς τα εκεί όπου θα δείχνει η πλώρη (Shift: βήματα 15°· ίδιο σημείο: η ορισμένη κατεύθυνση). Το Esc ακυρώνει.</value>
+  </data>
+  <data name="HintErase">
+    <value>Κάντε κλικ σε θέση, προβλήτα ή χερσαία περιοχή για να τη διαγράψετε. Alt+κλικ σε θέση αδειάζει όλη την προβλήτα.</value>
+  </data>
+  <data name="HintRename">
+    <value>Κάντε κλικ σε μια θέση ή προβλήτα για να της δώσετε άλλο όνομα.</value>
+  </data>
+  <data name="HintSelectArea">
+    <value>Σύρετε ένα πλαίσιο πάνω από το νερό για να επιλέξετε τις θέσεις μέσα του· κρατήστε Shift ή Ctrl για να τις προσθέσετε στις ήδη επιλεγμένες.</value>
+  </data>
+  <data name="HintEditServices">
+    <value>Κάντε κλικ σε μια θέση για να της δώσετε τα πίλαρ που επιλέξατε παραπάνω· με Alt ή Ctrl αλλάζει όλη αυτή η πλευρά της προβλήτας.</value>
+  </data>
+  <data name="HintPlaceDividers">
+    <value>Κάντε κλικ δίπλα σε μια σειρά θέσεων για να μπει διαχωριστικό στο πλησιέστερο όριο ή να φύγει αυτό που υπάρχει· το Alt γεμίζει όλη τη σειρά. Ctrl+κλικ ή δεξί κλικ μόνο αφαιρεί.</value>
+  </data>
+  <data name="HintPlantTrees">
+    <value>Κάντε κλικ σε γκαζόν για να σκορπίσετε δέντρα (στη θέση των υπαρχόντων)· Ctrl+κλικ ή δεξί κλικ τα αφαιρεί.</value>
+  </data>
+  <data name="HintPlantTreesNone">
+    <value>Η κάλυψη δέντρων είναι 0: κάντε κλικ σε γκαζόν για να αφαιρέσετε τα δέντρα του.</value>
+  </data>
+  <data name="HintReferenceImageMissing">
+    <value>Φορτώστε πρώτα μια εικόνα αναφοράς.</value>
+  </data>
+  <data name="HintMoveReferenceImage">
+    <value>Σύρετε με το αριστερό κουμπί του ποντικιού για να μετακινήσετε την εικόνα.</value>
+  </data>
+  <data name="HintMeasureScaleFirst">
+    <value>Κάντε κλικ στο ένα άκρο της κλίμακας της εικόνας.</value>
+  </data>
+  <data name="HintMeasureScaleSecond">
+    <value>Κάντε κλικ στο άλλο άκρο της κλίμακας.</value>
+  </data>
+  <data name="HintDrawShorelineFirst">
+    <value>Κάντε κλικ για να τοποθετήσετε το πρώτο σημείο της ακτής (δύο σημεία αρκούν για ευθεία ακτή).</value>
+  </data>
+  <data name="HintDrawShorelineMore">
+    <value>Κάντε κλικ για να προσθέσετε σημεία κατά μήκος της ακτής και μετά πατήστε Enter. Το Backspace αφαιρεί το τελευταίο, το Esc ακυρώνει.</value>
+  </data>
+  <data name="HintDrawShorelineSide">
+    <value>Κάντε κλικ στην πλευρά της γραμμής που είναι στεριά.</value>
+  </data>
+  <data name="HintDrawShorelineCrossing">
+    <value>Τα δύο άκρα της γραμμής διασταυρώνονται, άρα καμία πλευρά της δεν είναι στεριά. Μετακινήστε ένα σημείο ή πατήστε Esc.</value>
+  </data>
+  <data name="HintNavigate">
+    <value>Σύρετε για μετακίνηση, σύρετε με το δεξί για περιστροφή, ροδέλα για ζουμ.</value>
+  </data>
+  <data name="OverlayLandThisSide">
+    <value>ΣΤΕΡΙΑ ΑΠΟ ΕΔΩ</value>
+  </data>
+  <data name="OverlayTreeCount">
+    <value>{0} ΔΕΝΤΡΑ</value>
+  </data>
+  <data name="UndoDrawLandArea">
+    <value>Σχεδίαση: {0}</value>
+  </data>
+  <data name="UndoDrawPier">
+    <value>Σχεδίαση προβλήτας {0}</value>
+  </data>
+  <data name="UndoDrawShoreline">
+    <value>Σχεδίαση ενδοχώρας</value>
+  </data>
+  <data name="UndoRemoveShoreline">
+    <value>Αφαίρεση ενδοχώρας</value>
+  </data>
+  <data name="UndoAddBerth">
+    <value>Προσθήκη θέσης {0}</value>
+  </data>
+  <data name="UndoAddBerths_One">
+    <value>Προσθήκη {0} θέσης</value>
+  </data>
+  <data name="UndoAddBerths_Other">
+    <value>Προσθήκη {0} θέσεων</value>
+  </data>
+  <data name="UndoAddLandBerth">
+    <value>Προσθήκη θέσης ξηράς {0}</value>
+  </data>
+  <data name="UndoPlantTrees">
+    <value>Φύτευση δέντρων</value>
+  </data>
+  <data name="UndoRemoveTrees">
+    <value>Αφαίρεση δέντρων</value>
+  </data>
+  <data name="UndoTreesOn">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="UndoEraseBerthsOfPier_One">
+    <value>Διαγραφή {0} θέσης από: {1}</value>
+  </data>
+  <data name="UndoEraseBerthsOfPier_Other">
+    <value>Διαγραφή {0} θέσεων από: {1}</value>
+  </data>
+  <data name="UndoErase">
+    <value>Διαγραφή: {0}</value>
+  </data>
+  <data name="UndoRenameBerth">
+    <value>Μετονομασία {0} σε {1}</value>
+  </data>
+  <data name="UndoRenumberBerths_One">
+    <value>Μετονομασία {0} θέσης: {1}</value>
+  </data>
+  <data name="UndoRenumberBerths_Other">
+    <value>Μετονομασία {0} θέσεων: {1}</value>
+  </data>
+  <data name="UndoSetServices_One">
+    <value>Πίλαρ «{0}» σε {1} θέση</value>
+  </data>
+  <data name="UndoSetServices_Other">
+    <value>Πίλαρ «{0}» σε {1} θέσεις</value>
+  </data>
+  <data name="UndoPlaceDividers_One">
+    <value>Τοποθέτηση {0} διαχωριστικού</value>
+  </data>
+  <data name="UndoPlaceDividers_Other">
+    <value>Τοποθέτηση {0} διαχωριστικών</value>
+  </data>
+  <data name="UndoRemoveDividers_One">
+    <value>Αφαίρεση {0} διαχωριστικού</value>
+  </data>
+  <data name="UndoRemoveDividers_Other">
+    <value>Αφαίρεση {0} διαχωριστικών</value>
+  </data>
+  <data name="UndoChangePierId">
+    <value>Αλλαγή κωδικού προβλήτας {0} σε {1}</value>
+  </data>
+  <data name="UndoRenamePier">
+    <value>Μετονομασία προβλήτας {0} σε {1}</value>
+  </data>
+  <data name="ElementBerth">
+    <value>θέση {0}</value>
+  </data>
+  <data name="ElementPier">
+    <value>προβλήτα {0}</value>
+  </data>
+  <data name="OverlayMeters">
+    <value>{0} M</value>
+  </data>
+  <data name="OverlayOneBerth">
+    <value>1 ΘΕΣΗ {0} X {1} M</value>
+  </data>
+  <data name="OverlayBerthCount">
+    <value>{0} ΘΕΣΕΙΣ</value>
+  </data>
+  <data name="OverlayLandBerth">
+    <value>{0} X {1} M ΣΤΙΣ {2}</value>
+  </data>
+  <data name="OverlayNorth">
+    <value>Β</value>
+  </data>
+  <data name="NamingPatternEmpty">
+    <value>Το μοτίβο ονομασίας των θέσεων δεν μπορεί να είναι κενό.</value>
+  </data>
+  <data name="NamingLandPatternEmpty">
+    <value>Το μοτίβο ονομασίας των θέσεων ξηράς δεν μπορεί να είναι κενό.</value>
+  </data>
+  <data name="NamingIncrementZero">
+    <value>Το βήμα αρίθμησης των θέσεων δεν μπορεί να είναι 0.</value>
+  </data>
+  <data name="NamingDigitsOutOfRange">
+    <value>Η αρίθμηση των θέσεων πρέπει να έχει από 1 έως 9 ψηφία.</value>
+  </data>
+  <data name="NamingLandIncrementZero">
+    <value>Το βήμα αρίθμησης των θέσεων ξηράς δεν μπορεί να είναι 0.</value>
+  </data>
+  <data name="NamingLandDigitsOutOfRange">
+    <value>Η αρίθμηση των θέσεων ξηράς πρέπει να έχει από 1 έως 9 ψηφία.</value>
+  </data>
+  <data name="UndoEraseBerths_One">
+    <value>Διαγραφή {0} θέσης</value>
+  </data>
+  <data name="UndoEraseBerths_Other">
+    <value>Διαγραφή {0} θέσεων</value>
+  </data>
+  <data name="UndoFailed">
+    <value>Αναίρεση: {0}</value>
+  </data>
+  <data name="RedoFailed">
+    <value>Επανάληψη: {0}</value>
+  </data>
+  <data name="CameraPresetOverview">
+    <value>Γενική άποψη</value>
+  </data>
+  <data name="CameraPresetOverviewDescription">
+    <value>Ολόκληρη η μαρίνα</value>
+  </data>
+  <data name="CameraPresetTopDown">
+    <value>Κάτοψη</value>
+  </data>
+  <data name="CameraPresetTopDownDescription">
+    <value>Κατακόρυφα προς τα κάτω, με τον βορρά επάνω</value>
+  </data>
+  <data name="CameraPresetNorth">
+    <value>Βορράς</value>
+  </data>
+  <data name="CameraPresetNorthDescription">
+    <value>Από τον βορρά</value>
+  </data>
+  <data name="CameraPresetEast">
+    <value>Ανατολή</value>
+  </data>
+  <data name="CameraPresetEastDescription">
+    <value>Από την ανατολή</value>
+  </data>
+  <data name="CameraPresetSouth">
+    <value>Νότος</value>
+  </data>
+  <data name="CameraPresetSouthDescription">
+    <value>Από τον νότο</value>
+  </data>
+  <data name="CameraPresetWest">
+    <value>Δύση</value>
+  </data>
+  <data name="CameraPresetWestDescription">
+    <value>Από τη δύση</value>
+  </data>
+  <data name="CameraPresetPier">
+    <value>Προβλήτα: {0}</value>
+  </data>
+  <data name="CameraPresetPierWithId">
+    <value>Προβλήτα: {0} ({1})</value>
+  </data>
+  <data name="CameraPresetPierDescription">
+    <value>Κοντινή άποψη: {0}</value>
+  </data>
+  <data name="ErrorBoatIdEmpty">
+    <value>Ο κωδικός του σκάφους δεν μπορεί να είναι κενός.</value>
+  </data>
+  <data name="ErrorBoatUnknownType">
+    <value>Το σκάφος «{0}» έχει άγνωστο τύπο «{1}».</value>
+  </data>
+  <data name="ErrorBoatLength">
+    <value>Το σκάφος «{0}» πρέπει να έχει θετικό και πεπερασμένο μήκος.</value>
+  </data>
+  <data name="ErrorBoatBeam">
+    <value>Το σκάφος «{0}» πρέπει να έχει θετικό και πεπερασμένο πλάτος.</value>
+  </data>
+  <data name="ErrorDividerIdEmpty">
+    <value>Ο κωδικός του διαχωριστικού δεν μπορεί να είναι κενός.</value>
+  </data>
+  <data name="ErrorDividerLength">
+    <value>Το διαχωριστικό «{0}» πρέπει να έχει θετικό και πεπερασμένο μήκος.</value>
+  </data>
+  <data name="ErrorDividerWidth">
+    <value>Το διαχωριστικό «{0}» πρέπει να έχει θετικό και πεπερασμένο πλάτος.</value>
+  </data>
+  <data name="ErrorDividerSpacing">
+    <value>Η απόσταση στοιχείων του διαχωριστικού «{0}» πρέπει να είναι τουλάχιστον 0,5 m και πεπερασμένη.</value>
+  </data>
+  <data name="ErrorDividerPosition">
+    <value>Το διαχωριστικό «{0}» έχει μη πεπερασμένη θέση ή κατεύθυνση.</value>
+  </data>
+  <data name="ErrorDividerUnknownType">
+    <value>Το διαχωριστικό «{0}» έχει άγνωστο τύπο «{1}».</value>
+  </data>
+  <data name="ErrorBerthIdEmpty">
+    <value>Ο κωδικός της θέσης δεν μπορεί να είναι κενός.</value>
+  </data>
+  <data name="ErrorBerthEmptyLandAreaId">
+    <value>Η θέση «{0}» έχει κενό κωδικό χερσαίας περιοχής.</value>
+  </data>
+  <data name="ErrorBerthPierAndLand">
+    <value>Η θέση «{0}» δεν μπορεί να ανήκει και σε προβλήτα και σε χερσαία περιοχή.</value>
+  </data>
+  <data name="ErrorBerthNoPlace">
+    <value>Η θέση «{0}» πρέπει να ανήκει σε προβλήτα ή σε χερσαία περιοχή.</value>
+  </data>
+  <data name="ErrorBerthLength">
+    <value>Η θέση «{0}» πρέπει να έχει θετικό και πεπερασμένο μήκος.</value>
+  </data>
+  <data name="ErrorBerthWidth">
+    <value>Η θέση «{0}» πρέπει να έχει θετικό και πεπερασμένο πλάτος.</value>
+  </data>
+  <data name="ErrorBerthPosition">
+    <value>Η θέση «{0}» έχει μη πεπερασμένες συντεταγμένες.</value>
+  </data>
+  <data name="ErrorBerthHeading">
+    <value>Η θέση «{0}» έχει μη πεπερασμένη κατεύθυνση.</value>
+  </data>
+  <data name="ErrorBerthUnknownStatus">
+    <value>Η θέση «{0}» έχει άγνωστη κατάσταση «{1}».</value>
+  </data>
+  <data name="ErrorBerthNoExternalData">
+    <value>Η θέση «{0}» πρέπει να έχει λεξικό ExternalData.</value>
+  </data>
+  <data name="ErrorBerthBoat">
+    <value>Θέση «{0}»: {1}</value>
+  </data>
+  <data name="ErrorLandIdEmpty">
+    <value>Ο κωδικός της χερσαίας περιοχής δεν μπορεί να είναι κενός.</value>
+  </data>
+  <data name="ErrorLandTooFewPoints">
+    <value>Η χερσαία περιοχή «{0}» χρειάζεται τουλάχιστον τρία σημεία.</value>
+  </data>
+  <data name="ErrorLandNonFinitePoint">
+    <value>Η χερσαία περιοχή «{0}» έχει μη πεπερασμένο σημείο.</value>
+  </data>
+  <data name="ErrorLandCrossesItself">
+    <value>Το περίγραμμα της χερσαίας περιοχής «{0}» δεν μπορεί να τέμνει τον εαυτό του ή να επαναλαμβάνει σημεία.</value>
+  </data>
+  <data name="ErrorLandNoArea">
+    <value>Το περίγραμμα της χερσαίας περιοχής «{0}» δεν έχει εμβαδόν.</value>
+  </data>
+  <data name="ErrorLandHeight">
+    <value>Το ύψος της χερσαίας περιοχής «{0}» πρέπει να είναι από 0 έως 50 m.</value>
+  </data>
+  <data name="ErrorLandTree">
+    <value>Η χερσαία περιοχή «{0}» έχει δέντρο με μη πεπερασμένη θέση, ύψος εκτός 1–40 m ή ακτίνα κόμης εκτός 0,3–15 m.</value>
+  </data>
+  <data name="ErrorLandUnknownKind">
+    <value>Η χερσαία περιοχή «{0}» έχει άγνωστο είδος «{1}».</value>
+  </data>
+  <data name="ErrorTrafficVessels">
+    <value>Η θαλάσσια κυκλοφορία μπορεί να δείχνει από 1 έως {0} πλοία ταυτόχρονα.</value>
+  </data>
+  <data name="ErrorTrafficLanes">
+    <value>Η θαλάσσια κυκλοφορία μπορεί να έχει από 1 έως {0} διαύλους.</value>
+  </data>
+  <data name="ErrorTrafficLaneSpacing">
+    <value>Η απόσταση μεταξύ των διαύλων κυκλοφορίας πρέπει να είναι θετική.</value>
+  </data>
+  <data name="ErrorTrafficClearance">
+    <value>Η απόσταση της θαλάσσιας κυκλοφορίας από τη μαρίνα δεν μπορεί να είναι αρνητική.</value>
+  </data>
+  <data name="ErrorTrafficEdgeClearance">
+    <value>Η απόσταση της θαλάσσιας κυκλοφορίας από τη στεριά στην άκρη δεν μπορεί να είναι αρνητική.</value>
+  </data>
+  <data name="ErrorTrafficSpeed">
+    <value>Η ταχύτητα της θαλάσσιας κυκλοφορίας πρέπει να είναι θετικό ποσοστό.</value>
+  </data>
+  <data name="ErrorTrafficSpawnDelay">
+    <value>Η αναμονή μέχρι το επόμενο πλοίο δεν μπορεί να είναι αρνητική.</value>
+  </data>
+  <data name="ErrorTrafficReach">
+    <value>Η εμβέλεια της θαλάσσιας κυκλοφορίας πρέπει να είναι θετική απόσταση.</value>
+  </data>
+  <data name="ErrorTrafficUnknownVessel">
+    <value>Η θαλάσσια κυκλοφορία περιέχει άγνωστο τύπο πλοίου «{0}».</value>
+  </data>
+  <data name="ErrorMultiBerthIdEmpty">
+    <value>Ο κωδικός της πολλαπλής θέσης δεν μπορεί να είναι κενός.</value>
+  </data>
+  <data name="ErrorMultiBerthTooFew">
+    <value>Η πολλαπλή θέση «{0}» πρέπει να καλύπτει τουλάχιστον δύο θέσεις.</value>
+  </data>
+  <data name="ErrorMultiBerthEmptyMember">
+    <value>Η πολλαπλή θέση «{0}» περιέχει κενό κωδικό θέσης.</value>
+  </data>
+  <data name="ErrorMultiBerthDuplicateMember">
+    <value>Η πολλαπλή θέση «{0}» περιέχει την ίδια θέση περισσότερες από μία φορές.</value>
+  </data>
+  <data name="ErrorMultiBerthNoBoat">
+    <value>Η πολλαπλή θέση «{0}» πρέπει να έχει σκάφος.</value>
+  </data>
+  <data name="ErrorMultiBerthBoat">
+    <value>Πολλαπλή θέση «{0}»: {1}</value>
+  </data>
+  <data name="ErrorMultiBerthStatus">
+    <value>Η κατάσταση της πολλαπλής θέσης «{0}» πρέπει να είναι Κατειλημμένη, Κρατημένη ή Προσωρινά ελεύθερη.</value>
+  </data>
+  <data name="ErrorMultiBerthUnknownStyle">
+    <value>Η πολλαπλή θέση «{0}» έχει άγνωστο τρόπο πρόσδεσης «{1}».</value>
+  </data>
+  <data name="ErrorMultiBerthWaterAndLand">
+    <value>Η πολλαπλή θέση «{0}» συνδυάζει θέσεις στο νερό και στην ξηρά· ένα σκάφος δεν μπορεί να βρίσκεται και στις δύο.</value>
+  </data>
+  <data name="ErrorMultiBerthSeveralLandAreas">
+    <value>Η πολλαπλή θέση «{0}» καλύπτει θέσεις σε διαφορετικές χερσαίες περιοχές· όλες πρέπει να είναι στην ίδια.</value>
+  </data>
+  <data name="ErrorMultiBerthSeveralPiers">
+    <value>Η πολλαπλή θέση «{0}» καλύπτει θέσεις σε διαφορετικές προβλήτες· όλες πρέπει να είναι στην ίδια προβλήτα.</value>
+  </data>
+  <data name="ErrorPierIdEmpty">
+    <value>Ο κωδικός της προβλήτας δεν μπορεί να είναι κενός.</value>
+  </data>
+  <data name="ErrorPierLength">
+    <value>Η προβλήτα «{0}» πρέπει να έχει θετικό και πεπερασμένο μήκος.</value>
+  </data>
+  <data name="ErrorPierWidth">
+    <value>Η προβλήτα «{0}» πρέπει να έχει θετικό και πεπερασμένο πλάτος.</value>
+  </data>
+  <data name="ErrorPierPilingSpacing">
+    <value>Η απόσταση των πασσάλων της προβλήτας «{0}» πρέπει να είναι μεγαλύτερη από 0,5 m και πεπερασμένη.</value>
+  </data>
+  <data name="ErrorPierPosition">
+    <value>Η προβλήτα «{0}» έχει μη πεπερασμένη θέση ή κατεύθυνση.</value>
+  </data>
+  <data name="ErrorPierUnknownType">
+    <value>Η προβλήτα «{0}» έχει άγνωστο τύπο «{1}».</value>
+  </data>
+  <data name="ErrorPierSides">
+    <value>Οι πλευρές ελλιμενισμού της προβλήτας «{0}» πρέπει να είναι αριστερή, δεξιά ή και οι δύο.</value>
+  </data>
+  <data name="ErrorPierUnknownServices">
+    <value>Η προβλήτα «{0}» έχει άγνωστες παροχές «{1}».</value>
+  </data>
+  <data name="ErrorPierDeckHeight">
+    <value>Το ύψος καταστρώματος της προβλήτας «{0}» πρέπει να είναι από 0 έως 5 m.</value>
+  </data>
+  <data name="ErrorNullPier">
+    <value>Ο κατάλογος Piers περιέχει κενή εγγραφή.</value>
+  </data>
+  <data name="ErrorDuplicatePier">
+    <value>Διπλός κωδικός προβλήτας «{0}».</value>
+  </data>
+  <data name="ErrorNullLandArea">
+    <value>Ο κατάλογος LandAreas περιέχει κενή εγγραφή.</value>
+  </data>
+  <data name="ErrorDuplicateLandArea">
+    <value>Διπλός κωδικός χερσαίας περιοχής «{0}».</value>
+  </data>
+  <data name="ErrorNullBerth">
+    <value>Ο κατάλογος Berths περιέχει κενή εγγραφή.</value>
+  </data>
+  <data name="ErrorDuplicateBerth">
+    <value>Διπλός κωδικός θέσης «{0}».</value>
+  </data>
+  <data name="ErrorBerthUnknownPier">
+    <value>Η θέση «{0}» αναφέρεται σε άγνωστη προβλήτα «{1}».</value>
+  </data>
+  <data name="ErrorBerthUnknownLandArea">
+    <value>Η θέση «{0}» αναφέρεται σε άγνωστη χερσαία περιοχή «{1}».</value>
+  </data>
+  <data name="ErrorNullDivider">
+    <value>Ο κατάλογος Dividers περιέχει κενή εγγραφή.</value>
+  </data>
+  <data name="ErrorDuplicateDivider">
+    <value>Διπλός κωδικός διαχωριστικού «{0}».</value>
+  </data>
+  <data name="ErrorDividerUnknownPier">
+    <value>Το διαχωριστικό «{0}» αναφέρεται σε άγνωστη προβλήτα «{1}».</value>
+  </data>
+  <data name="ErrorNullMultiBerth">
+    <value>Ο κατάλογος MultiBerths περιέχει κενή εγγραφή.</value>
+  </data>
+  <data name="ErrorDuplicateMultiBerth">
+    <value>Διπλός κωδικός πολλαπλής θέσης «{0}».</value>
+  </data>
+  <data name="ErrorMultiBerthIdIsBerthId">
+    <value>Η πολλαπλή θέση «{0}» έχει τον ίδιο κωδικό με μια θέση· πρέπει να διαφέρουν.</value>
+  </data>
+  <data name="ErrorMultiBerthUnknownBerth">
+    <value>Η πολλαπλή θέση «{0}» αναφέρεται σε άγνωστη θέση «{1}».</value>
+  </data>
+  <data name="ErrorBerthInTwoMultiBerths">
+    <value>Η θέση «{0}» ανήκει και στην πολλαπλή θέση «{1}» και στην πολλαπλή θέση «{2}».</value>
+  </data>
+  <data name="ErrorBerthAlreadyInMultiBerth">
+    <value>Η θέση «{0}» ανήκει ήδη στην πολλαπλή θέση «{1}». Αποδεσμεύστε ή ενημερώστε πρώτα εκείνη.</value>
+  </data>
+  <data name="ErrorUnsupportedMarinaElement">
+    <value>Μη υποστηριζόμενο στοιχείο μαρίνας: {0}.</value>
+  </data>
+  <data name="ErrorReservedExtensionKey">
+    <value>Το όνομα «{0}» χρησιμοποιείται από την ίδια τη μορφή αρχείου μαρίνας και δεν μπορεί να δοθεί σε επέκταση· επιλέξτε άλλο, π.χ. ένα που αρχίζει με το όνομα του προϊόντος σας.</value>
+  </data>
+  <data name="ErrorShorelineTooFewPoints">
+    <value>Η ακτογραμμή χρειάζεται τουλάχιστον δύο σημεία.</value>
+  </data>
+  <data name="ErrorShorelineNonFinitePoint">
+    <value>Το σημείο {0} της ακτογραμμής δεν είναι πεπερασμένη θέση.</value>
+  </data>
+  <data name="ErrorShorelineTwoPointsTogether">
+    <value>Τα δύο σημεία της ακτογραμμής δεν μπορούν να συμπίπτουν.</value>
+  </data>
+  <data name="ErrorShorelinePointsTogether">
+    <value>Τα σημεία {0} και {1} της ακτογραμμής συμπίπτουν.</value>
+  </data>
+  <data name="ErrorShorelineCrossesItself">
+    <value>Η ακτογραμμή τέμνει τον εαυτό της (τμήματα {0} και {1}), άρα καμία πλευρά της δεν είναι στεριά.</value>
+  </data>
+  <data name="ErrorShorelineEndsCross">
+    <value>Τα δύο ατέρμονα τμήματα της ακτογραμμής διασταυρώνονται, άρα καμία πλευρά της δεν είναι στεριά.</value>
+  </data>
+  <data name="ErrorShorelineStartCrosses">
+    <value>Το ατέρμονο τμήμα της ακτογραμμής πριν από το πρώτο σημείο ξανατέμνει τη σχεδιασμένη γραμμή, άρα καμία πλευρά της δεν είναι στεριά.</value>
+  </data>
+  <data name="ErrorShorelineEndCrosses">
+    <value>Το ατέρμονο τμήμα της ακτογραμμής μετά το τελευταίο σημείο ξανατέμνει τη σχεδιασμένη γραμμή, άρα καμία πλευρά της δεν είναι στεριά.</value>
+  </data>
+  <data name="ErrorFileWrongFormat">
+    <value>Αυτό είναι αρχείο «{0}», όχι αρχείο {1}.</value>
+  </data>
+  <data name="ErrorFileTooNew">
+    <value>Το αρχείο γράφτηκε στην έκδοση μορφής {0}, νεότερη από αυτήν που καταλαβαίνει η εφαρμογή ({1}). Ενημερώστε την εφαρμογή για να το ανοίξετε.</value>
+  </data>
+  <data name="ErrorFileEmpty">
+    <value>Το αρχείο είναι κενό.</value>
+  </data>
+  <data name="ErrorFileNotMarina">
+    <value>Το αρχείο δεν είναι αρχείο μαρίνας.</value>
+  </data>
+  <data name="ErrorFileBadValue">
+    <value>Το αρχείο περιέχει τιμή που δεν μπορεί να χρησιμοποιηθεί: {0}</value>
+  </data>
+  <data name="ErrorFileNotJson">
+    <value>Το αρχείο δεν είναι έγκυρο JSON: {0}</value>
+  </data>
+  <data name="ErrorBerthIdIsMultiBerthId">
+    <value>Η θέση «{0}» έχει τον ίδιο κωδικό με μια πολλαπλή θέση· πρέπει να διαφέρουν.</value>
+  </data>
+  <data name="NewPierNamePattern">
+    <value>Προβλήτα {pier}</value>
+  </data>
+  <data name="NewQuayName">
+    <value>Κρηπίδωμα {0}</value>
+  </data>
+  <data name="NewLawnName">
+    <value>Γκαζόν {0}</value>
+  </data>
+  <data name="NewBreakwaterName">
+    <value>Κυματοθραύστης {0}</value>
+  </data>
+  <data name="FileFilterDesign">
+    <value>Σχέδιο μαρίνας (*.marina.json)</value>
+  </data>
+  <data name="FileFilterJson">
+    <value>Αρχεία JSON (*.json)</value>
+  </data>
+  <data name="FileFilterAll">
+    <value>Όλα τα αρχεία (*.*)</value>
+  </data>
+  <data name="ErrorInvalidLayout">
+    <value>Μη έγκυρος ορισμός μαρίνας: {0}</value>
+  </data>
+  <data name="ErrorTooManyLandAreas">
+    <value>Μια μαρίνα μπορεί να έχει το πολύ {0} χερσαίες περιοχές.</value>
+  </data>
+  <data name="ErrorBerthExists">
+    <value>Η θέση «{0}» υπάρχει ήδη.</value>
+  </data>
+  <data name="ErrorBerthNotFound">
+    <value>Η θέση «{0}» δεν υπάρχει.</value>
+  </data>
+  <data name="ErrorBerthNameTwice">
+    <value>Δύο θέσεις δεν μπορούν να ονομάζονται και οι δύο «{0}».</value>
+  </data>
+  <data name="ErrorBerthIdFixed">
+    <value>Ο κωδικός μιας θέσης δεν αλλάζει· αφαιρέστε τη θέση και προσθέστε νέα.</value>
+  </data>
+  <data name="ErrorPierExists">
+    <value>Η προβλήτα «{0}» υπάρχει ήδη.</value>
+  </data>
+  <data name="ErrorPierNotFound">
+    <value>Η προβλήτα «{0}» δεν υπάρχει.</value>
+  </data>
+  <data name="ErrorPierHasBerths">
+    <value>Η προβλήτα «{0}» έχει ακόμη θέσεις ({1}).</value>
+  </data>
+  <data name="ErrorPierNoBerthsOnSide">
+    <value>Η προβλήτα «{0}» δεν έχει θέσεις στην {1} πλευρά.</value>
+  </data>
+  <data name="ErrorPierSingleSided">
+    <value>Η προβλήτα «{0}» έχει θέσεις μόνο από τη μία πλευρά ({1})· δεν έχει θέσεις στην {2} πλευρά.</value>
+  </data>
+  <data name="SideLeft">
+    <value>αριστερή</value>
+  </data>
+  <data name="SideRight">
+    <value>δεξιά</value>
+  </data>
+  <data name="ErrorDividerExists">
+    <value>Το διαχωριστικό «{0}» υπάρχει ήδη.</value>
+  </data>
+  <data name="ErrorDividerNotFound">
+    <value>Το διαχωριστικό «{0}» δεν υπάρχει.</value>
+  </data>
+  <data name="ErrorLandExists">
+    <value>Η χερσαία περιοχή «{0}» υπάρχει ήδη.</value>
+  </data>
+  <data name="ErrorLandNotFound">
+    <value>Η χερσαία περιοχή «{0}» δεν υπάρχει.</value>
+  </data>
+  <data name="ErrorLandHasBerths">
+    <value>Η χερσαία περιοχή «{0}» έχει ακόμη θέσεις ({1}).</value>
+  </data>
+  <data name="ErrorMultiBerthExists">
+    <value>Η πολλαπλή θέση «{0}» υπάρχει ήδη· χρησιμοποιήστε τη μέθοδο UpdateMultiBerth.</value>
+  </data>
+  <data name="ErrorMultiBerthNotFound">
+    <value>Η πολλαπλή θέση «{0}» δεν υπάρχει.</value>
+  </data>
+  <data name="ErrorNamesTaken">
+    <value>Υπάρχουν ήδη τα ονόματα: {0}.</value>
+  </data>
+  <data name="ErrorSettingOutOfRange">
+    <value>Πρέπει να είναι από {0} έως {1}.</value>
+  </data>
+  <data name="ErrorHexColor">
+    <value>Το «{0}» δεν είναι έγκυρο δεκαεξαδικό χρώμα.</value>
+  </data>
+  <data name="ErrorFontEmpty">
+    <value>Μια αποθηκευμένη γραμματοσειρά πρέπει να περιέχει τουλάχιστον έναν χαρακτήρα.</value>
+  </data>
+  <data name="ErrorFontAdvance">
+    <value>Το διάστημα του χαρακτήρα «{0}» δεν είναι έγκυρο πλάτος.</value>
+  </data>
+  <data name="ErrorUndoFailed">
+    <value>Δεν ήταν δυνατή η αναίρεση του «{0}»: {1}</value>
+  </data>
+  <data name="ErrorRedoFailed">
+    <value>Δεν ήταν δυνατή η επανάληψη του «{0}»: {1}</value>
+  </data>
+  <data name="ErrorPierHasOtherBerth">
+    <value>Η προβλήτα «{0}» έχει τώρα τη θέση «{1}», που θα χανόταν μαζί της.</value>
+  </data>
+  <data name="ErrorPierHasOtherDivider">
+    <value>Η προβλήτα «{0}» έχει τώρα το διαχωριστικό «{1}», που θα χανόταν μαζί της.</value>
+  </data>
+  <data name="ErrorLandHasOtherBerth">
+    <value>Η χερσαία περιοχή «{0}» έχει τώρα τη θέση «{1}», που θα χανόταν μαζί της.</value>
+  </data>
+  <data name="ErrorLandIdReused">
+    <value>Μια άλλη χερσαία περιοχή έχει τώρα τον κωδικό «{0}».</value>
+  </data>
+  <data name="ErrorPierIdReused">
+    <value>Μια άλλη προβλήτα έχει τώρα τον κωδικό «{0}».</value>
+  </data>
+  <data name="ErrorDividerIdReused">
+    <value>Ένα άλλο διαχωριστικό έχει τώρα τον κωδικό «{0}».</value>
+  </data>
+  <data name="ErrorBerthIdReused">
+    <value>Μια άλλη θέση έχει τώρα τον κωδικό «{0}».</value>
+  </data>
+  <data name="ErrorPropertyGone">
+    <value>Το στοιχείο «{1}» δεν υπάρχει πια ({0}).</value>
+  </data>
+  <data name="ErrorPropertyChanged">
+    <value>Έχει αλλάξει στο μεταξύ στο «{1}»: {0}.</value>
+  </data>
+  <data name="ErrorMainlandChanged">
+    <value>Η ενδοχώρα έχει αλλάξει στο μεταξύ.</value>
+  </data>
+  <data name="PropertyTrees">
+    <value>δέντρα</value>
+  </data>
+  <data name="PropertyName">
+    <value>όνομα</value>
+  </data>
+  <data name="PropertyPedestals">
+    <value>πίλαρ</value>
+  </data>
+  <data name="ErrorRenameToBlank">
+    <value>Μια θέση δεν μπορεί να μετονομαστεί σε κενό όνομα.</value>
+  </data>
+  <data name="ErrorRenamedTwice">
+    <value>Η θέση «{0}» μετονομάζεται δύο φορές.</value>
+  </data>
+  <data name="ErrorPierTooShort">
+    <value>Μια προβλήτα πρέπει να έχει μήκος τουλάχιστον {0} m.</value>
+  </data>
+  <data name="ErrorImageEmpty">
+    <value>Τα δεδομένα της εικόνας είναι κενά.</value>
+  </data>
+  <data name="ErrorKnownLength">
+    <value>Το μήκος πρέπει να είναι θετικό.</value>
+  </data>
+  <data name="ErrorFontTooManyCharacters">
+    <value>Μια αποθηκευμένη γραμματοσειρά μπορεί να περιέχει το πολύ {0} χαρακτήρες.</value>
+  </data>
+</root>

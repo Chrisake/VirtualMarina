@@ -1,10 +1,11 @@
 using System.Globalization;
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Core.Rendering;
+using VirtualMarina.TestHost.WinForms.Resources;
 
 namespace VirtualMarina.TestHost.WinForms;
 
-/// <summary>The "Appearance" tab: live controls for <c>marinaView.Style</c> (waves, reflections, opacities, colors, trees, ...).</summary>
+/// <summary>The Strings.TabAppearance tab: live controls for <c>marinaView.Style</c> (waves, reflections, opacities, colors, trees, ...).</summary>
 public partial class MainForm
 {
     private readonly List<Action> _refreshAppearance = [];
@@ -12,7 +13,7 @@ public partial class MainForm
 
     private TabPage CreateAppearancePage()
     {
-        var page = new TabPage("Appearance") { Padding = new Padding(3), AutoScroll = true };
+        var page = new TabPage(Strings.TabAppearance) { Padding = new Padding(3), AutoScroll = true };
         var table = new TableLayoutPanel { ColumnCount = 3, AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(4) };
         table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
@@ -20,36 +21,36 @@ public partial class MainForm
 
         MarinaStyle Style() => marinaView.Style;
 
-        Header(table, "Water and waves");
-        Slider(table, "Wave height (m)", 0f, 0.4f, () => Style().Water.WaveAmplitude, v => Style().Water.WaveAmplitude = v);
-        Slider(table, "Wave frequency", 0.2f, 3f, () => Style().Water.WaveFrequency, v => Style().Water.WaveFrequency = v);
-        Slider(table, "Wave speed", 0f, 3f, () => Style().Water.WaveSpeed, v => Style().Water.WaveSpeed = v);
-        Slider(table, "Sky reflections", 0f, 1f, () => Style().Water.SkyReflection, v => Style().Water.SkyReflection = v);
-        Slider(table, "Ripples", 0f, 2f, () => Style().Water.Ripples, v => Style().Water.Ripples = v);
-        Slider(table, "Sun glints", 0f, 2f, () => Style().Water.SunGlints, v => Style().Water.SunGlints = v);
-        Slider(table, "Boat motion", 0f, 3f, () => Style().Water.BoatMotion, v => Style().Water.BoatMotion = v);
-        Slider(table, "Fog", 0f, 0.006f, () => Style().Lighting.FogDensity, v => Style().Lighting.FogDensity = v, "0.0000");
+        Header(table, Strings.HeaderWater);
+        Slider(table, Strings.WaveHeight, 0f, 0.4f, () => Style().Water.WaveAmplitude, v => Style().Water.WaveAmplitude = v);
+        Slider(table, Strings.WaveFrequency, 0.2f, 3f, () => Style().Water.WaveFrequency, v => Style().Water.WaveFrequency = v);
+        Slider(table, Strings.WaveSpeed, 0f, 3f, () => Style().Water.WaveSpeed, v => Style().Water.WaveSpeed = v);
+        Slider(table, Strings.SkyReflections, 0f, 1f, () => Style().Water.SkyReflection, v => Style().Water.SkyReflection = v);
+        Slider(table, Strings.Ripples, 0f, 2f, () => Style().Water.Ripples, v => Style().Water.Ripples = v);
+        Slider(table, Strings.SunGlints, 0f, 2f, () => Style().Water.SunGlints, v => Style().Water.SunGlints = v);
+        Slider(table, Strings.BoatMotion, 0f, 3f, () => Style().Water.BoatMotion, v => Style().Water.BoatMotion = v);
+        Slider(table, Strings.Fog, 0f, 0.006f, () => Style().Lighting.FogDensity, v => Style().Lighting.FogDensity = v, "0.0000");
 
-        Header(table, "Berths and boats");
-        Slider(table, "Pad opacity", 0f, 1f, () => Style().Status.PadOpacity, v => Style().Status.PadOpacity = v);
-        Slider(table, "Occupied boats", 0f, 1f, () => Style().Status.OccupiedBoatOpacity, v => Style().Status.OccupiedBoatOpacity = v);
-        Slider(table, "Reserved boats", 0f, 1f, () => Style().Status.ReservedBoatOpacity, v => Style().Status.ReservedBoatOpacity = v);
-        Slider(table, "Temp. free boats", 0f, 1f, () => Style().Status.TemporarilyFreeBoatOpacity, v => Style().Status.TemporarilyFreeBoatOpacity = v);
-        Slider(table, "Marker size", 0.2f, 3f, () => Style().Status.StatusMarkerScale, v => Style().Status.StatusMarkerScale = v);
+        Header(table, Strings.HeaderBerths);
+        Slider(table, Strings.PadOpacity, 0f, 1f, () => Style().Status.PadOpacity, v => Style().Status.PadOpacity = v);
+        Slider(table, Strings.OccupiedBoats, 0f, 1f, () => Style().Status.OccupiedBoatOpacity, v => Style().Status.OccupiedBoatOpacity = v);
+        Slider(table, Strings.ReservedBoats, 0f, 1f, () => Style().Status.ReservedBoatOpacity, v => Style().Status.ReservedBoatOpacity = v);
+        Slider(table, Strings.TemporarilyFreeBoats, 0f, 1f, () => Style().Status.TemporarilyFreeBoatOpacity, v => Style().Status.TemporarilyFreeBoatOpacity = v);
+        Slider(table, Strings.MarkerSize, 0.2f, 3f, () => Style().Status.StatusMarkerScale, v => Style().Status.StatusMarkerScale = v);
 
         var colors = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill };
         foreach (var status in Enum.GetValues<BerthStatus>()) colors.Controls.Add(ColorButton(status));
         FullRow(table, colors);
 
         var checks = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill };
-        checks.Controls.Add(Check("Status buoys", () => Style().Status.ShowStatusMarkers, v => Style().Status.ShowStatusMarkers = v));
-        checks.Controls.Add(Check("Selection marker", () => Style().Selection.ShowMarker, v => Style().Selection.ShowMarker = v));
-        checks.Controls.Add(Check("Pulse selection", () => Style().Selection.Pulse, v => Style().Selection.Pulse = v));
-        checks.Controls.Add(Check("Trees", () => Style().Land.ShowTrees, v => Style().Land.ShowTrees = v));
+        checks.Controls.Add(Check(Strings.StatusBuoys, () => Style().Status.ShowStatusMarkers, v => Style().Status.ShowStatusMarkers = v));
+        checks.Controls.Add(Check(Strings.SelectionMarker, () => Style().Selection.ShowMarker, v => Style().Selection.ShowMarker = v));
+        checks.Controls.Add(Check(Strings.PulseSelection, () => Style().Selection.Pulse, v => Style().Selection.Pulse = v));
+        checks.Controls.Add(Check(Strings.Trees, () => Style().Land.ShowTrees, v => Style().Land.ShowTrees = v));
         FullRow(table, checks);
 
         var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Dock = DockStyle.Fill };
-        buttons.Controls.Add(CreateButton("Calm, clear water", (_, _) =>
+        buttons.Controls.Add(CreateButton(Strings.CalmWater, (_, _) =>
         {
             var water = Style().Water;
             water.WaveAmplitude = 0.02f;
@@ -59,7 +60,7 @@ public partial class MainForm
             water.BoatMotion = 0.3f;
             RefreshAppearance();
         }));
-        buttons.Controls.Add(CreateButton("Reset style", (_, _) =>
+        buttons.Controls.Add(CreateButton(Strings.ResetStyle, (_, _) =>
         {
             marinaView.Style = new MarinaStyle();
             RefreshAppearance();

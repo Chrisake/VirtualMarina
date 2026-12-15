@@ -38,7 +38,7 @@ internal sealed class WinFormsDialogs(IWin32Window owner) : IDesignerDialogs
 
     public Task<DesignerOpenedFile?> PickDesignAsync()
     {
-        using var dialog = new OpenFileDialog { Filter = MarinaDocument.FileDialogFilter, Title = Strings.OpenDesignTitle };
+        using var dialog = new OpenFileDialog { Filter = MarinaDocument.LocalizedFileDialogFilter, Title = Strings.OpenDesignTitle };
         if (dialog.ShowDialog(owner) != DialogResult.OK) return Task.FromResult<DesignerOpenedFile?>(null);
 
         var path = dialog.FileName;
@@ -56,7 +56,7 @@ internal sealed class WinFormsDialogs(IWin32Window owner) : IDesignerDialogs
         {
             using var dialog = new SaveFileDialog
             {
-                Filter = MarinaDocument.FileDialogFilter,
+                Filter = MarinaDocument.LocalizedFileDialogFilter,
                 Title = Strings.SaveDesignTitle,
                 FileName = request.SuggestedName,
                 AddExtension = true,

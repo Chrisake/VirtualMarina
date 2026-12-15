@@ -46,7 +46,8 @@
   </ItemGroup>
 
   <ItemGroup Label="VirtualMarina.Rendering.OpenGL">
-    <Compile Include="..\VirtualMarina.Rendering.OpenGL\*.cs" Link="Rendering.OpenGL\%(Filename)%(Extension)" Net48Rewrite="true" />
+    <Compile Include="..\VirtualMarina.Rendering.OpenGL\*.cs;..\VirtualMarina.Rendering.OpenGL\Resources\*.cs" Link="Rendering.OpenGL\%(Filename)%(Extension)" Net48Rewrite="true" />
+    <EmbeddedResource Include="..\VirtualMarina.Rendering.OpenGL\Resources\Strings*.resx" Link="Rendering.OpenGL\Resources\%(Filename)%(Extension)" LogicalName="VirtualMarina.Rendering.OpenGL.Resources.%(Filename).resources" />
   </ItemGroup>
 
   <ItemGroup Label="VirtualMarina.WinForms">

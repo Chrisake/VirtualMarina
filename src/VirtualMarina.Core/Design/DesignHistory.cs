@@ -1,5 +1,6 @@
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Domain;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Design;
 
@@ -169,8 +170,7 @@ internal sealed class DesignHistory
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or KeyNotFoundException or MarinaLayoutException)
         {
             Unwind(entry, done, undo);
-            var verb = undo ? "undone" : "redone";
-            throw new MarinaLayoutException($"'{entry.Description}' could not be {verb}: {ex.Message}", ex);
+            throw new MarinaLayoutException(Strings.Format(undo ? Strings.ErrorUndoFailed : Strings.ErrorRedoFailed, entry.Description, ex.Message), ex);
         }
     }
 

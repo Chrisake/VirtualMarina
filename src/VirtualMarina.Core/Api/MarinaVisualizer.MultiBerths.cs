@@ -28,7 +28,7 @@ public sealed partial class MarinaVisualizer
         ArgumentNullException.ThrowIfNull(boat);
         var ids = berthIds.ToArray();
         var id = multiBerthId ?? GenerateMultiBerthId(ids.FirstOrDefault());
-        if (_multiBerths.ContainsKey(id)) throw new InvalidOperationException($"Multi-berth '{id}' already exists; use UpdateMultiBerth.");
+        if (_multiBerths.ContainsKey(id)) throw new InvalidOperationException(Strings.Format(Strings.ErrorMultiBerthExists, id));
 
         return ApplyMultiBerth(null, new MultiBerth(id, ids, boat, status, style));
     }
@@ -39,7 +39,7 @@ public sealed partial class MarinaVisualizer
     public MultiBerth UpdateMultiBerth(MultiBerth multiBerth)
     {
         ArgumentNullException.ThrowIfNull(multiBerth);
-        var existing = GetMultiBerth(multiBerth.Id) ?? throw new KeyNotFoundException($"Multi-berth '{multiBerth.Id}' does not exist.");
+        var existing = GetMultiBerth(multiBerth.Id) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorMultiBerthNotFound, multiBerth.Id));
         return ApplyMultiBerth(existing, multiBerth with { Id = existing.Id });
     }
 
@@ -47,7 +47,7 @@ public sealed partial class MarinaVisualizer
     public MultiBerth UpdateMultiBerth(
         string multiBerthId, Boat? boat = null, BerthStatus? status = null, MooringStyle? style = null, IEnumerable<string>? berthIds = null)
     {
-        var existing = GetMultiBerth(multiBerthId) ?? throw new KeyNotFoundException($"Multi-berth '{multiBerthId}' does not exist.");
+        var existing = GetMultiBerth(multiBerthId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorMultiBerthNotFound, multiBerthId));
         return UpdateMultiBerth(existing with
         {
             Boat = boat ?? existing.Boat,

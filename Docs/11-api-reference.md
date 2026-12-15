@@ -651,11 +651,11 @@ Data for `IMarinaVisualizer.LayoutChanged`. The id properties that apply to `Lay
 
 The language of every piece of text the visualizer, the designer and the host panels display.
 
-Text lives in a `Strings.resx` per assembly and is looked up through `CultureInfo.CurrentUICulture`, so an application that already sets the UI culture needs nothing here. `MarinaLocalization.Culture` is the one-line way to set it for the whole application, including threads started later. Adding a language means adding a `Strings.<culture>.resx` next to the neutral file (see `Docs/15-localization.md`); a culture without a translation falls back to the neutral English text, so nothing ever comes out blank.
+Text lives in a `Strings.resx` per assembly. With `MarinaLocalization.Culture` left null the language follows the application: `CultureInfo.CurrentCulture` when there is a translation for it, otherwise `CultureInfo.CurrentUICulture`. So on a computer set up for Greece the text is Greek even where Windows itself is in English, and everywhere else it is in the UI language. `MarinaLocalization.Culture` is the one-line way to choose another for the whole application, including threads started later. English and Greek are shipped. Adding a language means adding a `Strings.<culture>.resx` next to the neutral file (see `Docs/15-localization.md`); a culture without a translation falls back to the neutral English text, so nothing ever comes out blank.
 
 | Member | Description |
 |---|---|
-| `static CultureInfo? Culture { get; set; }` | The culture text is looked up in. Null (the default) follows `CultureInfo.CurrentUICulture`. Setting it applies to the calling thread and to every thread started afterwards. |
+| `static CultureInfo? Culture { get; set; }` | The culture text is looked up in. Null (the default) follows `CultureInfo.CurrentCulture` when there is a translation for it, otherwise `CultureInfo.CurrentUICulture`. Setting it applies to the calling thread and to every thread started afterwards. |
 | `static IReadOnlyList<CultureInfo> AvailableCultures()` | The cultures the assembly has text for: the neutral language plus each shipped `Strings.<culture>.resx`. |
 
 <a id="marinastatistics"></a>
@@ -1486,7 +1486,7 @@ Turn it on with `MarinaDesigner.IsActive` and pick a `MarinaDesigner.Tool`. Whil
 | `bool AlignBerthsToExisting { get; set; }` | True (default): a row of berths lines up with the nearest existing berth edge on that side, or with the pier's start, in whole berth pitches. False: the first berth starts exactly where you click (or at `fromAlong`), at any offset from the pier's start. |
 | `PierServices BerthServices { get; set; }` | Power/water pedestals switched on for a pier when berths are added to it (default `PierServices.None`). They are drawn on the berthing sides only, next to the berths that exist (see `Pier.Services`). |
 | `BerthNamingScheme BerthNaming { get; set; }` | How the berths drawn from now on are named: the pattern, the first number and the step between them (default `BerthNamingScheme.Default`, giving `A-L01`, `A-L02`, ...). |
-| `string PierNamePattern { get; set; }` | Name given to a pier as it is drawn (default `Pier {pier}`, e.g. "Pier A"). `{pier}` stands for the pier's generated id; text without it names every new pier the same, which is allowed — names need not be unique. |
+| `string PierNamePattern { get; set; }` | Name given to a pier as it is drawn (default `Pier {pier}`, e.g. "Pier A", in the display language). `{pier}` stands for the pier's generated id; text without it names every new pier the same, which is allowed — names need not be unique. |
 | `float LandBerthHeading { get; set; }` | Direction a boat stored on a land berth points, in degrees (0° = +Z, 90° = +X; default 0). Used by `DesignTool.AddLandBerths` when both clicks land on the same spot, and by `MarinaDesigner.CreateLandBerth` by default. |
 | `float SnapDistancePixels { get; set; }` | Points within this many pixels of an existing corner, pier end, coast point, berth corner or land edge snap to it (default 12, 0 turns snapping off). Holding Alt also turns it off. |
 | `float FogFactor { get; set; }` | Multiplier for the distance fog while the designer is active (default 0.15; 1 keeps the normal fog), so the marina and the reference image stay clear when seen from high above. |
@@ -2322,13 +2322,13 @@ Axis-aligned box.
 
 Minimal stroke font for text laid flat on the water (berth labels). Each character is a mesh of flat, upward-facing strokes, so it renders on every backend without textures.
 
-Glyph model space: the glyph is 1 unit tall along local +Z (the text's "up") and centered on the origin. Reading direction runs along local −X, which is correct when the mesh is placed with `MarinaMath.CreatePlacement(scale, headingOfTextUp, position)` and seen from above. Lowercase letters render as uppercase; unsupported characters render as '?'.
+Glyph model space: the glyph is 1 unit tall along local +Z (the text's "up") and centered on the origin. Reading direction runs along local −X, which is correct when the mesh is placed with `MarinaMath.CreatePlacement(scale, headingOfTextUp, position)` and seen from above. Latin and Greek letters are covered. Lowercase letters render as uppercase, Greek ones without their accents; unsupported characters render as '?'.
 
 | Member | Description |
 |---|---|
 | `const float GlyphWidth = 0.6666667f` | Glyph width of `LabelFont.Regular` as a fraction of its height. |
 | `const float Advance = 0.8666666f` | Distance between consecutive `LabelFont.Regular` glyph centers, as a fraction of the height. |
-| `static IReadOnlyList<char> SupportedCharacters { get; }` | Characters that have a glyph (besides space). |
+| `static IReadOnlyList<char> SupportedCharacters { get; }` | Characters with a glyph of their own (besides space). Greek letters that look like Latin ones share theirs and are not listed. |
 | `static float AdvanceOf(LabelFont font)` | Distance between consecutive glyph centers in a face, as a fraction of the height. |
 | `static IEnumerable<MeshData> CreateAll()` | Every supported character in every face, with ids from `MeshIds.GlyphBase`. Registered by `MeshLibrary.CreateDefault`. |
 | `static float GlyphWidthOf(LabelFont font)` | Glyph width in a face, as a fraction of the height. |
@@ -3313,7 +3313,8 @@ The format is `{ "format": "virtualmarina.marina", "formatVersion": "1.0", ... }
 | `MarinaDocument()` | Creates an instance with default values. |
 | `const string FormatName = "virtualmarina.marina"` | Value of the file's `format` property: `virtualmarina.marina`. |
 | `const string FileExtension = ".marina.json"` | Recommended file extension, `.marina.json`. |
-| `const string FileDialogFilter = "Marina design (*.marina.json)\|*.marina.json\|JSON files (*.json)\|*.json\|All files (*.*)\|*.*"` | File filter for open/save dialogs. |
+| `const string FileDialogFilter = "Marina design (*.marina.json)\|*.marina.json\|JSON files (*.json)\|*.json\|All files (*.*)\|*.*"` | File filter for open/save dialogs, in English. `MarinaDocument.LocalizedFileDialogFilter` is the one to show. |
+| `static string LocalizedFileDialogFilter { get; }` | File filter for open/save dialogs, worded in the display language (see `MarinaLocalization`). |
 | `static Version CurrentVersion { get; }` | The version of the format this build writes (2.0). |
 | `string Name { get; set; }` | Name of the marina, shown in titles and stored as `MarinaLayout.Name`. |
 | `string? Description { get; set; }` | Free-text description of the design (not used by the renderer). |

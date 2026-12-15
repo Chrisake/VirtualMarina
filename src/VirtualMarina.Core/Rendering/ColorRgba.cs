@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Numerics;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Rendering;
 
@@ -24,7 +25,7 @@ public readonly record struct ColorRgba(float R, float G, float B, float A = 1f)
         ArgumentException.ThrowIfNullOrWhiteSpace(hex);
         var s = hex.Trim().TrimStart('#');
         if (s.Length == 3) s = string.Concat(s.Select(c => new string(c, 2)));
-        if (s.Length is not (6 or 8)) throw new FormatException($"'{hex}' is not a valid hex color.");
+        if (s.Length is not (6 or 8)) throw new FormatException(Strings.Format(Strings.ErrorHexColor, hex));
 
         byte Part(int index) => byte.Parse(s.AsSpan(index, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         return FromBytes(Part(0), Part(2), Part(4), s.Length == 8 ? Part(6) : (byte)255);

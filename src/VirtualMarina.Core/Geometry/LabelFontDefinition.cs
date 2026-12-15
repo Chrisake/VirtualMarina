@@ -3,6 +3,7 @@ using System.Numerics;
 using System.Text;
 using VirtualMarina.Core.Mathematics;
 using VirtualMarina.Core.Rendering;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Geometry;
 
@@ -61,7 +62,7 @@ public sealed class LabelFontDefinition
         foreach (var glyph in glyphs)
         {
             if (glyph is null || !_glyphs.TryAdd(glyph.Character, glyph)) continue;
-            if (slot >= GlyphLimit) throw new ArgumentException($"A captured font may carry at most {GlyphLimit} characters.", nameof(glyphs));
+            if (slot >= GlyphLimit) throw new ArgumentException(Strings.Format(Strings.ErrorFontTooManyCharacters, GlyphLimit), nameof(glyphs));
             _meshIds[glyph.Character] = MeshIds.FontGlyphBase + slot++;
         }
 
@@ -121,11 +122,11 @@ public sealed class LabelFontDefinition
     /// <summary>Problems that would stop the font being drawn, empty when it is sound.</summary>
     public IEnumerable<string> Validate()
     {
-        if (Glyphs.Count == 0) yield return "A captured font must carry at least one character.";
+        if (Glyphs.Count == 0) yield return Strings.ErrorFontEmpty;
 
         foreach (var glyph in Glyphs.Where(glyph => !float.IsFinite(glyph.Advance) || glyph.Advance < 0f))
         {
-            yield return $"The advance of '{glyph.Character}' is not a width.";
+            yield return Strings.Format(Strings.ErrorFontAdvance, glyph.Character);
         }
     }
 

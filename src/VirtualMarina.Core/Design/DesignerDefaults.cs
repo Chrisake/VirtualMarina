@@ -1,5 +1,6 @@
 using System.Globalization;
 using VirtualMarina.Core.Domain;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Design;
 
@@ -31,7 +32,7 @@ public readonly record struct DesignerSettingRange(float Minimum, float Maximum,
             : throw new ArgumentOutOfRangeException(
                 parameterName,
                 value,
-                $"Must be between {Minimum.ToString(CultureInfo.InvariantCulture)} and {Maximum.ToString(CultureInfo.InvariantCulture)}.");
+                Strings.Format(Strings.ErrorSettingOutOfRange, Minimum.ToString(CultureInfo.InvariantCulture), Maximum.ToString(CultureInfo.InvariantCulture)));
 }
 
 /// <summary>
@@ -151,7 +152,7 @@ internal static class DesignerDefaults
     /// <summary><see cref="MarinaDesigner.Scenery"/>.</summary>
     public const HinterlandScenery Scenery = HinterlandScenery.Countryside;
 
-    /// <summary><see cref="MarinaDesigner.PierNamePattern"/>.</summary>
+    /// <summary><see cref="MarinaDesigner.PierNamePattern"/>, in English; a designer starts with the same pattern in the display language.</summary>
     public const string PierNamePattern = "Pier {pier}";
 
     /// <summary>True for the pier berthing sides a pier can be drawn with.</summary>

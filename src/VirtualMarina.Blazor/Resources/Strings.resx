@@ -238,4 +238,15 @@
   <data name="ImageDecodeFailed">
     <value>The browser could not decode this image.</value>
   </data>
+  <data name="WebAssemblyRequired">
+    <value>MarinaView requires Blazor WebAssembly (synchronous JS interop).</value>
+    <comment>MarinaView and Blazor WebAssembly are names; leave them untranslated.</comment>
+  </data>
+  <data name="WebGlUnavailable">
+    <value>WebGL 2 is not available in this browser.</value>
+  </data>
+  <data name="WebGlInitializationFailed">
+    <value>WebGL initialization failed: {0}</value>
+    <comment>{0} = the browser's own report.</comment>
+  </data>
 </root>

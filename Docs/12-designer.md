@@ -46,7 +46,7 @@ designer.IsActive = true;               // closes the popup, clears the selectio
 designer.Tool = DesignTool.DrawLandArea;
 ```
 
-While `IsActive` is true, clicks go to the designer instead of selecting berths. Left-drag pans, right-drag orbits, the wheel zooms and the keyboard moves the camera, the same as outside design mode. `ToolHint` holds a one-line instruction for the current state, for a status bar, in the current UI language ([localization](15-localization.md)).
+While `IsActive` is true, clicks go to the designer instead of selecting berths. Left-drag pans, right-drag orbits, the wheel zooms and the keyboard moves the camera, the same as outside design mode. `ToolHint` holds a one-line instruction for the current state, for a status bar, in the current language ([localization](15-localization.md)).
 
 | `DesignTool` | Mouse | Keys |
 |---|---|---|
@@ -100,7 +100,7 @@ While drawing, the view shows a preview on top of everything: outline and rubber
 | `DividerInterval` (berths between dividers when a whole row is filled, 1–10) | `PlaceDividers` | 1 |
 | `LandBerthHeading` (bow direction in degrees) | `AddLandBerths` | 0° |
 | `BerthNaming` (a `BerthNamingScheme`) | `AddBerths`, `AddLandBerths` | `A-L01`, `A-R01`, ... |
-| `PierNamePattern` | `DrawPier` | `Pier {pier}` |
+| `PierNamePattern` | `DrawPier` | `Pier {pier}` (in Greek, `Προβλήτα {pier}`) |
 | `SnapDistancePixels` | drawing tools | 12 |
 | `Scenery` (a `HinterlandScenery`) | `DrawShoreline` | `Countryside` |
 | `FogFactor` (fog multiplier while designing, 0–1; 1 keeps the normal fog) | rendering | 0.15 |

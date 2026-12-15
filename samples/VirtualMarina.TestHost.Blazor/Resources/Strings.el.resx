@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    The Greek text for VirtualMarina.TestHost.Blazor. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!--
+    The Greek text for VirtualMarina.TestHost.Blazor. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <data name="PageTitle">
+    <value>VirtualMarina – Δοκιμαστική εφαρμογή Blazor WebAssembly</value>
+  </data>
+  <data name="MouseHelp">
+    <value>Κλικ: στοιχεία · Ctrl/Shift+κλικ: πολλαπλή επιλογή · Δεξί κλικ: ενέργειες · Σύρσιμο: μετακίνηση · Δεξί σύρσιμο: περιστροφή · Ροδέλα: ζουμ · Διπλό κλικ: εστίαση · Esc: κλείσιμο/καθαρισμός</value>
+  </data>
+  <data name="StartingWebGl">
+    <value>Εκκίνηση WebGL…</value>
+  </data>
+  <data name="RendererError">
+    <value>Σφάλμα σχεδίασης: {0}</value>
+  </data>
+  <data name="Hover">
+    <value>Δείκτης: {0} ({1})</value>
+  </data>
+  <data name="TabBerthDesk">
+    <value>Θέσεις</value>
+  </data>
+  <data name="TabDesigner">
+    <value>Σχεδίαση</value>
+  </data>
+  <data name="Marina">
+    <value>Μαρίνα</value>
+  </data>
+  <data name="NewEmptyMarina">
+    <value>Νέα κενή μαρίνα</value>
+  </data>
+  <data name="LoadSampleMarina">
+    <value>Δείγμα μαρίνας</value>
+  </data>
+  <data name="ExportObjects">
+    <value>Εξαγωγή στοιχείων</value>
+  </data>
+  <data name="HideExport">
+    <value>Απόκρυψη εξαγωγής</value>
+  </data>
+  <data name="SaveDesign">
+    <value>Αποθήκευση σχεδίου</value>
+  </data>
+  <data name="NewMarinaName">
+    <value>Νέα μαρίνα</value>
+  </data>
+  <data name="DefaultFileName">
+    <value>μαρίνα</value>
+  </data>
+  <data name="ObjectCount">
+    <value>{0} στοιχεία</value>
+  </data>
+  <data name="Selection">
+    <value>Επιλογή</value>
+  </data>
+  <data name="StatusFree">
+    <value>Ελεύθερη</value>
+  </data>
+  <data name="StatusOccupied">
+    <value>Κατειλημμένη</value>
+  </data>
+  <data name="StatusReserved">
+    <value>Κρατημένη</value>
+  </data>
+  <data name="StatusTemporarilyFree">
+    <value>Προσ. ελεύθερη</value>
+  </data>
+  <data name="Actions">
+    <value>Ενέργειες…</value>
+  </data>
+  <data name="FocusTopDown">
+    <value>Εστίαση (κάτοψη)</value>
+  </data>
+  <data name="SelectWholePier">
+    <value>Όλη η προβλήτα / χερσαία περιοχή</value>
+  </data>
+  <data name="Clear">
+    <value>Καθαρισμός</value>
+  </data>
+  <data name="ReadOnly">
+    <value>Κλείδωμα</value>
+  </data>
+  <data name="Disable">
+    <value>Απενεργοποίηση</value>
+  </data>
+  <data name="Hide">
+    <value>Απόκρυψη</value>
+  </data>
+  <data name="ResetFlags">
+    <value>Καθαρισμός σημάνσεων</value>
+  </data>
+  <data name="StatusFilter">
+    <value>Φίλτρο κατάστασης</value>
+  </data>
+  <data name="FilterFree">
+    <value>Ελεύθερες</value>
+  </data>
+  <data name="FilterOccupied">
+    <value>Κατειλημμένες</value>
+  </data>
+  <data name="FilterReserved">
+    <value>Κρατημένες</value>
+  </data>
+  <data name="FilterTemporarilyFree">
+    <value>Προσ. ελεύθερες</value>
+  </data>
+  <data name="ShowAll">
+    <value>Εμφάνιση όλων</value>
+  </data>
+  <data name="BerthLabels">
+    <value>Ονόματα θέσεων στο νερό</value>
+  </data>
+  <data name="Camera">
+    <value>Κάμερα</value>
+  </data>
+  <data name="ResetView">
+    <value>Επαναφορά προβολής</value>
+  </data>
+  <data name="SpaceManagement">
+    <value>Διαχείριση χώρου</value>
+  </data>
+  <data name="AddGuestBerth">
+    <value>Νέα θέση επισκεπτών (D)</value>
+  </data>
+  <data name="RemoveSelected">
+    <value>Διαγραφή επιλεγμένων</value>
+  </data>
+  <data name="RunBatch">
+    <value>Μαζικά: 15 τυχαίες</value>
+  </data>
+  <data name="MoorYacht">
+    <value>Πλαγιοδέτηση θαλαμηγού στην επιλογή</value>
+  </data>
+  <data name="ReleaseBerth">
+    <value>Αποδέσμευση θέσης</value>
+  </data>
+  <data name="ReloadLayout">
+    <value>Επαναφόρτωση διάταξης</value>
+  </data>
+  <data name="ToggleColor">
+    <value>Εναλλαγή μπλε/μωβ</value>
+  </data>
+  <data name="Statistics">
+    <value>Στατιστικά</value>
+  </data>
+  <data name="TotalBerths">
+    <value>{0} θέσεις</value>
+  </data>
+  <data name="CountFree">
+    <value>Ελεύθερες {0}</value>
+  </data>
+  <data name="CountOccupied">
+    <value>Κατειλημμένες {0}</value>
+  </data>
+  <data name="CountReserved">
+    <value>Κρατημένες {0}</value>
+  </data>
+  <data name="CountTemporarilyFree">
+    <value>Προσ. ελεύθερες {0}</value>
+  </data>
+  <data name="Occupancy">
+    <value>Πληρότητα {0:P0}</value>
+  </data>
+  <data name="Events">
+    <value>Συμβάντα της βιβλιοθήκης</value>
+  </data>
+  <data name="DetailsNothing" xml:space="preserve">
+    <value>Κάντε κλικ σε θέση ή σκάφος στην προβολή.
+Ctrl+κλικ ή Shift+κλικ για πολλές, δεξί κλικ για ενέργειες.</value>
+  </data>
+  <data name="DetailsSeveral">
+    <value>{0} επιλεγμένες θέσεις (η κύρια τελευταία):</value>
+  </data>
+  <data name="DetailsBerth">
+    <value>Θέση:       {0} ({1})</value>
+  </data>
+  <data name="DetailsLand">
+    <value>Ξηρά:       {0} (φύλαξη στην ξηρά)</value>
+  </data>
+  <data name="DetailsPier">
+    <value>Προβλήτα:   {0} ({1})</value>
+  </data>
+  <data name="DetailsPierSingleSided">
+    <value>Προβλήτα:   {0} ({1}, μίας πλευράς)</value>
+  </data>
+  <data name="DetailsStatus">
+    <value>Κατάσταση:  {0}</value>
+  </data>
+  <data name="DetailsSize">
+    <value>Διαστάσεις: {0:0.0} m x {1:0.0} m, βύθισμα {2} m</value>
+  </data>
+  <data name="DetailsBoat">
+    <value>Σκάφος:     {0} ({1})</value>
+  </data>
+  <data name="DetailsBoatSize" xml:space="preserve">
+    <value>            {0:0.0} m x {1:0.0} m, {2}</value>
+  </data>
+  <data name="DetailsOwner">
+    <value>Ιδιοκτήτης: {0}</value>
+  </data>
+  <data name="DetailsEta">
+    <value>Αναμένεται: {0:g}</value>
+  </data>
+  <data name="DetailsMultiBerth">
+    <value>Πολλαπλή:   {0} ({1})</value>
+  </data>
+  <data name="DetailsReadOnly">
+    <value>Σημάνσεις:  κλειδωμένη</value>
+  </data>
+  <data name="LogLoadedDesign">
+    <value>Φόρτωση σχεδίου {0}: θέσεις {1}, μορφή {2}</value>
+  </data>
+  <data name="LogSavedDesign">
+    <value>Αποθήκευση σχεδίου: θέσεις {0}</value>
+  </data>
+  <data name="LogDesignerOn">
+    <value>Σχεδίαση        ενεργή</value>
+  </data>
+  <data name="LogDesignerOff">
+    <value>Σχεδίαση        ανενεργή</value>
+  </data>
+  <data name="LogTool">
+    <value>Εργαλείο        {0}</value>
+  </data>
+  <data name="LogDrawing">
+    <value>Σχεδίαση        {0} {1} (σημεία: {2})</value>
+  </data>
+  <data name="LogDrawingLast">
+    <value>Σχεδίαση        {0} {1} (σημεία: {2}, τελευταίο {3})</value>
+  </data>
+  <data name="LogCreatedLand">
+    <value>Νέο στοιχείο    χερσαία περιοχή {0} {1}, {2} γωνίες, {3:0} m²</value>
+  </data>
+  <data name="LogCreatedPier">
+    <value>Νέο στοιχείο    προβλήτα {0} {1} {2}x{3} m {4}</value>
+  </data>
+  <data name="LogCreatedBerths">
+    <value>Νέες θέσεις     ({0}) {1}</value>
+  </data>
+  <data name="LogErased">
+    <value>Διαγραφή        {0} (θέσεις: {1})</value>
+  </data>
+  <data name="LogScaleLine">
+    <value>Γραμμή κλίμακας {0} m στην τρέχουσα κλίμακα</value>
+  </data>
+  <data name="LogReferenceImage">
+    <value>Εικόνα αναφοράς {0} {1:0.####} m/px, κέντρο {2}</value>
+  </data>
+  <data name="LogSelectedOnLand">
+    <value>SetSelection    {0} επιλεγμένες στη χερσαία περιοχή {1}· παραλείφθηκαν: {2}</value>
+  </data>
+  <data name="LogSelectedOnPier">
+    <value>SetSelection    {0} επιλεγμένες στην προβλήτα {1}· παραλείφθηκαν: {2}</value>
+  </data>
+  <data name="LogNone">
+    <value>καμία</value>
+  </data>
+  <data name="LogGuestFull">
+    <value>Οι θέσεις επισκεπτών της προβλήτας D είναι πλήρεις.</value>
+  </data>
+  <data name="LogSelectMultiBerth">
+    <value>Επιλέξτε πρώτα μια θέση που ανήκει σε πολλαπλή θέση.</value>
+  </data>
+</root>

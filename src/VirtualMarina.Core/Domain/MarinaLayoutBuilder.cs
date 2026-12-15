@@ -1,5 +1,6 @@
 ﻿using System.Numerics;
 using VirtualMarina.Core.Mathematics;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Domain;
 
@@ -466,7 +467,7 @@ public static class BerthGenerator
     {
         if (!pier.HasBerthsOn(side))
         {
-            throw new InvalidOperationException($"Pier '{pier.Id}' is single-sided ({pier.BerthingSides}); it has no berths on the {side} side.");
+            throw new InvalidOperationException(Strings.Format(Strings.ErrorPierSingleSided, pier.Id, Strings.Side(pier.BerthingSides == PierSides.Left ? PierSide.Left : PierSide.Right), Strings.Side(side)));
         }
     }
 

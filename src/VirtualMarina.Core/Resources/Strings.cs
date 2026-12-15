@@ -11,7 +11,7 @@ internal static class Strings
 {
     private static readonly ResourceText Text = new("VirtualMarina.Core.Resources.Strings", typeof(Strings).Assembly);
 
-    /// <summary>Culture used to look the text up; null (the default) follows <see cref="CultureInfo.CurrentUICulture"/>.</summary>
+    /// <summary>Culture used for this assembly's text alone; null (the default) settles it as <see cref="ResourceText.DisplayCulture"/> says.</summary>
     internal static CultureInfo? Culture { get => Text.Culture; set => Text.Culture = value; }
 
     /// <summary>The text of a resource by name, or the name itself when the resource is missing.</summary>
@@ -33,7 +33,10 @@ internal static class Strings
         Format(Get(key + (TakesSingular(count) ? "_One" : "_Other")), args);
 
     private static bool TakesSingular(int count) =>
-        (Culture ?? CultureInfo.CurrentUICulture).TwoLetterISOLanguageName is "fr" or "pt" ? count is 0 or 1 : count == 1;
+        Text.DisplayCulture.TwoLetterISOLanguageName is "fr" or "pt" ? count is 0 or 1 : count == 1;
+
+    /// <summary>The side of a pier, as the messages about its berths word it.</summary>
+    internal static string Side(Domain.PierSide side) => side == Domain.PierSide.Left ? SideLeft : SideRight;
 
     /// <summary>The neutral language plus every culture a Strings.&lt;culture&gt;.resx (or a host satellite assembly) supplies.</summary>
     internal static IReadOnlyList<CultureInfo> AvailableCultures() => Text.AvailableCultures();
@@ -822,4 +825,173 @@ internal static class Strings
 
     /// <summary>"Berth '{0}' has the same id as a multi-berth; they must differ."</summary>
     internal static string ErrorBerthIdIsMultiBerthId => Get("ErrorBerthIdIsMultiBerthId");
+
+    // ---- Names given to new elements --------------------------------------------------------------------
+
+    /// <summary>"Pier {pier}"</summary>
+    internal static string NewPierNamePattern => Get("NewPierNamePattern");
+
+    /// <summary>"Quay {0}"</summary>
+    internal static string NewQuayName => Get("NewQuayName");
+
+    /// <summary>"Lawn {0}"</summary>
+    internal static string NewLawnName => Get("NewLawnName");
+
+    /// <summary>"Breakwater {0}"</summary>
+    internal static string NewBreakwaterName => Get("NewBreakwaterName");
+
+    // ---- File dialogs -----------------------------------------------------------------------------------
+
+    /// <summary>"Marina design (*.marina.json)"</summary>
+    internal static string FileFilterDesign => Get("FileFilterDesign");
+
+    /// <summary>"JSON files (*.json)"</summary>
+    internal static string FileFilterJson => Get("FileFilterJson");
+
+    /// <summary>"All files (*.*)"</summary>
+    internal static string FileFilterAll => Get("FileFilterAll");
+
+    // ---- Refused changes --------------------------------------------------------------------------------
+
+    /// <summary>"Invalid marina definition: {0}"</summary>
+    internal static string ErrorInvalidLayout => Get("ErrorInvalidLayout");
+
+    /// <summary>"A marina can have at most {0} land areas."</summary>
+    internal static string ErrorTooManyLandAreas => Get("ErrorTooManyLandAreas");
+
+    /// <summary>"Berth '{0}' already exists."</summary>
+    internal static string ErrorBerthExists => Get("ErrorBerthExists");
+
+    /// <summary>"Berth '{0}' does not exist."</summary>
+    internal static string ErrorBerthNotFound => Get("ErrorBerthNotFound");
+
+    /// <summary>"Two berths cannot both be named '{0}'."</summary>
+    internal static string ErrorBerthNameTwice => Get("ErrorBerthNameTwice");
+
+    /// <summary>"A berth's id cannot be changed; remove it and add a new berth instead."</summary>
+    internal static string ErrorBerthIdFixed => Get("ErrorBerthIdFixed");
+
+    /// <summary>"Pier '{0}' already exists."</summary>
+    internal static string ErrorPierExists => Get("ErrorPierExists");
+
+    /// <summary>"Pier '{0}' does not exist."</summary>
+    internal static string ErrorPierNotFound => Get("ErrorPierNotFound");
+
+    /// <summary>"Pier '{0}' still has {1} berth(s)."</summary>
+    internal static string ErrorPierHasBerths => Get("ErrorPierHasBerths");
+
+    /// <summary>"Pier '{0}' has no berths on the {1} side."</summary>
+    internal static string ErrorPierNoBerthsOnSide => Get("ErrorPierNoBerthsOnSide");
+
+    /// <summary>"Pier '{0}' is single-sided ({1}); it has no berths on the {2} side."</summary>
+    internal static string ErrorPierSingleSided => Get("ErrorPierSingleSided");
+
+    /// <summary>"Left"</summary>
+    internal static string SideLeft => Get("SideLeft");
+
+    /// <summary>"Right"</summary>
+    internal static string SideRight => Get("SideRight");
+
+    /// <summary>"Divider '{0}' already exists."</summary>
+    internal static string ErrorDividerExists => Get("ErrorDividerExists");
+
+    /// <summary>"Divider '{0}' does not exist."</summary>
+    internal static string ErrorDividerNotFound => Get("ErrorDividerNotFound");
+
+    /// <summary>"Land area '{0}' already exists."</summary>
+    internal static string ErrorLandExists => Get("ErrorLandExists");
+
+    /// <summary>"Land area '{0}' does not exist."</summary>
+    internal static string ErrorLandNotFound => Get("ErrorLandNotFound");
+
+    /// <summary>"Land area '{0}' still has {1} berth(s)."</summary>
+    internal static string ErrorLandHasBerths => Get("ErrorLandHasBerths");
+
+    /// <summary>"Multi-berth '{0}' already exists; use UpdateMultiBerth."</summary>
+    internal static string ErrorMultiBerthExists => Get("ErrorMultiBerthExists");
+
+    /// <summary>"Multi-berth '{0}' does not exist."</summary>
+    internal static string ErrorMultiBerthNotFound => Get("ErrorMultiBerthNotFound");
+
+    /// <summary>"The names {0} are already taken."</summary>
+    internal static string ErrorNamesTaken => Get("ErrorNamesTaken");
+
+    /// <summary>"Must be between {0} and {1}."</summary>
+    internal static string ErrorSettingOutOfRange => Get("ErrorSettingOutOfRange");
+
+    /// <summary>"'{0}' is not a valid hex color."</summary>
+    internal static string ErrorHexColor => Get("ErrorHexColor");
+
+    /// <summary>"A captured font must carry at least one character."</summary>
+    internal static string ErrorFontEmpty => Get("ErrorFontEmpty");
+
+    /// <summary>"The advance of '{0}' is not a width."</summary>
+    internal static string ErrorFontAdvance => Get("ErrorFontAdvance");
+
+    // ---- Undo and redo that could not be done -----------------------------------------------------------
+
+    /// <summary>"'{0}' could not be undone: {1}"</summary>
+    internal static string ErrorUndoFailed => Get("ErrorUndoFailed");
+
+    /// <summary>"'{0}' could not be redone: {1}"</summary>
+    internal static string ErrorRedoFailed => Get("ErrorRedoFailed");
+
+    /// <summary>"Pier '{0}' has berth '{1}' on it now, which would go with it."</summary>
+    internal static string ErrorPierHasOtherBerth => Get("ErrorPierHasOtherBerth");
+
+    /// <summary>"Pier '{0}' has divider '{1}' on it now, which would go with it."</summary>
+    internal static string ErrorPierHasOtherDivider => Get("ErrorPierHasOtherDivider");
+
+    /// <summary>"Land area '{0}' has berth '{1}' on it now, which would go with it."</summary>
+    internal static string ErrorLandHasOtherBerth => Get("ErrorLandHasOtherBerth");
+
+    /// <summary>"Another land area is now called '{0}'."</summary>
+    internal static string ErrorLandIdReused => Get("ErrorLandIdReused");
+
+    /// <summary>"Another pier is now called '{0}'."</summary>
+    internal static string ErrorPierIdReused => Get("ErrorPierIdReused");
+
+    /// <summary>"Another divider is now called '{0}'."</summary>
+    internal static string ErrorDividerIdReused => Get("ErrorDividerIdReused");
+
+    /// <summary>"Another berth is now called '{0}'."</summary>
+    internal static string ErrorBerthIdReused => Get("ErrorBerthIdReused");
+
+    /// <summary>"The {0} '{1}' no longer exists."</summary>
+    internal static string ErrorPropertyGone => Get("ErrorPropertyGone");
+
+    /// <summary>"The {0} of '{1}' has been changed since."</summary>
+    internal static string ErrorPropertyChanged => Get("ErrorPropertyChanged");
+
+    /// <summary>"The mainland has been changed since."</summary>
+    internal static string ErrorMainlandChanged => Get("ErrorMainlandChanged");
+
+    /// <summary>"trees"</summary>
+    internal static string PropertyTrees => Get("PropertyTrees");
+
+    /// <summary>"name"</summary>
+    internal static string PropertyName => Get("PropertyName");
+
+    /// <summary>"pedestals"</summary>
+    internal static string PropertyPedestals => Get("PropertyPedestals");
+
+    // ---- Values that cannot be used ---------------------------------------------------------------------
+
+    /// <summary>"A berth cannot be renamed to a blank name."</summary>
+    internal static string ErrorRenameToBlank => Get("ErrorRenameToBlank");
+
+    /// <summary>"Berth '{0}' is renamed twice."</summary>
+    internal static string ErrorRenamedTwice => Get("ErrorRenamedTwice");
+
+    /// <summary>"A pier must be at least {0} m long."</summary>
+    internal static string ErrorPierTooShort => Get("ErrorPierTooShort");
+
+    /// <summary>"The image data is empty."</summary>
+    internal static string ErrorImageEmpty => Get("ErrorImageEmpty");
+
+    /// <summary>"The length must be positive."</summary>
+    internal static string ErrorKnownLength => Get("ErrorKnownLength");
+
+    /// <summary>"A captured font may carry at most {0} characters."</summary>
+    internal static string ErrorFontTooManyCharacters => Get("ErrorFontTooManyCharacters");
 }

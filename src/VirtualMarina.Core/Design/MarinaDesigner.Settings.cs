@@ -1,5 +1,6 @@
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Core.Mathematics;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Design;
 
@@ -20,7 +21,7 @@ public sealed partial class MarinaDesigner
     private bool _alignBerths = true;
     private PierServices _berthServices = DesignerDefaults.BerthServices;
     private BerthNamingScheme _berthNaming = BerthNamingScheme.Default;
-    private string _pierNamePattern = DesignerDefaults.PierNamePattern;
+    private string _pierNamePattern = Strings.NewPierNamePattern;
     private float _landBerthHeading = DesignerDefaults.LandBerthHeading.Default;
     private float _snapPixels = DesignerDefaults.SnapDistancePixels.Default;
     private float _fogFactor = DesignerDefaults.FogFactor.Default;
@@ -173,7 +174,7 @@ public sealed partial class MarinaDesigner
     }
 
     /// <summary>
-    /// Name given to a pier as it is drawn (default <c>Pier {pier}</c>, e.g. "Pier A"). <c>{pier}</c> stands for the
+    /// Name given to a pier as it is drawn (default <c>Pier {pier}</c>, e.g. "Pier A", in the display language). <c>{pier}</c> stands for the
     /// pier's generated id; text without it names every new pier the same, which is allowed — names need not be unique.
     /// </summary>
     /// <exception cref="ArgumentException">The pattern is empty.</exception>

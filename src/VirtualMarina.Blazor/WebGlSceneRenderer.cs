@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Microsoft.JSInterop;
+using VirtualMarina.Blazor.Resources;
 using VirtualMarina.Core.Rendering;
 
 namespace VirtualMarina.Blazor;
@@ -78,7 +79,7 @@ public sealed class WebGlSceneRenderer : ISceneRenderer
             ["imageFragment"] = ShaderSources.ImageFragment(ShaderDialect.WebGL2),
         };
         var error = _module.Invoke<string?>("initRenderer", _viewId, shaders, ShaderSources.ImageQuadCorners);
-        if (error is not null) throw new InvalidOperationException("WebGL initialization failed: " + error);
+        if (error is not null) throw new InvalidOperationException(Strings.Format(Strings.WebGlInitializationFailed, error));
 
         DeviceDescription = _module.Invoke<string?>("getDeviceDescription", _viewId);
     }

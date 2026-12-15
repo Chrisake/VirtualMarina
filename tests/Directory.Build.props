@@ -20,5 +20,8 @@
     <PackageReference Include="coverlet.collector" PrivateAssets="all" />
 
     <Using Include="Xunit" />
+
+    <!-- Runs the tests in English on every machine. -->
+    <Compile Include="$(MSBuildThisFileDirectory)TestCulture.cs" Link="TestCulture.cs" />
   </ItemGroup>
 </Project>

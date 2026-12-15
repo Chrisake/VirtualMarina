@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Displayed text for VirtualMarina.SampleData. To translate it, copy this file next to it as Strings.<culture>.resx
+    (e.g. Strings.el.resx), translate the <value> elements only, and leave the names untouched.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- Designer panel -->
+  <data name="MarinaName">
+    <value>VirtualMarina Test Harbor</value>
+  </data>
+  <data name="MainQuay">
+    <value>Main quay</value>
+  </data>
+  <data name="Boatyard">
+    <value>Boatyard</value>
+  </data>
+  <data name="EastMole">
+    <value>East mole (maintenance)</value>
+  </data>
+  <data name="Park">
+    <value>Park</value>
+  </data>
+  <data name="PierA">
+    <value>Pier A (Concrete)</value>
+  </data>
+  <data name="PierB">
+    <value>Pier B</value>
+  </data>
+  <data name="PierC">
+    <value>Pier C (Multihulls)</value>
+  </data>
+  <data name="PierD">
+    <value>Pier D (Superyacht / PWC)</value>
+  </data>
+  <data name="PierE">
+    <value>Pier E (along the mole)</value>
+  </data>
+  <data name="PierW">
+    <value>Pier W (quay wall)</value>
+  </data>
+  <data name="BerthUnderMaintenance">
+    <value>{0} (maintenance)</value>
+    <comment>{0} = berth id. Drawn on the water in the built-in lettering.</comment>
+  </data>
+  <data name="BerthLift">
+    <value>{0} (lift)</value>
+    <comment>{0} = berth id. Drawn on land in the built-in lettering.</comment>
+  </data>
+  <data name="GuestBerthLabel">
+    <value>{0} Guest {1}</value>
+    <comment>{0} = pier id, {1} = a number. Drawn on the water in the built-in lettering.</comment>
+  </data>
+  <data name="KindDryStorage">
+    <value>Dry storage</value>
+  </data>
+  <data name="KindGuestBerth">
+    <value>Guest berth</value>
+  </data>
+  <data name="Yes">
+    <value>Yes</value>
+  </data>
+  <data name="Contract">
+    <value>Contract</value>
+  </data>
+  <data name="Balance">
+    <value>Balance</value>
+  </data>
+  <data name="DailyRate">
+    <value>Daily rate</value>
+  </data>
+  <data name="OpenedTimes">
+    <value>Opened {0} times this session</value>
+    <comment>{0} = 2 or more.</comment>
+  </data>
+  <data name="CombinedWidth">
+    <value>Combined width</value>
+  </data>
+  <data name="CheckIn">
+    <value>Check in walk-in boat</value>
+  </data>
+  <data name="Reserve">
+    <value>Reserve…</value>
+  </data>
+  <data name="MarkArrived">
+    <value>Mark arrived</value>
+  </data>
+  <data name="CancelReservation">
+    <value>Cancel reservation</value>
+  </data>
+  <data name="OwnerAway">
+    <value>Owner away (temporarily free)</value>
+  </data>
+  <data name="CheckOut">
+    <value>Check out</value>
+  </data>
+  <data name="OwnerReturned">
+    <value>Owner returned</value>
+  </data>
+  <data name="EndContract">
+    <value>End contract (free berth)</value>
+  </data>
+  <data name="ReleaseMultiBerth">
+    <value>Release multi-berth ({0} berths)</value>
+    <comment>{0} = 2 or more.</comment>
+  </data>
+  <data name="LaunchNoBerth">
+    <value>Launch (no free berth fits)</value>
+  </data>
+  <data name="LaunchTo">
+    <value>Launch to {0}</value>
+    <comment>{0} = berth name.</comment>
+  </data>
+  <data name="HaulOutFull">
+    <value>Haul out (boatyard full)</value>
+  </data>
+  <data name="HaulOutTo">
+    <value>Haul out to {0}</value>
+    <comment>{0} = berth name.</comment>
+  </data>
+  <data name="OpenContract">
+    <value>Open contract…</value>
+  </data>
+  <data name="NoBoatAssigned">
+    <value>No boat is assigned to this berth.</value>
+  </data>
+  <data name="FocusTopDown">
+    <value>Focus camera (top down)</value>
+  </data>
+  <data name="LockBerth">
+    <value>Lock berth (read-only)</value>
+  </data>
+  <data name="PutUnderMaintenance">
+    <value>Put under maintenance (disable)</value>
+  </data>
+  <data name="HideBerth">
+    <value>Hide berth</value>
+  </data>
+  <data name="MoorAlongsideBerths">
+    <value>Moor one yacht alongside {0} berths</value>
+    <comment>{0} = number of berths.</comment>
+  </data>
+  <data name="MoorAlongsideNeeds">
+    <value>Select two or more free berths on the same pier (none read-only).</value>
+  </data>
+  <data name="FocusAll">
+    <value>Focus camera on all {0} (top down)</value>
+    <comment>{0} = 2 or more.</comment>
+  </data>
+  <data name="MarkTemporarilyFree">
+    <value>Mark occupied berths temporarily free</value>
+  </data>
+  <data name="FreeBerths">
+    <value>Free {0} berth(s)</value>
+    <comment>{0} = how many.</comment>
+  </data>
+  <data name="LockAll">
+    <value>Lock all (read-only)</value>
+  </data>
+  <data name="AllUnderMaintenance">
+    <value>Put all under maintenance</value>
+  </data>
+  <data name="GuestYachtName">
+    <value>Alongside Guest</value>
+  </data>
+  <data name="GuestYachtOwner">
+    <value>Visiting yacht</value>
+  </data>
+  <data name="LogWouldOpenContract" xml:space="preserve">
+    <value>  -&gt; would open contract {0} for {1}</value>
+    <comment>{0} = contract number, {1} = boat name.</comment>
+  </data>
+  <data name="LogNoContract">
+    <value>(none)</value>
+  </data>
+  <data name="LogSelectTwoBerths">
+    <value>Select at least two berths (Ctrl+click or Shift+click) to moor a yacht alongside.</value>
+  </data>
+  <data name="LogYachtAlongside">
+    <value>Berth           {0}: {1:0.0} m yacht alongside {2}</value>
+    <comment>{0} = multi-berth id, {1} = length, {2} = berth ids.</comment>
+  </data>
+  <data name="LogCannotMoor">
+    <value>Cannot moor alongside: {0}</value>
+    <comment>{0} = why.</comment>
+  </data>
+  <data name="LogNoBerthFits">
+    <value>No free berth fits this boat.</value>
+  </data>
+  <data name="LogBoatyardFull">
+    <value>The boatyard has no free spot for this boat.</value>
+  </data>
+  <data name="LogLaunched">
+    <value>Launched        {0}: {1} -&gt; {2} (applied {3})</value>
+    <comment>{0} = boat, {1} and {2} = berths, {3} = changes made.</comment>
+  </data>
+  <data name="LogHauledOut">
+    <value>Hauled out      {0}: {1} -&gt; {2} (applied {3})</value>
+    <comment>{0} = boat, {1} and {2} = berths, {3} = changes made.</comment>
+  </data>
+  <data name="LogFlagsReset">
+    <value>Flags reset on {0} berths</value>
+    <comment>{0} = how many.</comment>
+  </data>
+  <data name="LogContractLoaded" xml:space="preserve">
+    <value>  -&gt; loaded contract {0} for {1} into ExternalData</value>
+    <comment>{0} = contract number, {1} = berth id. ExternalData is the name of a property.</comment>
+  </data>
+</root>

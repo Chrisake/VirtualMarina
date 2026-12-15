@@ -53,7 +53,8 @@ public enum LabelTypeface
 /// Glyph model space: the glyph is 1 unit tall along local +Z (the text's "up") and centered on the origin.
 /// Reading direction runs along local −X, which is correct when the mesh is placed with
 /// <c>MarinaMath.CreatePlacement(scale, headingOfTextUp, position)</c> and seen from above.
-/// Lowercase letters render as uppercase; unsupported characters render as '?'.
+/// Latin and Greek letters are covered. Lowercase letters render as uppercase, Greek ones without their accents;
+/// unsupported characters render as '?'.
 /// </remarks>
 public static class GlyphFont
 {
@@ -135,6 +136,19 @@ public static class GlyphFont
         ['X'] = "0,6 4,0|0,0 4,6",
         ['Y'] = "0,6 2,3 4,6|2,3 2,0",
         ['Z'] = "0,6 4,6 0,0 4,0",
+
+        // The Greek capitals with a shape of their own; the rest share a Latin one (see SharedShapes).
+        ['Γ'] = "0,0 0,6 4,6",
+        ['Δ'] = "0,0 2,6 4,0 0,0",
+        ['Θ'] = "1,0 3,0 4,1 4,5 3,6 1,6 0,5 0,1 1,0|1.4,3 2.6,3",
+        ['Λ'] = "0,0 2,6 4,0",
+        ['Ξ'] = "0,6 4,6|0.7,3 3.3,3|0,0 4,0",
+        ['Π'] = "0,0 0,6 4,6 4,0",
+        ['Σ'] = "4,6 0,6 2.2,3 0,0 4,0",
+        ['Φ'] = "1,1.4 3,1.4 4,2.3 4,3.7 3,4.6 1,4.6 0,3.7 0,2.3 1,1.4|2,0 2,6",
+        ['Ψ'] = "0,6 0,3.4 1,2.4 3,2.4 4,3.4 4,6|2,6 2,0",
+        ['Ω'] = "0,0 1.4,0 1.4,1 0,2.4 0,5 1,6 3,6 4,5 4,2.4 2.6,1 2.6,0 4,0",
+
         ['-'] = "0.8,3 3.2,3",
         ['_'] = "0,0 4,0",
         ['+'] = "2,1.5 2,4.5|0.5,3 3.5,3",
@@ -148,9 +162,43 @@ public static class GlyphFont
         ['?'] = "0,5 1,6 3,6 4,5 4,4 2,2.8 2,1.8|2,0 2,0.3",
     };
 
+    /// <summary>
+    /// Characters drawn with another one's strokes: the Greek capitals that look like Latin ones, and the Greek letters
+    /// with an accent or a diaeresis, which capitals are written without.
+    /// </summary>
+    private static readonly Dictionary<char, char> SharedShapes = new()
+    {
+        ['Α'] = 'A',
+        ['Β'] = 'B',
+        ['Ε'] = 'E',
+        ['Ζ'] = 'Z',
+        ['Η'] = 'H',
+        ['Ι'] = 'I',
+        ['Κ'] = 'K',
+        ['Μ'] = 'M',
+        ['Ν'] = 'N',
+        ['Ο'] = 'O',
+        ['Ρ'] = 'P',
+        ['Τ'] = 'T',
+        ['Υ'] = 'Y',
+        ['Χ'] = 'X',
+        ['Ά'] = 'A',
+        ['Έ'] = 'E',
+        ['Ή'] = 'H',
+        ['Ί'] = 'I',
+        ['Ό'] = 'O',
+        ['Ύ'] = 'Y',
+        ['Ώ'] = 'Ω',
+        ['Ϊ'] = 'I',
+        ['Ϋ'] = 'Y',
+        ['ΐ'] = 'I',
+        ['ΰ'] = 'Y',
+        ['ς'] = 'Σ',
+    };
+
     private static readonly char[] Characters = Strokes.Keys.OrderBy(c => c).ToArray();
 
-    /// <summary>Characters that have a glyph (besides space).</summary>
+    /// <summary>Characters with a glyph of their own (besides space). Greek letters that look like Latin ones share theirs and are not listed.</summary>
     public static IReadOnlyList<char> SupportedCharacters => Characters;
 
     /// <summary>Mesh id for a character in <see cref="LabelFont.Regular"/>; false for whitespace (nothing to draw).</summary>
@@ -172,10 +220,17 @@ public static class GlyphFont
     {
         meshId = 0;
         if (char.IsWhiteSpace(c)) return false;
-        var upper = char.ToUpper(c, CultureInfo.InvariantCulture);
-        var index = Array.BinarySearch(Characters, Strokes.ContainsKey(upper) ? upper : '?');
+        var index = Array.BinarySearch(Characters, Shape(c));
         meshId = MeshIds.GlyphBase + Variant(font, typeface) * FamilyStride + index;
         return true;
+    }
+
+    /// <summary>The character whose strokes draw <paramref name="c"/>: its capital, or '?' when there is none.</summary>
+    private static char Shape(char c)
+    {
+        var upper = char.ToUpper(c, CultureInfo.InvariantCulture);
+        if (SharedShapes.TryGetValue(upper, out var shared)) return shared;
+        return Strokes.ContainsKey(upper) ? upper : '?';
     }
 
     /// <summary>Which of the weight-and-typeface combinations this is, counted from zero.</summary>

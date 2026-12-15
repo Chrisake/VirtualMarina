@@ -1318,4 +1318,59 @@ Change the pattern and try again.</value>
   <data name="DialogNo" xml:space="preserve">
     <value>No</value>
   </data>
+  <data name="CompassNorth">
+    <value>N</value>
+    <comment>One-letter button that points a bow north.</comment>
+  </data>
+  <data name="CompassEast">
+    <value>E</value>
+    <comment>One-letter button that points a bow east.</comment>
+  </data>
+  <data name="CompassSouth">
+    <value>S</value>
+    <comment>One-letter button that points a bow south.</comment>
+  </data>
+  <data name="CompassWest">
+    <value>W</value>
+    <comment>One-letter button that points a bow west.</comment>
+  </data>
+  <data name="DesignFileType">
+    <value>Marina design</value>
+    <comment>What the browser's file picker calls the kind of file.</comment>
+  </data>
+  <data name="FileWriteRefused">
+    <value>Permission to write the file was refused.</value>
+  </data>
+  <data name="LauncherRunning">
+    <value>{0} is running at {1}</value>
+    <comment>{0} = AppName, {1} = the address. Console message of the desktop launcher, like the ones below.</comment>
+  </data>
+  <data name="LauncherNoBrowserAsked">
+    <value>no browser (--no-browser)</value>
+  </data>
+  <data name="LauncherDefaultBrowser">
+    <value>the default browser</value>
+    <comment>Fills {0} of LauncherOpenedIn.</comment>
+  </data>
+  <data name="LauncherOpenThisAddress" xml:space="preserve">
+    <value>No browser could be opened. Open this address in one:
+{0}</value>
+    <comment>{0} = the address. Shown in a message box.</comment>
+  </data>
+  <data name="LauncherOpenedIn">
+    <value>Opened in {0}. Close the window, or press Ctrl+C here, to stop.</value>
+    <comment>{0} = the browser.</comment>
+  </data>
+  <data name="LauncherNotOpened">
+    <value>No browser was opened: open that address in a browser. The designer stops a few seconds after its last window closes, or with Ctrl+C here.</value>
+  </data>
+  <data name="LauncherNeverConnected">
+    <value>No designer window connected within a minute; stopping.</value>
+  </data>
+  <data name="LauncherWindowClosed">
+    <value>The designer window was closed; stopping.</value>
+  </data>
+  <data name="LauncherStopping">
+    <value>Stopping.</value>
+  </data>
 </root>

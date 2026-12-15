@@ -25,12 +25,17 @@ public sealed partial class MarinaDesigner
         ArgumentNullException.ThrowIfNull(outline);
         using (BeginUpdate())
         {
-            var prefix = _landKind switch { LandKind.Grass => "lawn", LandKind.Breakwater => "breakwater", _ => "quay" };
+            var (prefix, name) = _landKind switch
+            {
+                LandKind.Grass => ("lawn", Strings.NewLawnName),
+                LandKind.Breakwater => ("breakwater", Strings.NewBreakwaterName),
+                _ => ("quay", Strings.NewQuayName),
+            };
             var id = DesignNaming.NextId(prefix + "-", Marina.GetLandAreas().Select(l => l.Id));
             var trees = TreesFor(outline, _landKind);
             var land = new LandArea(id, outline, _landHeight, _landKind)
             {
-                Name = $"{CultureInfo.InvariantCulture.TextInfo.ToTitleCase(prefix)} {id[(prefix.Length + 1)..]}",
+                Name = Strings.Format(name, id[(prefix.Length + 1)..]),
                 Trees = trees,
             };
 
@@ -119,7 +124,7 @@ public sealed partial class MarinaDesigner
     public Pier? CreatePier(Vector2 start, Vector2 end)
     {
         var length = Vector2.Distance(start, end);
-        if (!(length >= MinimumPierLength)) throw new ArgumentException($"A pier must be at least {MinimumPierLength} m long.", nameof(end));
+        if (!(length >= MinimumPierLength)) throw new ArgumentException(Strings.Format(Strings.ErrorPierTooShort, MinimumPierLength), nameof(end));
 
         using (BeginUpdate())
         {
@@ -168,8 +173,8 @@ public sealed partial class MarinaDesigner
     public IReadOnlyList<Berth> CreateBerths(string pierId, PierSide side, float fromAlong, float toAlong)
     {
         ArgumentNullException.ThrowIfNull(pierId);
-        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
-        if (!pier.HasBerthsOn(side)) throw new InvalidOperationException($"Pier '{pier.Id}' has no berths on the {side} side.");
+        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
+        if (!pier.HasBerthsOn(side)) throw new InvalidOperationException(Strings.Format(Strings.ErrorPierNoBerthsOnSide, pier.Id, Strings.Side(side)));
 
         using (BeginUpdate())
         {
@@ -235,7 +240,7 @@ public sealed partial class MarinaDesigner
     public IReadOnlyList<Divider> PlaceDividers(string pierId, PierSide side, float along, bool wholeRow = false)
     {
         ArgumentNullException.ThrowIfNull(pierId);
-        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
         if (DividerSlots(pier, side, along, wholeRow) is not { Count: > 0 } slots) return Array.Empty<Divider>();
 
         var planned = Dividers.Plan(pier, side, slots, _dividerType);
@@ -276,7 +281,7 @@ public sealed partial class MarinaDesigner
     public IReadOnlyList<Divider> RemoveDividers(string pierId, PierSide side, float along, bool wholeRow = false)
     {
         ArgumentNullException.ThrowIfNull(pierId);
-        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException($"Pier '{pierId}' does not exist.");
+        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
         var slots = wholeRow ? Dividers.Slots(pier, side) : DividerSlots(pier, side, along, wholeRow: false);
         if (slots is not { Count: > 0 }) return Array.Empty<Divider>();
 
@@ -320,7 +325,7 @@ public sealed partial class MarinaDesigner
     public Berth? CreateLandBerth(string landAreaId, Vector2 position, float? headingDegrees = null)
     {
         ArgumentNullException.ThrowIfNull(landAreaId);
-        var land = Marina.GetLandArea(landAreaId) ?? throw new KeyNotFoundException($"Land area '{landAreaId}' does not exist.");
+        var land = Marina.GetLandArea(landAreaId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorLandNotFound, landAreaId));
 
         using (BeginUpdate())
         {

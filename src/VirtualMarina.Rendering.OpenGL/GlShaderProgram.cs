@@ -1,5 +1,6 @@
 using System.Numerics;
 using OpenTK.Graphics.OpenGL4;
+using VirtualMarina.Rendering.OpenGL.Resources;
 
 namespace VirtualMarina.Rendering.OpenGL;
 
@@ -42,7 +43,7 @@ internal sealed class GlShaderProgram : IDisposable
         {
             var log = GL.GetProgramInfoLog(Handle);
             GL.DeleteProgram(Handle);
-            throw new InvalidOperationException($"Linking shader program '{name}' failed: {log}");
+            throw new InvalidOperationException(Strings.Format(Strings.ShaderLinkFailed, name, log));
         }
 
         GL.GetProgram(Handle, GetProgramParameterName.ActiveUniforms, out var count);
@@ -117,7 +118,7 @@ internal sealed class GlShaderProgram : IDisposable
         {
             var log = GL.GetShaderInfoLog(shader);
             GL.DeleteShader(shader);
-            throw new InvalidOperationException($"Compiling {type} for '{programName}' failed: {log}");
+            throw new InvalidOperationException(Strings.Format(Strings.ShaderCompileFailed, type, programName, log));
         }
 
         return shader;

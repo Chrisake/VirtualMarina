@@ -507,7 +507,8 @@
     const handles = new Map();
     let nextHandle = 1;
 
-    const DESIGN_TYPES = [{ description: "Marina design", accept: { "application/json": [".json"] } }];
+    // The kind of file the pickers offer; what it is called comes from the app, in the language it shows.
+    const designTypes = (description) => [{ description, accept: { "application/json": [".json"] } }];
 
     // The File System Access API (Chromium browsers only), which the DOM typings the checker uses do not describe yet.
     const fileSystem = /** @type {any} */ (window);
@@ -714,10 +715,10 @@
          * Asks for a design to open. Returns { name, key, text }, key being a handle to write back to (or null), or
          * null when the user cancelled.
          */
-        async openDesign() {
+        async openDesign(fileType) {
             if (typeof fileSystem.showOpenFilePicker === "function") {
                 try {
-                    const [handle] = await fileSystem.showOpenFilePicker({ types: DESIGN_TYPES, multiple: false });
+                    const [handle] = await fileSystem.showOpenFilePicker({ types: designTypes(fileType), multiple: false });
                     const file = await handle.getFile();
                     return { name: file.name, key: keep(handle), text: await file.text() };
                 } catch (error) {
@@ -732,12 +733,13 @@
          * Writes a design: back to the file a key names, or to one the user picks, or — in a browser without the
          * File System Access API — as a download. Returns { name, key }, or null when the user cancelled the picker.
          * A download cannot tell whether it was kept, so it counts as saved.
+         * fileType is what the picker calls the kind of file, and refused the message when writing is not allowed.
          */
-        async saveDesign(name, text, key) {
+        async saveDesign(name, text, key, fileType, refused) {
             let handle = key ? handles.get(key) : null;
             if (!handle && typeof fileSystem.showSaveFilePicker === "function") {
                 try {
-                    handle = await fileSystem.showSaveFilePicker({ suggestedName: name, types: DESIGN_TYPES });
+                    handle = await fileSystem.showSaveFilePicker({ suggestedName: name, types: designTypes(fileType) });
                     key = keep(handle);
                 } catch (error) {
                     if (isAbort(error)) return null;
@@ -752,7 +754,7 @@
 
             if (typeof handle.requestPermission === "function" &&
                 (await handle.requestPermission({ mode: "readwrite" })) !== "granted") {
-                throw new Error("Permission to write the file was refused.");
+                throw new Error(refused);
             }
             const writable = await handle.createWritable();
             await writable.write(text);

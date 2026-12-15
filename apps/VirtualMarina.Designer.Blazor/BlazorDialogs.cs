@@ -104,7 +104,7 @@ public sealed class BlazorDialogs(IJSRuntime js) : IDesignerDialogs, IDisposable
 
     public async Task<DesignerOpenedFile?> PickDesignAsync()
     {
-        var picked = await js.InvokeAsync<PickedDesignFile?>("vmDesigner.openDesign");
+        var picked = await js.InvokeAsync<PickedDesignFile?>("vmDesigner.openDesign", Strings.DesignFileType);
         if (picked is null) return null;
         var text = picked.Text;
         return new DesignerOpenedFile(picked.Name, picked.Key, () => MarinaDocument.Parse(text));
@@ -116,7 +116,8 @@ public sealed class BlazorDialogs(IJSRuntime js) : IDesignerDialogs, IDisposable
         SavedDesignFile? saved;
         try
         {
-            saved = await js.InvokeAsync<SavedDesignFile?>("vmDesigner.saveDesign", request.SuggestedName, request.Document.ToJson(), request.Location);
+            saved = await js.InvokeAsync<SavedDesignFile?>(
+                "vmDesigner.saveDesign", request.SuggestedName, request.Document.ToJson(), request.Location, Strings.DesignFileType, Strings.FileWriteRefused);
         }
         catch (JSException ex)
         {

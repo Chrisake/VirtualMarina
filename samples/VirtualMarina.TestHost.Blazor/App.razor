@@ -1,7 +1,7 @@
 ﻿@inject IJSRuntime JS
 @implements IDisposable
 
-<PageTitle>VirtualMarina – Blazor WebAssembly Test Host</PageTitle>
+<PageTitle>@Strings.PageTitle</PageTitle>
 
 <div class="shell">
     <div class="viewport">
@@ -11,24 +11,24 @@
     <div class="statusbar">
         <span>@_rendererInfo</span>
         <span>@_hoverText</span>
-        <span>Click: tooltip · Ctrl/Shift+click: multi-select · Right-click: actions · Left-drag: pan · Right-drag: orbit · Wheel: zoom · Double-click: focus · Esc: close/clear</span>
+        <span>@Strings.MouseHelp</span>
     </div>
 
     <aside class="side">
         <div class="tabs">
-            <button class="@(_designerTab ? null : "active")" @onclick="() => ShowDesigner(false)">Berth desk</button>
-            <button class="@(_designerTab ? "active" : null)" @onclick="() => ShowDesigner(true)">Designer</button>
+            <button class="@(_designerTab ? null : "active")" @onclick="() => ShowDesigner(false)">@Strings.TabBerthDesk</button>
+            <button class="@(_designerTab ? "active" : null)" @onclick="() => ShowDesigner(true)">@Strings.TabDesigner</button>
         </div>
 
         @if (_designerTab)
         {
             <fieldset>
-                <legend>Marina</legend>
+                <legend>@Strings.Marina</legend>
                 <div class="buttons">
-                    <button @onclick="StartEmptyMarina">New empty marina</button>
-                    <button @onclick="ReloadLayout">Load sample marina</button>
-                    <button @onclick="ToggleExport">@(_export is null ? "Export objects" : "Hide export")</button>
-                    <button @onclick="DownloadDesign">Save design</button>
+                    <button @onclick="StartEmptyMarina">@Strings.NewEmptyMarina</button>
+                    <button @onclick="ReloadLayout">@Strings.LoadSampleMarina</button>
+                    <button @onclick="ToggleExport">@(_export is null ? Strings.ExportObjects : Strings.HideExport)</button>
+                    <button @onclick="DownloadDesign">@Strings.SaveDesign</button>
                 </div>
                 @* A design drawn in the VirtualMarina Designer: layout, look, motion, labels and camera in one file. *@
                 <div class="buttons" style="margin-top:6px">
@@ -50,37 +50,37 @@
         else
         {
         <fieldset>
-            <legend>Selection</legend>
+            <legend>@Strings.Selection</legend>
             <pre class="details">@SelectionDetails()</pre>
             <div class="buttons">
-                <button class="free" @onclick="() => SetSelectedStatus(BerthStatus.Free)">Free</button>
-                <button class="occupied" @onclick="() => SetSelectedStatus(BerthStatus.Occupied)">Occupied</button>
-                <button class="reserved" @onclick="() => SetSelectedStatus(BerthStatus.Reserved)">Reserved</button>
-                <button class="temporarily-free" @onclick="() => SetSelectedStatus(BerthStatus.TemporarilyFree)">Temp. free</button>
-                <button @onclick="() => _marina.ShowActions()">Actions…</button>
-                <button @onclick="FocusSelected">Focus (top down)</button>
-                <button @onclick="SelectWholePier">Select whole pier / land area</button>
-                <button @onclick="() => _marina.ClearSelection()">Clear</button>
+                <button class="free" @onclick="() => SetSelectedStatus(BerthStatus.Free)">@Strings.StatusFree</button>
+                <button class="occupied" @onclick="() => SetSelectedStatus(BerthStatus.Occupied)">@Strings.StatusOccupied</button>
+                <button class="reserved" @onclick="() => SetSelectedStatus(BerthStatus.Reserved)">@Strings.StatusReserved</button>
+                <button class="temporarily-free" @onclick="() => SetSelectedStatus(BerthStatus.TemporarilyFree)">@Strings.StatusTemporarilyFree</button>
+                <button @onclick="() => _marina.ShowActions()">@Strings.Actions</button>
+                <button @onclick="FocusSelected">@Strings.FocusTopDown</button>
+                <button @onclick="SelectWholePier">@Strings.SelectWholePier</button>
+                <button @onclick="() => _marina.ClearSelection()">@Strings.Clear</button>
             </div>
             <div class="buttons">
-                <button @onclick="() => _marina.SetBerthFlags(SelectedIds(), readOnly: true)">Read-only</button>
-                <button @onclick="() => _marina.SetBerthFlags(SelectedIds(), disabled: true)">Disable</button>
-                <button @onclick="() => _marina.SetBerthFlags(SelectedIds(), visible: false)">Hide</button>
-                <button @onclick="() => _erp.ResetAllFlags()">Reset all flags</button>
+                <button @onclick="() => _marina.SetBerthFlags(SelectedIds(), readOnly: true)">@Strings.ReadOnly</button>
+                <button @onclick="() => _marina.SetBerthFlags(SelectedIds(), disabled: true)">@Strings.Disable</button>
+                <button @onclick="() => _marina.SetBerthFlags(SelectedIds(), visible: false)">@Strings.Hide</button>
+                <button @onclick="() => _erp.ResetAllFlags()">@Strings.ResetFlags</button>
             </div>
         </fieldset>
 
         <fieldset>
-            <legend>Status filter</legend>
-            <label class="check" style="color:var(--free)"><input type="checkbox" checked="@_showFree" @onchange="e => ToggleFilter(ref _showFree, e)" /> Free</label>
-            <label class="check" style="color:var(--occupied)"><input type="checkbox" checked="@_showOccupied" @onchange="e => ToggleFilter(ref _showOccupied, e)" /> Occupied</label>
-            <label class="check" style="color:var(--reserved)"><input type="checkbox" checked="@_showReserved" @onchange="e => ToggleFilter(ref _showReserved, e)" /> Reserved</label>
-            <label class="check" style="color:var(--temporarily-free)"><input type="checkbox" checked="@_showTemporarilyFree" @onchange="e => ToggleFilter(ref _showTemporarilyFree, e)" /> Temp. free</label>
-            <div class="buttons"><button @onclick="ShowAll">Show all</button></div>
+            <legend>@Strings.StatusFilter</legend>
+            <label class="check" style="color:var(--free)"><input type="checkbox" checked="@_showFree" @onchange="e => ToggleFilter(ref _showFree, e)" /> @Strings.FilterFree</label>
+            <label class="check" style="color:var(--occupied)"><input type="checkbox" checked="@_showOccupied" @onchange="e => ToggleFilter(ref _showOccupied, e)" /> @Strings.FilterOccupied</label>
+            <label class="check" style="color:var(--reserved)"><input type="checkbox" checked="@_showReserved" @onchange="e => ToggleFilter(ref _showReserved, e)" /> @Strings.FilterReserved</label>
+            <label class="check" style="color:var(--temporarily-free)"><input type="checkbox" checked="@_showTemporarilyFree" @onchange="e => ToggleFilter(ref _showTemporarilyFree, e)" /> @Strings.FilterTemporarilyFree</label>
+            <div class="buttons"><button @onclick="ShowAll">@Strings.ShowAll</button></div>
         </fieldset>
 
         <fieldset>
-            <legend>Berth labels on the water</legend>
+            <legend>@Strings.BerthLabels</legend>
             <select value="@_marina.BerthLabelMode" @onchange="ApplyLabelMode">
                 @foreach (var mode in Enum.GetValues<BerthLabelMode>())
                 {
@@ -90,43 +90,43 @@
         </fieldset>
 
         <fieldset>
-            <legend>Camera</legend>
+            <legend>@Strings.Camera</legend>
             <select value="@_selectedPreset" @onchange="ApplyPreset">
                 @foreach (var preset in _marina.CameraPresets.Where(p => p.IsEnabled))
                 {
                     <option value="@PresetValue(preset)" title="@preset.Description">@preset.Name</option>
                 }
             </select>
-            <div class="buttons"><button @onclick="ResetView">Reset view</button></div>
+            <div class="buttons"><button @onclick="ResetView">@Strings.ResetView</button></div>
         </fieldset>
 
         <fieldset>
-            <legend>Space management</legend>
+            <legend>@Strings.SpaceManagement</legend>
             <div class="buttons">
-                <button @onclick="AddGuestBerth">Add guest berth (D)</button>
-                <button @onclick="RemoveSelected">Remove selected</button>
-                <button @onclick="RunBatch">Batch: 15 random</button>
-                <button @onclick="() => _erp.MoorYachtAlongside(SelectedIds())">Moor yacht alongside selection</button>
-                <button @onclick="ReleaseSelectedBerth">Release berth</button>
-                <button @onclick="ReloadLayout">Reload layout</button>
-                <button @onclick="ToggleReservedColor">Toggle blue/purple</button>
+                <button @onclick="AddGuestBerth">@Strings.AddGuestBerth</button>
+                <button @onclick="RemoveSelected">@Strings.RemoveSelected</button>
+                <button @onclick="RunBatch">@Strings.RunBatch</button>
+                <button @onclick="() => _erp.MoorYachtAlongside(SelectedIds())">@Strings.MoorYacht</button>
+                <button @onclick="ReleaseSelectedBerth">@Strings.ReleaseBerth</button>
+                <button @onclick="ReloadLayout">@Strings.ReloadLayout</button>
+                <button @onclick="ToggleReservedColor">@Strings.ToggleColor</button>
             </div>
         </fieldset>
 
         }
 
         <fieldset class="stats">
-            <legend>Statistics</legend>
-            <span>@_stats.TotalBerths berths</span>
-            <span style="color:var(--free)">Free @_stats.Free</span>
-            <span style="color:var(--occupied)">Occupied @_stats.Occupied</span>
-            <span style="color:var(--reserved)">Reserved @_stats.Reserved</span>
-            <span style="color:var(--temporarily-free)">Temp. free @_stats.TemporarilyFree</span>
-            <span>Occupancy @_stats.OccupancyRate.ToString("P0")</span>
+            <legend>@Strings.Statistics</legend>
+            <span>@Strings.Format(Strings.TotalBerths, _stats.TotalBerths)</span>
+            <span style="color:var(--free)">@Strings.Format(Strings.CountFree, _stats.Free)</span>
+            <span style="color:var(--occupied)">@Strings.Format(Strings.CountOccupied, _stats.Occupied)</span>
+            <span style="color:var(--reserved)">@Strings.Format(Strings.CountReserved, _stats.Reserved)</span>
+            <span style="color:var(--temporarily-free)">@Strings.Format(Strings.CountTemporarilyFree, _stats.TemporarilyFree)</span>
+            <span>@Strings.Format(Strings.Occupancy, _stats.OccupancyRate)</span>
         </fieldset>
 
         <fieldset>
-            <legend>Events raised by the library</legend>
+            <legend>@Strings.Events</legend>
             <ul class="log">
                 @foreach (var entry in _log)
                 {
@@ -152,7 +152,7 @@
     private MarinaDocument? _document;
     private string? _export;
     private MarinaStatistics _stats = new(0, 0, 0, 0);
-    private string _rendererInfo = "Starting WebGL…";
+    private string _rendererInfo = Strings.StartingWebGl;
     private string _hoverText = string.Empty;
     private string _selectedPreset = OverviewValue;
     private bool _showFree = true;
@@ -219,7 +219,7 @@
             var document = MarinaDocument.Parse(await reader.ReadToEndAsync());
             document.ApplyTo(_marina);
             _document = document;
-            Log($"Loaded design   {e.File.Name}: {document.Layout.Berths.Count} berths, format {document.Version}");
+            Log(Strings.Format(Strings.LogLoadedDesign, e.File.Name, document.Layout.Berths.Count, document.Version));
         }
         catch (Exception ex) when (ex is MarinaFormatException or MarinaLayoutException or IOException)
         {
@@ -239,11 +239,11 @@
         else _document.UpdateFrom(_marina, generator);
         var json = _document.ToJson();
         await JS.InvokeVoidAsync("vmDownloadText", Sanitize(_marina.MarinaName) + MarinaDocument.FileExtension, json);
-        Log($"Saved design    {_marina.GetBerths().Count} berths");
+        Log(Strings.Format(Strings.LogSavedDesign, _marina.GetBerths().Count));
     }
 
     private static string Sanitize(string name) =>
-        new string(name.Select(c => char.IsLetterOrDigit(c) || c is '-' or '_' ? c : '-').ToArray()).Trim('-') is { Length: > 0 } cleaned ? cleaned : "marina";
+        new string(name.Select(c => char.IsLetterOrDigit(c) || c is '-' or '_' ? c : '-').ToArray()).Trim('-') is { Length: > 0 } cleaned ? cleaned : Strings.DefaultFileName;
 
     private void ShowDesigner(bool show)
     {
@@ -255,7 +255,7 @@
     {
         _export = null;
         _document = null;
-        _marina.InitializeLayout(new MarinaLayout { Name = "New marina" });
+        _marina.InitializeLayout(new MarinaLayout { Name = Strings.NewMarinaName });
         _marina.Designer.IsActive = true;
         _marina.Designer.Tool = DesignTool.DrawLandArea;
         _marina.Designer.ViewTopDown(immediate: true);
@@ -271,7 +271,7 @@
         }
 
         var objects = _marina.ExportObjects();
-        var text = new System.Text.StringBuilder($"{objects.Length} objects\n");
+        var text = new System.Text.StringBuilder(Strings.Format(Strings.ObjectCount, objects.Length)).Append('\n');
         foreach (var element in objects)
         {
             text.AppendLine(element switch
@@ -295,35 +295,37 @@
     private void OnDesignerActiveChanged(object? sender, EventArgs e)
     {
         _designerTab = _marina.Designer.IsActive;
-        Log($"Designer        {(_marina.Designer.IsActive ? "on" : "off")}");
+        Log(_marina.Designer.IsActive ? Strings.LogDesignerOn : Strings.LogDesignerOff);
     }
 
-    private void OnDesignToolChanged(object? sender, DesignToolChangedEventArgs e) => Log($"DesignTool      {e.Current}");
+    private void OnDesignToolChanged(object? sender, DesignToolChangedEventArgs e) => Log(Strings.Format(Strings.LogTool, e.Current));
 
     private void OnDraftChanged(object? sender, DesignDraftChangedEventArgs e) =>
-        Log($"Drawing         {e.Tool} {e.Change} ({e.Points.Count} pts{(e.Points.Count > 0 ? ", last " + Fmt(e.Points[^1]) : "")})");
+        Log(e.Points.Count > 0
+            ? Strings.Format(Strings.LogDrawingLast, e.Tool, e.Change, e.Points.Count, Fmt(e.Points[^1]))
+            : Strings.Format(Strings.LogDrawing, e.Tool, e.Change, e.Points.Count));
 
     private void OnElementCreated(object? sender, DesignElementCreatedEventArgs e)
     {
         _export = null;
         Log(e switch
         {
-            { LandArea: { } land } => $"Created         land {land.Id} {land.Kind} {land.Points.Count} corners {land.Area:0} m²",
-            { Pier: { } pier } => $"Created         pier {pier.Id} {pier.Type} {Fmt(pier.Length)}x{Fmt(pier.Width)} m {pier.BerthingSides}",
-            _ => $"Created         {e.Berths.Count} berth(s) {string.Join(",", e.Berths.Select(s => s.Id))}",
+            { LandArea: { } land } => Strings.Format(Strings.LogCreatedLand, land.Id, land.Kind, land.Points.Count, land.Area),
+            { Pier: { } pier } => Strings.Format(Strings.LogCreatedPier, pier.Id, pier.Type, Fmt(pier.Length), Fmt(pier.Width), pier.BerthingSides),
+            _ => Strings.Format(Strings.LogCreatedBerths, e.Berths.Count, string.Join(",", e.Berths.Select(s => s.Id))),
         });
     }
 
     private void OnElementErased(object? sender, DesignElementErasedEventArgs e)
     {
         _export = null;
-        Log($"Erased          {e.Element.GetType().Name} ({e.RemovedBerths.Count} berths)");
+        Log(Strings.Format(Strings.LogErased, e.Element.GetType().Name, e.RemovedBerths.Count));
     }
 
-    private void OnScaleLineDrawn(object? sender, ScaleLineDrawnEventArgs e) => Log($"ScaleLine       {Fmt(e.MeasuredLength)} m at the current scale");
+    private void OnScaleLineDrawn(object? sender, ScaleLineDrawnEventArgs e) => Log(Strings.Format(Strings.LogScaleLine, Fmt(e.MeasuredLength)));
 
     private void OnReferenceImageChanged(object? sender, ReferenceImageChangedEventArgs e) =>
-        Log($"ReferenceImage  {e.Change} {e.MetersPerPixel:0.####} m/px center {Fmt(e.Center)}");
+        Log(Strings.Format(Strings.LogReferenceImage, e.Change, e.MetersPerPixel, Fmt(e.Center)));
 
     // ---- Library events (raised from canvas input via JS interop, or from API calls) ----------
 
@@ -336,7 +338,7 @@
 
     private void OnBerthHoverChanged(object? sender, BerthHoverEventArgs e)
     {
-        _hoverText = e.Berth is null ? string.Empty : $"Hover: {e.Berth.DisplayName} ({e.Berth.Status.GetDisplayName()})";
+        _hoverText = e.Berth is null ? string.Empty : Strings.Format(Strings.Hover, e.Berth.DisplayName, e.Berth.Status.GetDisplayName());
         StateHasChanged();
     }
 
@@ -356,7 +358,7 @@
 
     private void OnRendererReady(string description) => _rendererInfo = description;
 
-    private void OnRendererError(string message) => _rendererInfo = "Renderer error: " + message;
+    private void OnRendererError(string message) => _rendererInfo = Strings.Format(Strings.RendererError, message);
 
     private string[] SelectedIds() => _marina.SelectedBerths.Select(s => s.Id).ToArray();
 
@@ -383,7 +385,7 @@
         if (_marina.SelectedBerth?.LandAreaId is { } landAreaId)
         {
             var onLand = _marina.SetSelection(_marina.GetBerthsByLandArea(landAreaId).Select(s => s.Id), focusCamera: true, CameraAngle.TopDown);
-            Log($"SetSelection    {onLand.Count} selected on land area {landAreaId}; skipped: {onLand.Rejected.Count}");
+            Log(Strings.Format(Strings.LogSelectedOnLand, onLand.Count, landAreaId, onLand.Rejected.Count));
             return;
         }
 
@@ -391,8 +393,8 @@
         if (pierId is null) return;
 
         var result = _marina.SetSelection(_marina.GetBerthsByPier(pierId).Select(s => s.Id), focusCamera: true, CameraAngle.TopDown);
-        Log($"SetSelection    {result.Count} selected on pier {pierId}; skipped: " +
-            (result.Rejected.Count == 0 ? "none" : string.Join(", ", result.Rejected.Select(r => $"{r.BerthId} ({r.Reason})"))));
+        var skipped = result.Rejected.Count == 0 ? Strings.LogNone : string.Join(", ", result.Rejected.Select(r => $"{r.BerthId} ({r.Reason})"));
+        Log(Strings.Format(Strings.LogSelectedOnPier, result.Count, pierId, skipped));
     }
 
     private void ToggleFilter(ref bool field, ChangeEventArgs e)
@@ -457,7 +459,7 @@
         var berth = MockMarinaFactory.CreateGuestBerth(_marina, "D");
         if (berth is null)
         {
-            Log("Pier D guest berths are full.");
+            Log(Strings.LogGuestFull);
             return;
         }
 
@@ -476,7 +478,7 @@
     private void ReleaseSelectedBerth()
     {
         var multiBerthIds = _marina.SelectedBerths.Select(s => s.MultiBerthId).OfType<string>().Distinct().ToList();
-        if (multiBerthIds.Count == 0) Log("Select a berth of a multi-berth first.");
+        if (multiBerthIds.Count == 0) Log(Strings.LogSelectMultiBerth);
         foreach (var id in multiBerthIds) _marina.ReleaseMultiBerth(id);
     }
 
@@ -503,30 +505,30 @@
 
     private string SelectionDetails()
     {
-        if (_marina.SelectedBerth is not { } berth) return "Click a berth or boat in the 3D view.\nCtrl+click or Shift+click to select several, right-click for actions.";
+        if (_marina.SelectedBerth is not { } berth) return Strings.DetailsNothing;
 
         var sb = new StringBuilder();
         if (_marina.IsMultiSelection)
         {
-            sb.AppendLine($"{_marina.SelectedBerths.Count} berths selected (primary last):");
+            sb.AppendLine(Strings.Format(Strings.DetailsSeveral, _marina.SelectedBerths.Count));
             foreach (var s in _marina.SelectedBerths) sb.AppendLine($"  {s.DisplayName,-12} {s.Status.GetDisplayName(),-16} {s.Boat?.Name}");
             return sb.ToString();
         }
 
-        sb.AppendLine($"Berth:    {berth.DisplayName} ({berth.Id})");
+        sb.AppendLine(Strings.Format(Strings.DetailsBerth, berth.DisplayName, berth.Id));
         AppendPlace(sb, berth);
-        sb.AppendLine($"Status:  {berth.Status.GetDisplayName()}");
-        sb.AppendLine($"Size:    {berth.Length:0.0} m x {berth.Width:0.0} m, draft {berth.MaxDraft?.ToString("0.0") ?? "?"} m");
+        sb.AppendLine(Strings.Format(Strings.DetailsStatus, berth.Status.GetDisplayName()));
+        sb.AppendLine(Strings.Format(Strings.DetailsSize, berth.Length, berth.Width, berth.MaxDraft?.ToString("0.0") ?? "?"));
         if (berth.Boat is { } boat)
         {
-            sb.AppendLine($"Boat:    {boat.Name} ({boat.TypeDisplayName})");
-            sb.AppendLine($"         {boat.LengthMeters:0.0} m x {boat.BeamMeters:0.0} m, {boat.RegistrationNumber}");
-            sb.AppendLine($"Owner:   {boat.OwnerName}");
-            if (boat.ExpectedArrival is { } eta) sb.AppendLine($"ETA:     {eta:g}");
+            sb.AppendLine(Strings.Format(Strings.DetailsBoat, boat.Name, boat.TypeDisplayName));
+            sb.AppendLine(Strings.Format(Strings.DetailsBoatSize, boat.LengthMeters, boat.BeamMeters, boat.RegistrationNumber));
+            sb.AppendLine(Strings.Format(Strings.DetailsOwner, boat.OwnerName));
+            if (boat.ExpectedArrival is { } eta) sb.AppendLine(Strings.Format(Strings.DetailsEta, eta));
         }
 
-        if (berth.MultiBerthId is { } multiBerthId) sb.AppendLine($"Berth:   {multiBerthId} ({_marina.GetMultiBerth(multiBerthId)?.Style})");
-        if (berth.IsReadOnly) sb.AppendLine("Flags:   read-only");
+        if (berth.MultiBerthId is { } multiBerthId) sb.AppendLine(Strings.Format(Strings.DetailsMultiBerth, multiBerthId, _marina.GetMultiBerth(multiBerthId)?.Style));
+        if (berth.IsReadOnly) sb.AppendLine(Strings.DetailsReadOnly);
         foreach (var (key, value) in berth.Metadata) sb.AppendLine($"{key,-8} {value}");
         foreach (var (key, value) in berth.ExternalData) sb.AppendLine($"ext:{key} = {value}");
         return sb.ToString();
@@ -537,13 +539,13 @@
     {
         if (berth.LandAreaId is { } landAreaId)
         {
-            sb.AppendLine($"Land:    {_marina.GetLandArea(landAreaId)?.DisplayName ?? landAreaId} (stored ashore)");
+            sb.AppendLine(Strings.Format(Strings.DetailsLand, _marina.GetLandArea(landAreaId)?.DisplayName ?? landAreaId));
         }
         else if (berth.PierId is { } pierId)
         {
             var pier = _marina.GetPier(pierId);
-            var sides = pier?.BerthingSides is PierSides.Left or PierSides.Right ? ", single-sided" : "";
-            sb.AppendLine($"Pier:    {pier?.Name} ({(pier is null ? "?" : Pier.GetDisplayName(pier.Type))}{sides})");
+            var line = pier?.BerthingSides is PierSides.Left or PierSides.Right ? Strings.DetailsPierSingleSided : Strings.DetailsPier;
+            sb.AppendLine(Strings.Format(line, pier?.Name, pier is null ? "?" : Pier.GetDisplayName(pier.Type)));
         }
     }
 

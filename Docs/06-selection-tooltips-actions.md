@@ -102,7 +102,7 @@ marina.MultiBerthSelected += (sender, e) =>
 
 The default content comes from `DefaultPopupContent.ForBerth` and `ForBerths`, which you can also call yourself.
 
-The default rows and headings come from the resource files, so they follow the [current UI culture](15-localization.md), and counts are worded for the number ("1 berth selected", "3 berths selected"). Match rows by the localized label you get from them, or rebuild the tooltip with `Clear()` if your code needs to know exactly what is in it.
+The default rows and headings come from the resource files, so they follow the [current language](15-localization.md), and counts are worded for the number ("1 berth selected", "3 berths selected"). Match rows by the localized label you get from them, or rebuild the tooltip with `Clear()` if your code needs to know exactly what is in it.
 
 ### `BerthAction`
 

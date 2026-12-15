@@ -75,7 +75,9 @@ internal abstract class SidePanel : UserControl
         {
             if (_contentHeight <= 0)
             {
-                _contentHeight = (_header?.PreferredSize.Height ?? 0) + Stack.PreferredSize.Height;
+                // Asked at the width it has: without one, a hint that wraps counts for fewer lines than it takes.
+                var width = new Size(Width, 0);
+                _contentHeight = (_header?.GetPreferredSize(width).Height ?? 0) + Stack.GetPreferredSize(width).Height;
                 _measuredWidth = Width;
             }
 

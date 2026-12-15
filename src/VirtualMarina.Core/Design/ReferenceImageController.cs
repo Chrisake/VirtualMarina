@@ -1,4 +1,5 @@
 using System.Numerics;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Design;
 
@@ -124,7 +125,7 @@ internal sealed class ReferenceImageController
     {
         if (!(knownLengthMeters > 0f) || !float.IsFinite(knownLengthMeters))
         {
-            throw new ArgumentOutOfRangeException(nameof(knownLengthMeters), knownLengthMeters, "The length must be positive.");
+            throw new ArgumentOutOfRangeException(nameof(knownLengthMeters), knownLengthMeters, Strings.ErrorKnownLength);
         }
 
         var measured = Vector2.Distance(start, end);

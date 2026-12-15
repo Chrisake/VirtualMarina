@@ -7,6 +7,7 @@ using VirtualMarina.Core.Input;
 using VirtualMarina.Core.Mathematics;
 using VirtualMarina.Core.Picking;
 using VirtualMarina.Core.Rendering;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Api;
 
@@ -734,7 +735,7 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
             var used = new HashSet<int>(_landMeshSlots.Values);
             slot = 0;
             while (used.Contains(slot)) slot++;
-            if (slot >= MeshIds.MaxLandSlots) throw new InvalidOperationException($"A marina can have at most {MeshIds.MaxLandSlots} land areas.");
+            if (slot >= MeshIds.MaxLandSlots) throw new InvalidOperationException(Strings.Format(Strings.ErrorTooManyLandAreas, MeshIds.MaxLandSlots));
             _landMeshSlots[land.Id] = slot;
         }
 
@@ -856,7 +857,7 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
         ArgumentNullException.ThrowIfNull(berthId);
         return _berths.TryGetValue(berthId, out var berth)
             ? berth
-            : throw new KeyNotFoundException($"Berth '{berthId}' does not exist.");
+            : throw new KeyNotFoundException(Strings.Format(Strings.ErrorBerthNotFound, berthId));
     }
 
     private BerthEventArgs CreateBerthArgs(Berth berth, PointerButton button = PointerButton.None, bool isDoubleClick = false, Vector3? worldPoint = null) =>

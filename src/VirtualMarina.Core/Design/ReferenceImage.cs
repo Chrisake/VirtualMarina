@@ -1,4 +1,6 @@
-﻿namespace VirtualMarina.Core.Design;
+﻿using VirtualMarina.Core.Resources;
+
+namespace VirtualMarina.Core.Design;
 
 /// <summary>
 /// A picture (typically a top-down aerial or satellite screenshot of the real marina) shown under or over the scene while
@@ -61,7 +63,7 @@ public sealed class ReferenceImage
     public static ReferenceImage FromEncoded(byte[] encodedData, int pixelWidth, int pixelHeight, string contentType = "image/png")
     {
         ArgumentNullException.ThrowIfNull(encodedData);
-        if (encodedData.Length == 0) throw new ArgumentException("The image data is empty.", nameof(encodedData));
+        if (encodedData.Length == 0) throw new ArgumentException(Strings.ErrorImageEmpty, nameof(encodedData));
         return new ReferenceImage(pixelWidth, pixelHeight)
         {
             EncodedData = (byte[])encodedData.Clone(),

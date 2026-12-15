@@ -1,4 +1,6 @@
 using System.Runtime.InteropServices;
+using System.Text;
+using VirtualMarina.Designer.Resources;
 
 namespace VirtualMarina.Designer.Desktop;
 
@@ -35,6 +37,29 @@ internal static partial class ConsoleWindow
         if (!AttachConsole(AttachParentProcess)) AllocConsole();
     }
 
+    /// <summary>
+    /// Makes the output able to carry the language the launcher speaks: the code page of a Western console has no Greek
+    /// letters, and they would come out as question marks. Output that can already show them is left as it is.
+    /// </summary>
+    /// <returns>The console's encoding to put back on the way out, since a terminal keeps it; null when there is nothing to put back.</returns>
+    public static Encoding? UseDisplayLanguage()
+    {
+        var current = Console.OutputEncoding;
+        if (current.GetString(current.GetBytes(Strings.LauncherStopping)) == Strings.LauncherStopping) return null;
+
+        if (Console.IsOutputRedirected)
+        {
+            // The console keeps the writer for as long as the launcher runs, so there is no one to dispose of it.
+#pragma warning disable CA2000
+            Console.SetOut(new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false)) { AutoFlush = true });
+#pragma warning restore CA2000
+            return null;
+        }
+
+        Console.OutputEncoding = Encoding.UTF8;
+        return current;
+    }
+
     private const int StdOutputHandle = -11;
     private const uint FileTypeDisk = 1;
     private const uint FileTypePipe = 3;
@@ -61,7 +86,7 @@ internal static partial class ConsoleWindow
             return;
         }
 
-        _ = Task.Run(() => MessageBoxW(IntPtr.Zero, message, "VirtualMarina Designer", IconWarning));
+        _ = Task.Run(() => MessageBoxW(IntPtr.Zero, message, Strings.AppName, IconWarning));
     }
 
     [LibraryImport("kernel32.dll", SetLastError = true)]

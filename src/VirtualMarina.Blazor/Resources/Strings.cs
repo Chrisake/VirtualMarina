@@ -11,7 +11,7 @@ internal static class Strings
 {
     private static readonly ResourceText Text = new("VirtualMarina.Blazor.Resources.Strings", typeof(Strings).Assembly);
 
-    /// <summary>Culture used to look the text up; null (the default) follows <see cref="CultureInfo.CurrentUICulture"/>.</summary>
+    /// <summary>Culture used for this assembly's text alone; null (the default) settles it as <see cref="ResourceText.DisplayCulture"/> says.</summary>
     internal static CultureInfo? Culture { get => Text.Culture; set => Text.Culture = value; }
 
     /// <summary>The text of a resource by name, or the name itself when the resource is missing.</summary>
@@ -196,4 +196,15 @@ internal static class Strings
 
     /// <summary>"The browser could not decode this image."</summary>
     internal static string ImageDecodeFailed => Get("ImageDecodeFailed");
+
+    // ---- Why the view cannot draw -----------------------------------------------------------------------
+
+    /// <summary>"MarinaView requires Blazor WebAssembly (synchronous JS interop)."</summary>
+    internal static string WebAssemblyRequired => Get("WebAssemblyRequired");
+
+    /// <summary>"WebGL 2 is not available in this browser."</summary>
+    internal static string WebGlUnavailable => Get("WebGlUnavailable");
+
+    /// <summary>"WebGL initialization failed: {0}"</summary>
+    internal static string WebGlInitializationFailed => Get("WebGlInitializationFailed");
 }

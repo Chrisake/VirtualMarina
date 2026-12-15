@@ -1,5 +1,6 @@
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Domain;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Design;
 
@@ -55,12 +56,12 @@ internal sealed class ElementsCommand : IDesignCommand
         {
             if (marina.GetBerthsByPier(pier.Id).FirstOrDefault(berth => !mine.Contains(berth.Id)) is { } other)
             {
-                throw new InvalidOperationException($"Pier '{pier.Id}' has berth '{other.Id}' on it now, which would go with it.");
+                throw new InvalidOperationException(Strings.Format(Strings.ErrorPierHasOtherBerth, pier.Id, other.Id));
             }
 
             if (marina.GetDividersByPier(pier.Id).FirstOrDefault(divider => !myDividers.Contains(divider.Id)) is { } separator)
             {
-                throw new InvalidOperationException($"Pier '{pier.Id}' has divider '{separator.Id}' on it now, which would go with it.");
+                throw new InvalidOperationException(Strings.Format(Strings.ErrorPierHasOtherDivider, pier.Id, separator.Id));
             }
         }
 
@@ -68,7 +69,7 @@ internal sealed class ElementsCommand : IDesignCommand
         {
             if (marina.GetBerthsByLandArea(land.Id).FirstOrDefault(berth => !mine.Contains(berth.Id)) is { } other)
             {
-                throw new InvalidOperationException($"Land area '{land.Id}' has berth '{other.Id}' on it now, which would go with it.");
+                throw new InvalidOperationException(Strings.Format(Strings.ErrorLandHasOtherBerth, land.Id, other.Id));
             }
         }
 
@@ -81,10 +82,10 @@ internal sealed class ElementsCommand : IDesignCommand
     /// <summary>Puts the elements back, containers first since berths and dividers refer to them.</summary>
     private void Restore(MarinaVisualizer marina)
     {
-        foreach (var land in _lands) RequireFree(marina.GetLandArea(land.Id), "land area", land.Id);
-        foreach (var pier in _piers) RequireFree(marina.GetPier(pier.Id), "pier", pier.Id);
-        foreach (var divider in _dividers) RequireFree(marina.GetDivider(divider.Id), "divider", divider.Id);
-        foreach (var berth in _berths) RequireFree(marina.GetBerth(berth.Id), "berth", berth.Id);
+        foreach (var land in _lands) RequireFree(marina.GetLandArea(land.Id), Strings.ErrorLandIdReused, land.Id);
+        foreach (var pier in _piers) RequireFree(marina.GetPier(pier.Id), Strings.ErrorPierIdReused, pier.Id);
+        foreach (var divider in _dividers) RequireFree(marina.GetDivider(divider.Id), Strings.ErrorDividerIdReused, divider.Id);
+        foreach (var berth in _berths) RequireFree(marina.GetBerth(berth.Id), Strings.ErrorBerthIdReused, berth.Id);
 
         for (var i = 0; i < _lands.Length; i++)
         {
@@ -112,9 +113,9 @@ internal sealed class ElementsCommand : IDesignCommand
         }
     }
 
-    private static void RequireFree(object? holder, string what, string id)
+    private static void RequireFree(object? holder, string message, string id)
     {
-        if (holder is not null) throw new InvalidOperationException($"Another {what} is now called '{id}'.");
+        if (holder is not null) throw new InvalidOperationException(Strings.Format(message, id));
     }
 }
 
@@ -145,12 +146,12 @@ internal sealed class PropertyCommand<TElement, TValue> : IDesignCommand
 
     private void Apply(MarinaVisualizer marina, TValue expected, TValue value)
     {
-        var current = _access.Get(marina, _id) ?? throw new KeyNotFoundException($"The {_access.What} '{_id}' no longer exists.");
+        var current = _access.Get(marina, _id) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPropertyGone, _access.What(), _id));
 
         // Someone else has set it since: putting ours back would throw their change away.
         if (!_access.Comparer.Equals(_access.Read(current), expected))
         {
-            throw new InvalidOperationException($"The {_access.What} of '{_id}' has been changed since.");
+            throw new InvalidOperationException(Strings.Format(Strings.ErrorPropertyChanged, _access.What(), _id));
         }
 
         _access.Update(marina, _access.Write(current, value));
@@ -158,14 +159,14 @@ internal sealed class PropertyCommand<TElement, TValue> : IDesignCommand
 }
 
 /// <summary>How to find an element, read one of its properties and write it back, for <see cref="PropertyCommand{TElement, TValue}"/>.</summary>
-/// <param name="What">What the property is called in a message, e.g. "trees of land area".</param>
+/// <param name="What">What the property is called in a message, in the display language of the moment.</param>
 /// <param name="Get">Looks the element up by id.</param>
 /// <param name="Read">Reads the property.</param>
 /// <param name="Write">Returns the element with the property set.</param>
 /// <param name="Update">Stores the changed element.</param>
 /// <param name="Comparer">Tells whether the property still holds a value.</param>
 internal sealed record PropertyAccess<TElement, TValue>(
-    string What,
+    Func<string> What,
     Func<MarinaVisualizer, string, TElement?> Get,
     Func<TElement, TValue> Read,
     Func<TElement, TValue, TElement> Write,
@@ -177,7 +178,7 @@ internal sealed record PropertyAccess<TElement, TValue>(
 internal static class DesignProperties
 {
     public static readonly PropertyAccess<LandArea, IReadOnlyList<LandTree>> LandTrees = new(
-        "trees",
+        static () => Strings.PropertyTrees,
         (marina, id) => marina.GetLandArea(id),
         land => land.Trees,
         (land, trees) => land with { Trees = trees },
@@ -185,7 +186,7 @@ internal static class DesignProperties
         new SequenceComparer<LandTree>());
 
     public static readonly PropertyAccess<Pier, string> PierName = new(
-        "name",
+        static () => Strings.PropertyName,
         (marina, id) => marina.GetPier(id),
         pier => pier.Name,
         (pier, name) => pier with { Name = name },
@@ -193,7 +194,7 @@ internal static class DesignProperties
         StringComparer.Ordinal);
 
     public static readonly PropertyAccess<Pier, PierServices> PierServices = new(
-        "pedestals",
+        static () => Strings.PropertyPedestals,
         (marina, id) => marina.GetPier(id),
         pier => pier.Services,
         (pier, services) => pier with { Services = services },
@@ -201,7 +202,7 @@ internal static class DesignProperties
         EqualityComparer<PierServices>.Default);
 
     public static readonly PropertyAccess<Berth, PierServices?> BerthServices = new(
-        "pedestals",
+        static () => Strings.PropertyPedestals,
         (marina, id) => marina.GetBerth(id),
         berth => berth.Services,
         (berth, services) => berth with { Services = services },
@@ -315,6 +316,6 @@ internal sealed class ShorelineCommand : IDesignCommand
 
     private static void Require(MarinaVisualizer marina, Shoreline? expected)
     {
-        if (!ReferenceEquals(marina.Shoreline, expected)) throw new InvalidOperationException("The mainland has been changed since.");
+        if (!ReferenceEquals(marina.Shoreline, expected)) throw new InvalidOperationException(Strings.ErrorMainlandChanged);
     }
 }

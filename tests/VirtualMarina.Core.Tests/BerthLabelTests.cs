@@ -195,6 +195,24 @@ public class BerthLabelTests
     }
 
     [Fact]
+    public void GlyphFont_DrawsGreek_WithoutItsAccents()
+    {
+        Assert.True(GlyphFont.TryGetMeshId('?', out var question));
+        foreach (var letter in "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψωάέήίόύώϊϋΐΰς")
+        {
+            Assert.True(GlyphFont.TryGetMeshId(letter, out var id));
+            Assert.True(id != question, $"no glyph for '{letter}'");
+        }
+
+        Assert.Equal(Mesh('Ω'), Mesh('ώ'));
+        Assert.Equal(Mesh('Σ'), Mesh('ς'));
+        Assert.Equal(Mesh('H'), Mesh('ή'));
+        Assert.NotEqual(Mesh('P'), Mesh('Π'));
+
+        static int Mesh(char c) => GlyphFont.TryGetMeshId(c, out var id) ? id : -1;
+    }
+
+    [Fact]
     public void ABerthAshore_GetsItsLabel_StandingClearOfTheGround()
     {
         const float landHeight = 2.5f;

@@ -246,4 +246,8 @@
     <value>Rendering failed</value>
     <comment>Title of the placeholder the 3D view shows when OpenGL could not start or a frame failed to draw; the error follows below it.</comment>
   </data>
+  <data name="ImageDataEmpty">
+    <value>The image data is empty.</value>
+    <comment>Follows ImageLoadFailed when the file has nothing in it.</comment>
+  </data>
 </root>

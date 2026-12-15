@@ -57,8 +57,12 @@ public sealed class MarinaDocument
     /// <summary>Recommended file extension, <c>.marina.json</c>.</summary>
     public const string FileExtension = ".marina.json";
 
-    /// <summary>File filter for open/save dialogs.</summary>
+    /// <summary>File filter for open/save dialogs, in English. <see cref="LocalizedFileDialogFilter"/> is the one to show.</summary>
     public const string FileDialogFilter = "Marina design (*.marina.json)|*.marina.json|JSON files (*.json)|*.json|All files (*.*)|*.*";
+
+    /// <summary>File filter for open/save dialogs, worded in the display language (see <see cref="MarinaLocalization"/>).</summary>
+    public static string LocalizedFileDialogFilter =>
+        $"{Strings.FileFilterDesign}|*.marina.json|{Strings.FileFilterJson}|*.json|{Strings.FileFilterAll}|*.*";
 
     private readonly Dictionary<string, Dictionary<string, JsonElement>> _elementExtras = new(StringComparer.Ordinal);
 

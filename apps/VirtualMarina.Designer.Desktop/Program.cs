@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Http.Features;
+using VirtualMarina.Designer.Resources;
 
 namespace VirtualMarina.Designer.Desktop;
 
@@ -53,6 +54,7 @@ internal static class Program
         // Opening no browser leaves the printed address as the only way in, so it brings the console with it.
         var hasConsole = noBrowser || args.Any(arg => ConsoleSwitches.Contains(arg, StringComparer.OrdinalIgnoreCase));
         if (hasConsole) ConsoleWindow.Show();
+        var encoding = ConsoleWindow.UseDisplayLanguage();
 
         // The launcher's own switches are not for the web host, which reads its arguments as configuration.
         var hostArgs = args
@@ -79,12 +81,12 @@ internal static class Program
 
         var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
         var url = $"{address}/?launcher={token}";
-        Console.WriteLine($"VirtualMarina Designer is running at {url}");
+        Console.WriteLine(Strings.Format(Strings.LauncherRunning, Strings.AppName, url));
 
-        var window = noBrowser ? new BrowserWindow("no browser (--no-browser)", null, Opened: false) : BrowserLauncher.Open(url);
+        var window = noBrowser ? new BrowserWindow(Strings.LauncherNoBrowserAsked, null, Opened: false) : BrowserLauncher.Open(url);
 
         // Nothing could be opened at all, not even the default browser: without a console, this is the only way to say where to go.
-        if (!noBrowser && !window.Opened) ConsoleWindow.Tell($"No browser could be opened. Open this address in one:\n{url}", hasConsole);
+        if (!noBrowser && !window.Opened) ConsoleWindow.Tell(Strings.Format(Strings.LauncherOpenThisAddress, url), hasConsole);
 
         try
         {
@@ -93,6 +95,7 @@ internal static class Program
         finally
         {
             window.Process?.Dispose();
+            if (encoding is not null) Console.OutputEncoding = encoding;
         }
 
         return 0;
@@ -102,8 +105,8 @@ internal static class Program
     private static async Task RunUntilClosedAsync(WebApplication app, BrowserWindow window, LauncherLiveness liveness)
     {
         Console.WriteLine(window.Opened
-            ? $"Opened in {window.Description}. Close the window, or press Ctrl+C here, to stop."
-            : "No browser was opened: open that address in a browser. The designer stops a few seconds after its last window closes, or with Ctrl+C here.");
+            ? Strings.Format(Strings.LauncherOpenedIn, window.Description)
+            : Strings.LauncherNotOpened);
 
         var stopping = app.Lifetime.ApplicationStopping;
         using var watching = CancellationTokenSource.CreateLinkedTokenSource(stopping);
@@ -117,10 +120,10 @@ internal static class Program
         var windowExited = !interrupted && finished == exited;
         Console.WriteLine(verdict switch
         {
-            LivenessVerdict.NeverConnected => "No designer window connected within a minute; stopping.",
-            LivenessVerdict.AllClientsGone => "The designer window was closed; stopping.",
-            _ when windowExited => "The designer window was closed; stopping.",
-            _ => "Stopping.",
+            LivenessVerdict.NeverConnected => Strings.LauncherNeverConnected,
+            LivenessVerdict.AllClientsGone => Strings.LauncherWindowClosed,
+            _ when windowExited => Strings.LauncherWindowClosed,
+            _ => Strings.LauncherStopping,
         });
 
         await watching.CancelAsync();

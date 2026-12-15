@@ -1,4 +1,5 @@
 ﻿using VirtualMarina.Core.Domain;
+using VirtualMarina.Core.Resources;
 
 namespace VirtualMarina.Core.Design;
 
@@ -64,7 +65,7 @@ public sealed record DesignerSettings
     public float SnapDistancePixels { get; init; } = DesignerDefaults.SnapDistancePixels.Default;
 
     /// <summary>Name given to a new pier, where <c>{pier}</c> stands for its generated id.</summary>
-    public string PierNamePattern { get; init; } = DesignerDefaults.PierNamePattern;
+    public string PierNamePattern { get; init; } = Strings.NewPierNamePattern;
 
     /// <summary>How new berths are named: the pattern, the first number and the step between them.</summary>
     public BerthNamingScheme BerthNaming { get; init; } = BerthNamingScheme.Default;
@@ -131,7 +132,7 @@ public sealed record DesignerSettings
             designer.BerthServices = DesignerDefaults.IsValidServices(BerthServices) ? BerthServices : DesignerDefaults.BerthServices;
             designer.LandBerthHeading = float.IsFinite(LandBerthHeading) ? LandBerthHeading : 0f;
             designer.SnapDistancePixels = DesignerDefaults.SnapDistancePixels.Clamp(SnapDistancePixels);
-            designer.PierNamePattern = string.IsNullOrWhiteSpace(PierNamePattern) ? DesignerDefaults.PierNamePattern : PierNamePattern;
+            designer.PierNamePattern = string.IsNullOrWhiteSpace(PierNamePattern) ? Strings.NewPierNamePattern : PierNamePattern;
             designer.BerthNaming = BerthNaming is { } naming && !naming.Validate().Any() ? naming : BerthNamingScheme.Default;
             designer.Scenery = Enum.IsDefined(Scenery) ? Scenery : DesignerDefaults.Scenery;
             designer.FogFactor = DesignerDefaults.FogFactor.Clamp(FogFactor);

@@ -1,0 +1,1279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    The Greek text for VirtualMarina.Designer.Common. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!--
+    The Greek text for VirtualMarina.Designer.Common. The keys, the placeholders and what each entry is for are in Strings.resx; the tests check
+    that the two files hold the same keys and placeholders. The terms used are listed in Docs/15-localization.md.
+  -->
+  <data name="AppName">
+    <value>VirtualMarina Designer</value>
+  </data>
+  <data name="WindowTitle">
+    <value>{0}{1} — {2}</value>
+  </data>
+  <data name="UnsavedMarker">
+    <value>*</value>
+  </data>
+  <data name="NewMarinaName">
+    <value>Νέα μαρίνα</value>
+  </data>
+  <data name="DefaultFileName">
+    <value>μαρίνα</value>
+  </data>
+  <data name="MenuFile">
+    <value>&amp;Αρχείο</value>
+  </data>
+  <data name="MenuNew">
+    <value>&amp;Νέο</value>
+  </data>
+  <data name="MenuOpen">
+    <value>Άν&amp;οιγμα…</value>
+  </data>
+  <data name="MenuSave">
+    <value>Απο&amp;θήκευση</value>
+  </data>
+  <data name="MenuSaveAs">
+    <value>Αποθήκευση &amp;ως…</value>
+  </data>
+  <data name="MenuLoadImage">
+    <value>&amp;Εικόνα αναφοράς…</value>
+  </data>
+  <data name="MenuExit">
+    <value>Έ&amp;ξοδος</value>
+  </data>
+  <data name="MenuEdit">
+    <value>&amp;Επεξεργασία</value>
+  </data>
+  <data name="MenuUndo">
+    <value>&amp;Αναίρεση</value>
+  </data>
+  <data name="MenuCancelDraft">
+    <value>Α&amp;κύρωση σχεδίασης</value>
+  </data>
+  <data name="MenuMarinaProperties">
+    <value>&amp;Ιδιότητες…</value>
+  </data>
+  <data name="MenuView">
+    <value>&amp;Προβολή</value>
+  </data>
+  <data name="MenuTopView">
+    <value>&amp;Κάτοψη</value>
+  </data>
+  <data name="MenuFitMarina">
+    <value>Όλη η &amp;μαρίνα</value>
+  </data>
+  <data name="MenuFitImage">
+    <value>Όλη η &amp;εικόνα</value>
+  </data>
+  <data name="MenuShowLog">
+    <value>Η&amp;μερολόγιο ενεργειών</value>
+  </data>
+  <data name="MenuMarina">
+    <value>&amp;Μαρίνα</value>
+  </data>
+  <data name="MenuAppearance">
+    <value>&amp;Εμφάνιση</value>
+  </data>
+  <data name="MenuBerthLabels">
+    <value>&amp;Ονόματα θέσεων</value>
+  </data>
+  <data name="MenuCameras">
+    <value>&amp;Κάμερες</value>
+  </data>
+  <data name="MenuHelp">
+    <value>&amp;Βοήθεια</value>
+  </data>
+  <data name="MenuShortcuts">
+    <value>&amp;Συντομεύσεις…</value>
+  </data>
+  <data name="MenuAbout">
+    <value>&amp;Πληροφορίες</value>
+  </data>
+  <data name="ToolNavigate">
+    <value>Πλοήγηση</value>
+  </data>
+  <data name="ToolNavigateTip">
+    <value>Περιήγηση χωρίς καμία αλλαγή (Esc)</value>
+  </data>
+  <data name="ToolLand">
+    <value>Ξηρά</value>
+  </data>
+  <data name="ToolLandTip">
+    <value>Σχεδιάστε κρηπίδωμα, γκαζόν ή κυματοθραύστη</value>
+  </data>
+  <data name="ToolPier">
+    <value>Προβλήτες</value>
+  </data>
+  <data name="ToolPierTip">
+    <value>Σχεδιάστε προβλήτα από τη στεριά προς τα έξω</value>
+  </data>
+  <data name="ToolBerths">
+    <value>Θέσεις</value>
+  </data>
+  <data name="ToolBerthsTip">
+    <value>Γεμίστε ένα τμήμα προβλήτας με θέσεις</value>
+  </data>
+  <data name="ToolAshore">
+    <value>Θέσεις ξηράς</value>
+  </data>
+  <data name="ToolAshoreTip">
+    <value>Τοποθετήστε θέσεις ξηράς, για σκάφη που φυλάσσονται εκτός νερού</value>
+  </data>
+  <data name="ToolTrees">
+    <value>Δέντρα</value>
+  </data>
+  <data name="ToolTreesTip">
+    <value>Σκορπίστε δέντρα σε ένα γκαζόν</value>
+  </data>
+  <data name="ToolErase">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="ToolEraseTip">
+    <value>Διαγράψτε ό,τι δείξετε με κλικ</value>
+  </data>
+  <data name="CommandTopView">
+    <value>Κάτοψη</value>
+  </data>
+  <data name="CommandTopViewTip">
+    <value>Κατακόρυφη θέαση με τον βορρά επάνω ({0})</value>
+  </data>
+  <data name="CommandFitMarina">
+    <value>Όλη η μαρίνα</value>
+  </data>
+  <data name="CommandFitMarinaTip">
+    <value>Καδράρισμα ολόκληρης της μαρίνας (Ctrl+F)</value>
+  </data>
+  <data name="StatusCamera">
+    <value>Απόσταση {0:0} m · κλίση {1:0}°</value>
+  </data>
+  <data name="StatusPointer">
+    <value>x {0:0.0} m · y {1:0.0} m</value>
+  </data>
+  <data name="LogHeader">
+    <value>ΗΜΕΡΟΛΟΓΙΟ ΕΝΕΡΓΕΙΩΝ</value>
+  </data>
+  <data name="LogEntry">
+    <value>{0:HH:mm:ss}  {1}</value>
+  </data>
+  <data name="LogNewMarina">
+    <value>Νέα μαρίνα. Φορτώστε μια εικόνα αναφοράς για να αποτυπώσετε το πραγματικό σχήμα ή ξεκινήστε με το εργαλείο «Ξηρά».</value>
+  </data>
+  <data name="LogAddedLand">
+    <value>Προστέθηκε: {0}, {1} γωνίες, {2:0} m²</value>
+  </data>
+  <data name="LogAddedPier">
+    <value>Προστέθηκε η προβλήτα {0}: {1:0.0} × {2:0.0} m</value>
+  </data>
+  <data name="LogAddedBerth">
+    <value>Προστέθηκε η θέση {0}</value>
+  </data>
+  <data name="LogAddedBerths">
+    <value>Προστέθηκαν {0} θέσεις: {1}</value>
+  </data>
+  <data name="LogRemoved">
+    <value>Διαγράφηκε: {0} (θέσεις: {1}, διαχωριστικά: {2})</value>
+  </data>
+  <data name="LogTrees">
+    <value>{0}: {1} δέντρα (πριν {2})</value>
+  </data>
+  <data name="LogUndone">
+    <value>Αναιρέθηκε: {0}</value>
+  </data>
+  <data name="LogScaleLine">
+    <value>Χαράχθηκε γραμμή κλίμακας: {0:0.0} m στην τρέχουσα κλίμακα της εικόνας</value>
+  </data>
+  <data name="LogReferenceImage">
+    <value>Εικόνα αναφοράς: {0} ({1:0.####} m ανά pixel)</value>
+  </data>
+  <data name="LogRendererError">
+    <value>Σχεδίαση 3D: {0}</value>
+  </data>
+  <data name="LogOpened">
+    <value>Άνοιξε το {0}: θέσεις {1}, προβλήτες {2}</value>
+  </data>
+  <data name="LogOpenedNewerVersion" xml:space="preserve">
+    <value> (γράφτηκε από νεότερη έκδοση, {0})</value>
+  </data>
+  <data name="LogSaved">
+    <value>Αποθηκεύτηκε το {0} (θέσεις: {1})</value>
+  </data>
+  <data name="LogImageLoaded">
+    <value>Φορτώθηκε το {0}. Χαράξτε μια γραμμή πάνω σε κάτι γνωστού μήκους και πληκτρολογήστε το μήκος του.</value>
+  </data>
+  <data name="LogBerthLabelsShown">
+    <value>Τα ονόματα των θέσεων εμφανίζονται</value>
+  </data>
+  <data name="LogBerthLabelsHidden">
+    <value>Τα ονόματα των θέσεων είναι κρυμμένα</value>
+  </data>
+  <data name="LogFailed">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="OpenDesignTitle">
+    <value>Άνοιγμα σχεδίου μαρίνας</value>
+  </data>
+  <data name="SaveDesignTitle">
+    <value>Αποθήκευση σχεδίου μαρίνας</value>
+  </data>
+  <data name="OpenImageTitle">
+    <value>Εικόνα κάτοψης της μαρίνας (με τον βορρά επάνω)</value>
+  </data>
+  <data name="OpenFailed">
+    <value>Δεν ήταν δυνατό το άνοιγμα του σχεδίου</value>
+  </data>
+  <data name="SaveFailed">
+    <value>Δεν ήταν δυνατή η αποθήκευση του σχεδίου</value>
+  </data>
+  <data name="ImageLoadFailed">
+    <value>Δεν ήταν δυνατή η φόρτωση της εικόνας</value>
+  </data>
+  <data name="WarnBody" xml:space="preserve">
+    <value>{0}:
+
+{1}</value>
+  </data>
+  <data name="ConfirmDiscard">
+    <value>Να αποθηκευτούν πρώτα οι αλλαγές στο «{0}»;</value>
+  </data>
+  <data name="ConfirmDiscardButton">
+    <value>Χωρίς αποθήκευση</value>
+  </data>
+  <data name="MarinaNameTitle">
+    <value>Όνομα μαρίνας</value>
+  </data>
+  <data name="MarinaNameQuestion">
+    <value>Πώς ονομάζεται αυτή η μαρίνα;</value>
+  </data>
+  <data name="DialogOk">
+    <value>OK</value>
+  </data>
+  <data name="DialogCancel">
+    <value>Άκυρο</value>
+  </data>
+  <data name="ShortcutsTitle">
+    <value>Πληκτρολόγιο και ποντίκι</value>
+  </data>
+  <data name="AboutTitle">
+    <value>Πληροφορίες</value>
+  </data>
+  <data name="AboutBody" xml:space="preserve">
+    <value>{0}
+Έκδοση {1}
+
+Βιβλιοθήκη   VirtualMarina {2}
+Σχεδίαση 3D  {3}
+Περιβάλλον   {4}
+
+© {5} {6}</value>
+  </data>
+  <data name="ToolLook">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="ToolLookTip">
+    <value>Νερό, φως, χρώματα και ονόματα, με τη μαρίνα ζωντανή δίπλα τους</value>
+  </data>
+  <data name="TitleLook">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="LookHint">
+    <value>Αλλάξτε το πώς σχεδιάζεται η μαρίνα. Η προβολή μένει ζωντανή, ώστε να περιστρέφετε και να κάνετε ζουμ καθώς δουλεύετε.</value>
+  </data>
+  <data name="ResetTip">
+    <value>Επαναφορά στην προεπιλογή</value>
+  </data>
+  <data name="ResetGlyph">
+    <value>↺</value>
+  </data>
+  <data name="CardLand">
+    <value>Στεριά και δέντρα</value>
+  </data>
+  <data name="LandQuay">
+    <value>Κρηπίδωμα (δάπεδο)</value>
+  </data>
+  <data name="LandQuayWall">
+    <value>Κρηπίδωμα (τοίχος)</value>
+  </data>
+  <data name="LandGrass">
+    <value>Γκαζόν</value>
+  </data>
+  <data name="LandGrassBank">
+    <value>Παρυφή γκαζόν</value>
+  </data>
+  <data name="LandRock">
+    <value>Βράχια</value>
+  </data>
+  <data name="LandRockVariation">
+    <value>Ποικιλία βράχων</value>
+  </data>
+  <data name="LandRockVariationTip">
+    <value>Πόσο διαφέρουν στη φωτεινότητα οι βράχοι μεταξύ τους.</value>
+  </data>
+  <data name="LandFoliage">
+    <value>Πλατύφυλλα</value>
+  </data>
+  <data name="LandConifer">
+    <value>Κωνοφόρα</value>
+  </data>
+  <data name="LandPalm">
+    <value>Φύλλα φοινίκων</value>
+  </data>
+  <data name="LandBlossom">
+    <value>Άνθη κερασιάς</value>
+  </data>
+  <data name="LandTrunk">
+    <value>Κορμοί</value>
+  </data>
+  <data name="LandShowTrees">
+    <value>Εμφάνιση δέντρων</value>
+  </data>
+  <data name="CardLabels">
+    <value>Ονόματα θέσεων</value>
+  </data>
+  <data name="LabelColorNormal">
+    <value>Κανονικό</value>
+  </data>
+  <data name="LabelColorAshore">
+    <value>Στην ξηρά</value>
+  </data>
+  <data name="LabelColorAshoreTip">
+    <value>Χρώμα των ονομάτων των θέσεων ξηράς. Διαβάζονται πάνω σε σκυρόδεμα ή γρασίδι και όχι πάνω στο νερό, γι' αυτό από προεπιλογή είναι σκούρα, ενώ στο νερό είναι ανοιχτόχρωμα.</value>
+  </data>
+  <data name="LabelColorHighlight">
+    <value>Επιλεγμένη</value>
+  </data>
+  <data name="LabelColorDisabled">
+    <value>Ανενεργή</value>
+  </data>
+  <data name="LabelFont">
+    <value>Τύπος γραμμάτων</value>
+  </data>
+  <data name="LabelFontTip">
+    <value>Η γραμματοσειρά των ονομάτων των θέσεων. Τα σχήματα των γραμμάτων αποθηκεύονται μέσα στο σχέδιο, ώστε η μαρίνα να φαίνεται ίδια και σε υπολογιστή που δεν έχει εγκατεστημένη τη γραμματοσειρά.</value>
+  </data>
+  <data name="LabelBold">
+    <value>Έντονα</value>
+  </data>
+  <data name="LabelBoldTip">
+    <value>Χρήση της έντονης μορφής της γραμματοσειράς.</value>
+  </data>
+  <data name="FontBuiltIn">
+    <value>Ενσωματωμένα γράμματα</value>
+  </data>
+  <data name="FontStoredInDesign">
+    <value>{0} (στο σχέδιο)</value>
+  </data>
+  <data name="CardPreview">
+    <value>Σκάφη προεπισκόπησης</value>
+  </data>
+  <data name="PreviewFill">
+    <value>Πληρότητα</value>
+  </data>
+  <data name="PreviewFillTip">
+    <value>Πόσο γεμάτη θα είναι η μαρίνα όταν πατήσετε «Προσθήκη σκαφών»: στο 100% κάθε θέση έχει σκάφος, και οι θέσεις ξηράς. Αν το πατήσετε ξανά, τα σκάφη καθαρίζονται και μοιράζεται νέος στόλος στο ίδιο ποσοστό.</value>
+  </data>
+  <data name="PreviewAdd">
+    <value>Προσθήκη σκαφών</value>
+  </data>
+  <data name="PreviewClear">
+    <value>Καθαρισμός</value>
+  </data>
+  <data name="PreviewHint">
+    <value>Σκάφη για να κρίνετε τις ρυθμίσεις, το καθένα κατάλληλο για τη θέση του· τα φαρδιά δένουν σε δύο γειτονικές θέσεις. Δεν αποθηκεύονται ποτέ με το σχέδιο — ποιος βρίσκεται στη μαρίνα το αποφασίζει η εφαρμογή που τη φιλοξενεί.</value>
+  </data>
+  <data name="LogPreviewBoats">
+    <value>Γέμισαν {0} από τις {1} θέσεις με σκάφη προεπισκόπησης</value>
+  </data>
+  <data name="LogPreviewCleared">
+    <value>Καθαρίστηκαν τα σκάφη προεπισκόπησης</value>
+  </data>
+  <data name="CardLandArea">
+    <value>Χερσαία περιοχή</value>
+  </data>
+  <data name="CardPier">
+    <value>Προβλήτα</value>
+  </data>
+  <data name="CardBerths">
+    <value>Θέσεις</value>
+  </data>
+  <data name="CardStorageAshore">
+    <value>Φύλαξη στην ξηρά</value>
+  </data>
+  <data name="CardTrees">
+    <value>Δέντρα</value>
+  </data>
+  <data name="CardErase">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="CardReferenceImage">
+    <value>Εικόνα αναφοράς</value>
+  </data>
+  <data name="CardSummary">
+    <value>Αυτή η μαρίνα</value>
+  </data>
+  <data name="TitleNavigate">
+    <value>Πλοήγηση</value>
+  </data>
+  <data name="TitleLandArea">
+    <value>Χερσαία περιοχή</value>
+  </data>
+  <data name="TitlePier">
+    <value>Προβλήτα</value>
+  </data>
+  <data name="TitleBerths">
+    <value>Θέσεις</value>
+  </data>
+  <data name="TitleStorageAshore">
+    <value>Φύλαξη στην ξηρά</value>
+  </data>
+  <data name="TitleTrees">
+    <value>Δέντρα</value>
+  </data>
+  <data name="TitleErase">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="TitleMoveImage">
+    <value>Μετακίνηση εικόνας</value>
+  </data>
+  <data name="TitleMeasureScale">
+    <value>Ορισμός κλίμακας</value>
+  </data>
+  <data name="LandSurface">
+    <value>Επιφάνεια</value>
+  </data>
+  <data name="LandSurfaceTip">
+    <value>Από τι αποτελείται η περιοχή. Στα γκαζόν μπορούν να μπουν δέντρα.</value>
+  </data>
+  <data name="LandHeight">
+    <value>Ύψος (m)</value>
+  </data>
+  <data name="LandHeightTip">
+    <value>Πόσο υψώνεται η επιφάνεια πάνω από το νερό.</value>
+  </data>
+  <data name="LandHint">
+    <value>Κάντε κλικ σε κάθε γωνία στην προβολή και μετά πατήστε Enter (ή κάντε κλικ στην πρώτη γωνία) για να κλείσει το σχήμα.</value>
+  </data>
+  <data name="PierConstruction">
+    <value>Κατασκευή</value>
+  </data>
+  <data name="PierConstructionTip">
+    <value>Πλωτή προβλήτα ή σταθερή από σκυρόδεμα· ορίζει το ύψος του καταστρώματος και την όψη.</value>
+  </data>
+  <data name="PierWidth">
+    <value>Πλάτος (m)</value>
+  </data>
+  <data name="PierBerths">
+    <value>Θέσεις</value>
+  </data>
+  <data name="PierBerthsTip">
+    <value>Μια προβλήτα κατά μήκος κρηπιδώματος ή μώλου δέχεται σκάφη μόνο από την πλευρά του νερού.</value>
+  </data>
+  <data name="PierHint">
+    <value>Κάντε κλικ στο άκρο προς τη στεριά και μετά στο άλλο άκρο. Η προβλήτα ευθυγραμμίζεται με το κρηπίδωμα και τις υπάρχουσες προβλήτες — κρατήστε Alt για οποιαδήποτε γωνία, Shift για βήματα 15°.</value>
+  </data>
+  <data name="PierName">
+    <value>Όνομα</value>
+  </data>
+  <data name="PierNameTip">
+    <value>Όνομα κάθε νέας προβλήτας. Το {pier} είναι το γράμμα της, άρα το «Προβλήτα {pier}» δίνει «Προβλήτα A».</value>
+  </data>
+  <data name="BerthWidth">
+    <value>Πλάτος (m)</value>
+  </data>
+  <data name="BerthWidthTip">
+    <value>Κατά πλάτος της θέσης: το φαρδύτερο σκάφος που χωρά.</value>
+  </data>
+  <data name="BerthLength">
+    <value>Μήκος (m)</value>
+  </data>
+  <data name="BerthLengthTip">
+    <value>Από την προβλήτα προς τα έξω: το μακρύτερο σκάφος που χωρά.</value>
+  </data>
+  <data name="BerthDepth">
+    <value>Βάθος (m)</value>
+  </data>
+  <data name="BerthDepthTip">
+    <value>Βάθος νερού· αποθηκεύεται ως το μέγιστο βύθισμα της θέσης.</value>
+  </data>
+  <data name="BerthGap">
+    <value>Κενό (m)</value>
+  </data>
+  <data name="BerthGapTip">
+    <value>Κενό ανάμεσα σε γειτονικές θέσεις.</value>
+  </data>
+  <data name="AlignBerths">
+    <value>Συνέχεια της υπάρχουσας σειράς</value>
+  </data>
+  <data name="BerthServices">
+    <value>Πίλαρ</value>
+  </data>
+  <data name="BerthServicesTip">
+    <value>Παροχές ρεύματος και νερού, ανά δύο θέσεις της προβλήτας.</value>
+  </data>
+  <data name="BerthHint">
+    <value>Κάντε κλικ δίπλα σε μια προβλήτα, εκεί όπου αρχίζει η σειρά, και μετά εκεί όπου τελειώνει. Αφαιρέστε την παραπάνω επιλογή για να αρχίζει η σειρά ακριβώς εκεί όπου κάνετε κλικ.</value>
+  </data>
+  <data name="BerthNamingHeading">
+    <value>Ονόματα</value>
+  </data>
+  <data name="BerthNamePattern">
+    <value>Μοτίβο</value>
+  </data>
+  <data name="BerthNamePatternTip">
+    <value>Όνομα κάθε νέας θέσης. Το {pier} είναι η προβλήτα, το {pierName} το όνομά της, το {side} η πλευρά (L αριστερά ή R δεξιά) και το {number} ο αύξων αριθμός.</value>
+  </data>
+  <data name="BerthStartNumber">
+    <value>Αρχή από</value>
+  </data>
+  <data name="BerthStartNumberTip">
+    <value>Αριθμός της πρώτης νέας θέσης. Όσα ονόματα υπάρχουν ήδη παραλείπονται, οπότε μια δεύτερη σειρά συνεχίζει μετά την πρώτη.</value>
+  </data>
+  <data name="BerthIncrement">
+    <value>Βήμα</value>
+  </data>
+  <data name="BerthIncrementTip">
+    <value>Βήμα από τη μία θέση στην επόμενη: το 1 δίνει 1, 2, 3· το 2 δίνει 1, 3, 5.</value>
+  </data>
+  <data name="BerthNumberDigits">
+    <value>Ψηφία</value>
+  </data>
+  <data name="BerthNumberDigitsTip">
+    <value>Μηδενικά στην αρχή: με 2 ψηφία το 1 γράφεται 01.</value>
+  </data>
+  <data name="BerthNamingExample">
+    <value>Επόμενα: {0}</value>
+  </data>
+  <data name="LandBerthWidth">
+    <value>Πλάτος (m)</value>
+  </data>
+  <data name="LandBerthLength">
+    <value>Μήκος (m)</value>
+  </data>
+  <data name="LandBerthHeading">
+    <value>Πλώρη προς</value>
+  </data>
+  <data name="LandBerthHeadingTip">
+    <value>Προς τα πού κοιτά το σκάφος στην ξηρά: 0° = βορράς, 90° = ανατολή.</value>
+  </data>
+  <data name="LandNamePatternTip">
+    <value>Όνομα κάθε νέας θέσης ξηράς. Το {pier} είναι η χερσαία περιοχή, το {pierName} το όνομά της και το {number} ο αύξων αριθμός.</value>
+  </data>
+  <data name="LandStartNumberTip">
+    <value>Αριθμός της πρώτης νέας θέσης ξηράς. Μετρά ξεχωριστά από τις θέσεις στο νερό.</value>
+  </data>
+  <data name="LandBerthHint">
+    <value>Κάντε κλικ στο σημείο μιας χερσαίας περιοχής και μετά προς τα εκεί όπου θα δείχνει η πλώρη. Κάντε δύο κλικ στο ίδιο σημείο για την παραπάνω κατεύθυνση.</value>
+  </data>
+  <data name="TreeNone">
+    <value>κανένα</value>
+  </data>
+  <data name="TreeHint">
+    <value>Δέντρα ανά 1000 m². Κάντε κλικ σε γκαζόν για να τα σκορπίσετε· ξανά κλικ για άλλη διάταξη, Ctrl+κλικ (ή δεξί κλικ) για να το καθαρίσετε.</value>
+  </data>
+  <data name="EraseHint">
+    <value>Κάντε κλικ σε θέση, προβλήτα ή χερσαία περιοχή για να τη διαγράψετε. Μαζί με τις προβλήτες και τις χερσαίες περιοχές φεύγουν και οι θέσεις τους, και μαζί με τις θέσεις τα διαχωριστικά που εξυπηρετούσαν μόνο αυτές.</value>
+  </data>
+  <data name="EraseUndoHint">
+    <value>Το Ctrl+Z επαναφέρει ό,τι διαγράψατε κατά λάθος.</value>
+  </data>
+  <data name="CardServices">
+    <value>Πίλαρ</value>
+  </data>
+  <data name="TitleServices">
+    <value>Πίλαρ</value>
+  </data>
+  <data name="TitleSelect">
+    <value>Επιλογή</value>
+  </data>
+  <data name="CardSelect">
+    <value>Επιλογή</value>
+  </data>
+  <data name="SelectHint">
+    <value>Σύρετε ένα πλαίσιο πάνω από το νερό. Επιλέγεται κάθε θέση της οποίας το κέντρο βρίσκεται μέσα του· κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες.</value>
+  </data>
+  <data name="SelectCount">
+    <value>Επιλεγμένες θέσεις: {0}</value>
+  </data>
+  <data name="ServicesHint">
+    <value>Επιλέξτε τι προσφέρουν τα πίλαρ και κάντε κλικ σε μια θέση. Κρατήστε Alt ή Ctrl για να αλλάξει κάθε θέση σε εκείνη την πλευρά της προβλήτας.</value>
+  </data>
+  <data name="ServicesInheritHint">
+    <value>Μια θέση που δεν την πειράζετε παίρνει ό,τι προσφέρει η προβλήτα της· δική τους ρύθμιση έχουν μόνο όσες αλλάζετε.</value>
+  </data>
+  <data name="CardDividers">
+    <value>Διαχωριστικά</value>
+  </data>
+  <data name="TitleDividers">
+    <value>Διαχωριστικά</value>
+  </data>
+  <data name="DividerType">
+    <value>Τύπος</value>
+  </data>
+  <data name="DividerInterval">
+    <value>Ανά (θέσεις)</value>
+  </data>
+  <data name="DividerIntervalTip">
+    <value>Όταν γεμίζει ολόκληρη σειρά: το 1 βάζει διαχωριστικό ανάμεσα σε κάθε δύο θέσεις, το 2 ανάμεσα σε κάθε δεύτερο ζεύγος κ.ο.κ., με αρχή το όριο όπου κάνατε κλικ.</value>
+  </data>
+  <data name="DividersHint">
+    <value>Κάντε κλικ δίπλα σε μια σειρά θέσεων για να μπει διαχωριστικό στο πλησιέστερο όριο ή να φύγει αυτό που υπάρχει. Alt+κλικ γεμίζει όλη τη σειρά· Ctrl+κλικ ή δεξί κλικ αφαιρεί (με Alt, όλα τα διαχωριστικά της σειράς).</value>
+  </data>
+  <data name="DividersConnectHint">
+    <value>Δύο θέσεις με διαχωριστικό ανάμεσά τους δεν μπορούν πια να ενωθούν για ένα σκάφος.</value>
+  </data>
+  <data name="BerthDividersHint">
+    <value>Οι νέες θέσεις δεν έχουν τίποτα ανάμεσά τους· βάλτε διαχωριστικά όπου χρειάζονται με το εργαλείο «Διαχωριστικά».</value>
+  </data>
+  <data name="CardRename">
+    <value>Μετονομασία</value>
+  </data>
+  <data name="RenameHint">
+    <value>Κάντε κλικ σε μια θέση για να της δώσετε άλλο όνομα ή σε μια προβλήτα για να της δώσετε τίτλο. Τα ονόματα των θέσεων είναι και οι κωδικοί τους, άρα το καθένα πρέπει να είναι ελεύθερο.</value>
+  </data>
+  <data name="RenameUndoHint">
+    <value>Το Ctrl+Z επαναφέρει το παλιό όνομα.</value>
+  </data>
+  <data name="RenameBerthTitle">
+    <value>Μετονομασία θέσης</value>
+  </data>
+  <data name="RenameBerthQuestion">
+    <value>Πώς να ονομάζεται αυτή η θέση;</value>
+  </data>
+  <data name="RenamePierTitle">
+    <value>Όνομα προβλήτας</value>
+  </data>
+  <data name="RenamePierQuestion">
+    <value>Πώς να ονομάζεται αυτή η προβλήτα;</value>
+  </data>
+  <data name="RenamePierIdQuestion">
+    <value>Ο κωδικός της, στον οποίο αναφέρονται οι θέσεις και τα διαχωριστικά της:</value>
+  </data>
+  <data name="RenameBerthsTitle">
+    <value>Μετονομασία των θέσεων της προβλήτας {0}</value>
+  </data>
+  <data name="RenameBerthsQuestion">
+    <value>Ονομασία και των {0} θέσεων της προβλήτας {1} με:</value>
+  </data>
+  <data name="RenamePatternQuestion">
+    <value>Ονομασία των θέσεών της με:</value>
+  </data>
+  <data name="RenamePatternHint">
+    <value>Χρησιμοποιήστε τα {pier}, {side} και {number}. Κάθε θέση της προβλήτας μετονομάζεται και αριθμείται ξανά κατά μήκος της, όπως κι αν λέγεται τώρα.</value>
+  </data>
+  <data name="RenameClashTitle">
+    <value>Τα ονόματα υπάρχουν ήδη</value>
+  </data>
+  <data name="RenameClashBody" xml:space="preserve">
+    <value>Αυτό το μοτίβο θα έδινε το ίδιο όνομα σε περισσότερες από μία θέσεις ή ένα όνομα που έχει ήδη κάτι άλλο: {0}
+
+Αλλάξτε το μοτίβο και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="RenameClashMore" xml:space="preserve">
+    <value> και {0} ακόμη</value>
+  </data>
+  <data name="LogRenameClash">
+    <value>Η προβλήτα {0} δεν μετονομάστηκε· υπάρχουν ήδη τα ονόματα: {1}</value>
+  </data>
+  <data name="LogPierIdChanged">
+    <value>Ο κωδικός προβλήτας {0} είναι τώρα {1}</value>
+  </data>
+  <data name="TitleRename">
+    <value>Μετονομασία</value>
+  </data>
+  <data name="ToolRename">
+    <value>Μετονομασία</value>
+  </data>
+  <data name="ToolServices">
+    <value>Πίλαρ</value>
+  </data>
+  <data name="ToolServicesTip">
+    <value>Δώστε ρεύμα και νερό στις θέσεις· με Alt ή Ctrl αλλάζει ολόκληρη πλευρά της προβλήτας</value>
+  </data>
+  <data name="ToolDividers">
+    <value>Διαχωριστικά</value>
+  </data>
+  <data name="ToolDividersTip">
+    <value>Βάλτε βραχίονες, πασσάλους ή πλωτές δοκούς ανάμεσα στις θέσεις· το Alt γεμίζει ολόκληρη σειρά</value>
+  </data>
+  <data name="ToolSelect">
+    <value>Επιλογή</value>
+  </data>
+  <data name="ToolSelectTip">
+    <value>Σύρετε ένα πλαίσιο πάνω από το νερό για να επιλέξετε τις θέσεις μέσα του</value>
+  </data>
+  <data name="ToolRenameTip">
+    <value>Μετονομάστε μια θέση ή μια προβλήτα</value>
+  </data>
+  <data name="MenuRename">
+    <value>&amp;Μετονομασία</value>
+  </data>
+  <data name="RenameTakenTitle">
+    <value>Το όνομα χρησιμοποιείται ήδη</value>
+  </data>
+  <data name="RenameTakenBody">
+    <value>Το {0} χρησιμοποιείται ήδη από κάτι άλλο σε αυτή τη μαρίνα. Επιλέξτε άλλο.</value>
+  </data>
+  <data name="LogRenamed">
+    <value>Μετονομάστηκε: {0} σε {1}</value>
+  </data>
+  <data name="LogBerthPattern">
+    <value>Οι θέσεις της προβλήτας {0} ονομάζονται τώρα {1}</value>
+  </data>
+  <data name="LogRenameRefused">
+    <value>Το {0} υπάρχει ήδη· η θέση {1} κρατά το όνομά της.</value>
+  </data>
+  <data name="ToolCoast">
+    <value>Ακτή</value>
+  </data>
+  <data name="ToolCoastTip">
+    <value>Σχεδιάστε την ακτή της ενδοχώρας πίσω από τη μαρίνα</value>
+  </data>
+  <data name="TitleCoast">
+    <value>Ακτή</value>
+  </data>
+  <data name="CardCoast">
+    <value>Η ενδοχώρα</value>
+  </data>
+  <data name="CoastScenery">
+    <value>Κάλυψη</value>
+  </data>
+  <data name="CoastSceneryTip">
+    <value>Τι υπάρχει στη στεριά πίσω από την ακτή. Το γυμνό έδαφος σχεδιάζεται πιο γρήγορα.</value>
+  </data>
+  <data name="CoastHint">
+    <value>Κάντε κλικ κατά μήκος της ακτής (δύο σημεία αρκούν για ευθεία), πατήστε Enter και μετά κάντε κλικ στην πλευρά που είναι στεριά.</value>
+  </data>
+  <data name="CoastEndlessHint">
+    <value>Το πρώτο και το τελευταίο τμήμα συνεχίζουν χωρίς τέλος, ώστε η στεριά να μη σταματά όσο κι αν απομακρυνθείτε.</value>
+  </data>
+  <data name="CoastRemove">
+    <value>Αφαίρεση ενδοχώρας</value>
+  </data>
+  <data name="CoastNone">
+    <value>Χωρίς ενδοχώρα: η μαρίνα βρίσκεται στην ανοιχτή θάλασσα.</value>
+  </data>
+  <data name="CoastPresent">
+    <value>Ενδοχώρα από {0} σημεία, {1}.</value>
+  </data>
+  <data name="LogCoastDrawn">
+    <value>Σχεδιάστηκε η ενδοχώρα με {0} σημεία</value>
+  </data>
+  <data name="LogCoastRemoved">
+    <value>Αφαιρέθηκε η ενδοχώρα</value>
+  </data>
+  <data name="CardTraffic">
+    <value>Διερχόμενα πλοία</value>
+  </data>
+  <data name="TrafficShow">
+    <value>Πλοία στα ανοιχτά</value>
+  </data>
+  <data name="TrafficShowTip">
+    <value>Σκάφη, θαλαμηγοί και ένα οχηματαγωγό που διασχίζουν τον κόλπο έξω από τη μαρίνα. Είναι διακοσμητικά: δεν επιλέγονται και δεν πιάνουν θέση.</value>
+  </data>
+  <data name="TrafficEdgeClearance">
+    <value>Από στεριά στην άκρη</value>
+  </data>
+  <data name="TrafficEdgeClearanceTip">
+    <value>Πόσο μακριά από την ακτή περνά ένας δίαυλος εκεί όπου βγαίνει από τον χάρτη. Μαζί με την παραπάνω ρύθμιση ορίζει πόσο απότομα στρίβει προς τη μαρίνα.</value>
+  </data>
+  <data name="TrafficSpawnDelay">
+    <value>Αναμονή επόμενου</value>
+  </data>
+  <data name="TrafficSpawnDelayTip">
+    <value>Πόση ώρα περίπου μετά την έξοδο ενός πλοίου από τον χάρτη εμφανίζεται κάπου ένα άλλο. Κάθε αναμονή επιλέγεται τυχαία γύρω από αυτή την τιμή.</value>
+  </data>
+  <data name="TrafficClearance">
+    <value>Απόσταση</value>
+  </data>
+  <data name="TrafficClearanceTip">
+    <value>Πόσο κοντά στο κέντρο της μαρίνας περνούν τα πλοία. Εμφανίστε τους διαύλους παρακάτω για να δείτε από πού περνούν.</value>
+  </data>
+  <data name="TrafficSpeed">
+    <value>Ταχύτητα</value>
+  </data>
+  <data name="TrafficSpeedTip">
+    <value>Επιταχύνει ή επιβραδύνει όλη την κίνηση στη θάλασσα. Κάθε τύπος πλοίου κρατά τη δική του ταχύτητα: το αλιευτικό πάει αργά, το τζετ σκι περνά σαν σφαίρα.</value>
+  </data>
+  <data name="TrafficPasses">
+    <value>Δίαυλοι: {0}· ο πλησιέστερος περνά {1} m από το κέντρο της μαρίνας.</value>
+  </data>
+  <data name="TrafficNoRoom">
+    <value>Δεν βρέθηκε δίαυλος: μειώστε την απόσταση ή αυξήστε το νερό.</value>
+  </data>
+  <data name="TrafficHint">
+    <value>Κάθε δίαυλος πλησιάζει τη μαρίνα και ξαναβγαίνει στην άκρη του χάρτη. Τα πλοία τον διασχίζουν μία φορά και φεύγουν, και λίγο αργότερα ακολουθεί άλλο.</value>
+  </data>
+  <data name="TrafficLanes">
+    <value>Δίαυλοι</value>
+  </data>
+  <data name="TrafficLanesTip">
+    <value>Πόσοι δίαυλοι κυκλοφορίας υπάρχουν. Ο πλησιέστερος περνά στην απόσταση που έχετε ορίσει και οι υπόλοιποι όλο και πιο ανοιχτά.</value>
+  </data>
+  <data name="TrafficLaneSpacing">
+    <value>Κενό διαύλων</value>
+  </data>
+  <data name="TrafficLaneSpacingTip">
+    <value>Πόσο απέχουν οι δίαυλοι. Ορίζει και πόσο μπορεί να παρεκκλίνει ένα πλοίο μέσα στον δίαυλό του, οπότε οι φαρδύτεροι δίαυλοι φαίνονται πιο χαλαροί.</value>
+  </data>
+  <data name="TrafficShowLanes">
+    <value>Εμφάνιση διαύλων</value>
+  </data>
+  <data name="TrafficShowLanesTip">
+    <value>Σχεδιάζει τις γραμμές που ακολουθούν τα πλοία, με χρώμα ανάλογα με τη φορά τους, ώστε να ρυθμίζετε τις αποστάσεις με το μάτι. Δεν αποθηκεύεται με το σχέδιο.</value>
+  </data>
+  <data name="ValueSeconds">
+    <value>{0} δ.</value>
+  </data>
+  <data name="LandBuilding">
+    <value>Τοίχοι σπιτιών</value>
+  </data>
+  <data name="LandRoof">
+    <value>Στέγες σπιτιών</value>
+  </data>
+  <data name="ToolCameras">
+    <value>Κάμερες</value>
+  </data>
+  <data name="ToolCamerasTip">
+    <value>Αποθηκευμένες απόψεις της μαρίνας και ποιες από τις αυτόματες θα προσφέρονται</value>
+  </data>
+  <data name="TitleCameras">
+    <value>Κάμερες</value>
+  </data>
+  <data name="CamerasHint">
+    <value>Επιλέξτε μια άποψη για να μεταβείτε εκεί. Αποεπιλέξτε όποια δεν θέλετε στη λίστα που προσφέρει η εφαρμογή που φιλοξενεί τη μαρίνα.</value>
+  </data>
+  <data name="CardCameraSave">
+    <value>Αποθήκευση άποψης</value>
+  </data>
+  <data name="CameraName">
+    <value>Όνομα</value>
+  </data>
+  <data name="CameraNameTip">
+    <value>Πώς θα λέγεται η άποψη που βλέπετε τώρα.</value>
+  </data>
+  <data name="CameraSave">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="CameraSaveHint">
+    <value>Αποθηκεύει την τωρινή θέση της κάμερας, ώστε να μπορείτε να επιστρέψετε σε αυτή, εσείς και η εφαρμογή που φιλοξενεί τη μαρίνα.</value>
+  </data>
+  <data name="CardCameraAutomatic">
+    <value>Αυτόματες απόψεις</value>
+  </data>
+  <data name="CardCameraSaved">
+    <value>Αποθηκευμένες απόψεις</value>
+  </data>
+  <data name="CameraNoneSaved">
+    <value>Δεν υπάρχουν ακόμη αποθηκευμένες απόψεις.</value>
+  </data>
+  <data name="CameraGoToGlyph">
+    <value>▶</value>
+  </data>
+  <data name="CameraGoToTip">
+    <value>Μετακίνηση της κάμερας σε αυτή την άποψη</value>
+  </data>
+  <data name="CameraDeleteGlyph">
+    <value>✕</value>
+  </data>
+  <data name="CameraDeleteTip">
+    <value>Διαγραφή αυτής της αποθηκευμένης άποψης</value>
+  </data>
+  <data name="CameraDefaultName">
+    <value>Άποψη {0}</value>
+  </data>
+  <data name="LogCameraSaved">
+    <value>Αποθηκεύτηκε η άποψη {0}</value>
+  </data>
+  <data name="LogCameraDeleted">
+    <value>Διαγράφηκε η άποψη {0}</value>
+  </data>
+  <data name="LogCameraDisabled">
+    <value>Η άποψη {0} δεν προσφέρεται πια</value>
+  </data>
+  <data name="LogCameraEnabled">
+    <value>Η άποψη {0} προσφέρεται ξανά</value>
+  </data>
+  <data name="WaterArea">
+    <value>Λεπτομέρεια έως</value>
+  </data>
+  <data name="WaterAreaTip">
+    <value>Μέχρι πού έχει το νερό κύματα, αντανακλάσεις και λάμψεις. Πέρα από εκεί η θάλασσα συνεχίζει επίπεδη μέχρι τον ορίζοντα, χωρίς κόστος στη σχεδίαση.</value>
+  </data>
+  <data name="TrafficMaximum">
+    <value>Το πολύ</value>
+  </data>
+  <data name="TrafficMaximumTip">
+    <value>Τα περισσότερα πλοία που βρίσκονται ταυτόχρονα στο νερό. Ο πραγματικός αριθμός κυμαίνεται κάτω από αυτόν καθώς έρχονται και φεύγουν.</value>
+  </data>
+  <data name="ValueVessels">
+    <value>{0} πλοία</value>
+  </data>
+  <data name="ValueLanes">
+    <value>{0} δίαυλοι</value>
+  </data>
+  <data name="ImageLoad">
+    <value>Φόρτωση εικόνας…</value>
+  </data>
+  <data name="ImageFit">
+    <value>Όλη στην προβολή</value>
+  </data>
+  <data name="ImageRemove">
+    <value>Αφαίρεση</value>
+  </data>
+  <data name="ImageMove">
+    <value>Μετακίνηση</value>
+  </data>
+  <data name="ImageMeasure">
+    <value>Γραμμή κλίμακας</value>
+  </data>
+  <data name="ImageApply">
+    <value>Εφαρμογή</value>
+  </data>
+  <data name="ImageRealLength">
+    <value>Πραγμ. μήκος (m)</value>
+  </data>
+  <data name="ImageOpacity">
+    <value>Αδιαφάνεια</value>
+  </data>
+  <data name="ImageAbove">
+    <value>Πάνω από στεριά και προβλήτες</value>
+  </data>
+  <data name="ImageShown">
+    <value>Εμφάνιση εικόνας</value>
+  </data>
+  <data name="ImageClearScaleLine">
+    <value>Σβήσιμο γραμμής κλίμακας</value>
+  </data>
+  <data name="ImageClearScaleLineTip">
+    <value>Αφαιρεί τη γραμμή μέτρησης αφού οριστεί η κλίμακα της εικόνας. Η γραμμή δεν αποθηκεύεται ποτέ με το σχέδιο.</value>
+  </data>
+  <data name="ImageStateEmpty">
+    <value>Φορτώστε μια φωτογραφία κάτοψης ή έναν χάρτη της μαρίνας (βορράς επάνω), ορίστε την κλίμακα και σχεδιάστε από πάνω.</value>
+  </data>
+  <data name="ImageStateLine">
+    <value>Η γραμμή που χαράξατε έχει μήκος {0:0.0} m στην τρέχουσα κλίμακα. Πληκτρολογήστε το σωστό μήκος και πατήστε «Εφαρμογή».</value>
+  </data>
+  <data name="ImageStateReady">
+    <value>Η εικόνα είναι {0:0} × {1:0} m ({2:0.###} m ανά pixel). Χαράξτε μια γραμμή πάνω σε γνωστό μήκος για να ορίσετε την κλίμακα.</value>
+  </data>
+  <data name="Percent">
+    <value>{0}%</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Θέσεις: {0} ({1} στο νερό, {2} στην ξηρά)
+Προβλήτες: {3}, χερσαίες περιοχές: {4}
+Διαχωριστικά: {5}, δέντρα: {6}
+Συνολικά {7:0} × {8:0} m</value>
+  </data>
+  <data name="AppearanceReset">
+    <value>Επαναφορά προεπιλογών</value>
+  </data>
+  <data name="CardWater">
+    <value>Νερό</value>
+  </data>
+  <data name="WaveHeight">
+    <value>Ύψος κύματος</value>
+  </data>
+  <data name="WaveLength">
+    <value>Μήκος κύματος</value>
+  </data>
+  <data name="WaveSpeed">
+    <value>Ταχύτητα κύματος</value>
+  </data>
+  <data name="Reflections">
+    <value>Ανάκλαση</value>
+  </data>
+  <data name="Ripples">
+    <value>Ρυτίδωση</value>
+  </data>
+  <data name="SunGlints">
+    <value>Λάμψεις ήλιου</value>
+  </data>
+  <data name="ValueMetersWhole">
+    <value>{0} m</value>
+  </data>
+  <data name="DeepWater">
+    <value>Βαθιά νερά</value>
+  </data>
+  <data name="ShallowWater">
+    <value>Ρηχά νερά</value>
+  </data>
+  <data name="CardBoats">
+    <value>Σκάφη</value>
+  </data>
+  <data name="BoatMovement">
+    <value>Κίνηση</value>
+  </data>
+  <data name="BoatMovementHint">
+    <value>Πόσο ανεβοκατεβαίνουν και κλυδωνίζονται με τα κύματα τα δεμένα σκάφη, οι σημαντήρες και οι πλωτές δοκοί.</value>
+  </data>
+  <data name="CardLight">
+    <value>Φως και ατμόσφαιρα</value>
+  </data>
+  <data name="SunDirection">
+    <value>Διεύθυνση ήλιου</value>
+  </data>
+  <data name="SunHeight">
+    <value>Ύψος ήλιου</value>
+  </data>
+  <data name="Haze">
+    <value>Αχλύς</value>
+  </data>
+  <data name="Sky">
+    <value>Ουρανός</value>
+  </data>
+  <data name="Horizon">
+    <value>Ορίζοντας</value>
+  </data>
+  <data name="CardBerthColors">
+    <value>Χρώματα θέσεων</value>
+  </data>
+  <data name="ColorFree">
+    <value>Ελεύθερη</value>
+  </data>
+  <data name="ColorOccupied">
+    <value>Κατειλημμένη</value>
+  </data>
+  <data name="ColorReserved">
+    <value>Κρατημένη</value>
+  </data>
+  <data name="ColorOwnerAway">
+    <value>Απουσία ιδιοκτήτη</value>
+  </data>
+  <data name="PadStrength">
+    <value>Ένταση χρώματος</value>
+  </data>
+  <data name="ShowStatusBuoys">
+    <value>Εμφάνιση σημαντήρων κατάστασης</value>
+  </data>
+  <data name="ValueMeters">
+    <value>{0:0.00} m</value>
+  </data>
+  <data name="ValueTimes">
+    <value>×{0:0.0}</value>
+  </data>
+  <data name="ValueStill">
+    <value>ακίνητο</value>
+  </data>
+  <data name="ValueDegreesFromNorth">
+    <value>{0}° από βορρά</value>
+  </data>
+  <data name="ValueDegreesAboveHorizon">
+    <value>{0}° πάνω από τον ορίζοντα</value>
+  </data>
+  <data name="MenuRedo" xml:space="preserve">
+    <value>&amp;Επανάληψη</value>
+  </data>
+  <data name="ToolUndo" xml:space="preserve">
+    <value>Αναίρεση</value>
+  </data>
+  <data name="ToolRedo" xml:space="preserve">
+    <value>Επανάληψη</value>
+  </data>
+  <data name="UndoTip" xml:space="preserve">
+    <value>Αναίρεση: {0}</value>
+  </data>
+  <data name="RedoTip" xml:space="preserve">
+    <value>Επανάληψη: {0}</value>
+  </data>
+  <data name="UndoPointTip" xml:space="preserve">
+    <value>Αναίρεση: αφαίρεση του τελευταίου σημείου</value>
+  </data>
+  <data name="NothingToUndo" xml:space="preserve">
+    <value>Τίποτα προς αναίρεση</value>
+  </data>
+  <data name="NothingToRedo" xml:space="preserve">
+    <value>Τίποτα προς επανάληψη</value>
+  </data>
+  <data name="LogRedone" xml:space="preserve">
+    <value>Επαναλήφθηκε: {0}</value>
+  </data>
+  <data name="ActionFailed" xml:space="preserve">
+    <value>Δεν ολοκληρώθηκε: {0} — {1}</value>
+  </data>
+  <data name="ElementBerth" xml:space="preserve">
+    <value>θέση {0}</value>
+  </data>
+  <data name="ElementPier" xml:space="preserve">
+    <value>προβλήτα {0}</value>
+  </data>
+  <data name="ElementLandArea" xml:space="preserve">
+    <value>χερσαία περιοχή {0}</value>
+  </data>
+  <data name="ElementCoast" xml:space="preserve">
+    <value>η ενδοχώρα</value>
+  </data>
+  <data name="RenameStep" xml:space="preserve">
+    <value>Μετονομασία: {0}</value>
+  </data>
+  <data name="ShortcutsMouse" xml:space="preserve">
+    <value>Ποντίκι
+  Σύρσιμο              μετακίνηση της προβολής
+  Σύρσιμο με δεξί      περιστροφή
+  Ροδέλα               ζουμ
+  Κλικ                 χρήση του τρέχοντος εργαλείου
+  Δεξί κλικ            ολοκλήρωση σχήματος (χερσαία περιοχή) ή καθαρισμός των δέντρων από κάτω</value>
+  </data>
+  <data name="ShortcutsCamera" xml:space="preserve">
+    <value>Μετακίνηση (κάντε πρώτα κλικ στην προβολή)
+  Βέλη, W A S D        μετακίνηση
+  Shift+βέλη           περιστροφή
+  Page Up, Page Down   κλίση
+  +  -                 μεγέθυνση και σμίκρυνση
+  Home                 όλη η μαρίνα στην προβολή</value>
+  </data>
+  <data name="ShortcutsDrawing" xml:space="preserve">
+    <value>Κατά τη σχεδίαση
+  Esc                  ακύρωση της σχεδίασης και μετά επιστροφή στην Πλοήγηση
+  Enter                ολοκλήρωση του σχήματος που σχεδιάζετε
+  Backspace            αφαίρεση της τελευταίας γωνίας
+  Delete               διαγραφή αυτού που δείχνει το εργαλείο διαγραφής
+  Shift                κούμπωμα προβλήτας ή πλώρης σε βήματα 15°
+  Alt                  χωρίς κούμπωμα σε γωνίες και ακμές</value>
+  </data>
+  <data name="ShortcutsTools" xml:space="preserve">
+    <value>Εργαλεία (όσο η προβολή έχει την εστίαση· ποτέ όσο πληκτρολογείτε σε πεδίο)</value>
+  </data>
+  <data name="ShortcutsCommands" xml:space="preserve">
+    <value>Εντολές</value>
+  </data>
+  <data name="ConfirmResetAppearanceTitle" xml:space="preserve">
+    <value>Επαναφορά εμφάνισης</value>
+  </data>
+  <data name="ConfirmResetAppearance" xml:space="preserve">
+    <value>Να επανέλθει κάθε ρύθμιση εμφάνισης — νερό, φως, χρώματα, ονόματα και διερχόμενα πλοία — στην προεπιλογή της;</value>
+  </data>
+  <data name="CameraOverwriteTitle" xml:space="preserve">
+    <value>Αντικατάσταση άποψης;</value>
+  </data>
+  <data name="CameraOverwrite" xml:space="preserve">
+    <value>Υπάρχει ήδη αποθηκευμένη άποψη με όνομα «{0}». Να αντικατασταθεί με την τωρινή θέση της κάμερας;</value>
+  </data>
+  <data name="CameraDeleteConfirmTitle" xml:space="preserve">
+    <value>Διαγραφή άποψης;</value>
+  </data>
+  <data name="CameraDeleteConfirm" xml:space="preserve">
+    <value>Να διαγραφεί η αποθηκευμένη άποψη «{0}»; Η αναίρεση δεν την επαναφέρει.</value>
+  </data>
+  <data name="FontCapturing" xml:space="preserve">
+    <value>Ανάγνωση των γραμμάτων της {0}…</value>
+  </data>
+  <data name="NoticeDismiss" xml:space="preserve">
+    <value>Απόκρυψη</value>
+  </data>
+  <data name="ToolbarLabel" xml:space="preserve">
+    <value>Εργαλεία</value>
+  </data>
+  <data name="DialogYes" xml:space="preserve">
+    <value>Ναι</value>
+  </data>
+  <data name="DialogNo" xml:space="preserve">
+    <value>Όχι</value>
+  </data>
+  <data name="CompassNorth">
+    <value>Β</value>
+  </data>
+  <data name="CompassEast">
+    <value>Α</value>
+  </data>
+  <data name="CompassSouth">
+    <value>Ν</value>
+  </data>
+  <data name="CompassWest">
+    <value>Δ</value>
+  </data>
+  <data name="DesignFileType">
+    <value>Σχέδιο μαρίνας</value>
+  </data>
+  <data name="FileWriteRefused">
+    <value>Δεν δόθηκε άδεια εγγραφής στο αρχείο.</value>
+  </data>
+  <data name="LauncherRunning">
+    <value>Το {0} εκτελείται στη διεύθυνση {1}</value>
+  </data>
+  <data name="LauncherNoBrowserAsked">
+    <value>κανέναν περιηγητή (--no-browser)</value>
+  </data>
+  <data name="LauncherDefaultBrowser">
+    <value>τον προεπιλεγμένο περιηγητή</value>
+  </data>
+  <data name="LauncherOpenThisAddress" xml:space="preserve">
+    <value>Δεν ήταν δυνατό να ανοίξει περιηγητής. Ανοίξτε αυτή τη διεύθυνση σε έναν:
+{0}</value>
+  </data>
+  <data name="LauncherOpenedIn">
+    <value>Άνοιξε με: {0}. Για τερματισμό κλείστε το παράθυρο ή πατήστε Ctrl+C εδώ.</value>
+  </data>
+  <data name="LauncherNotOpened">
+    <value>Δεν άνοιξε περιηγητής: ανοίξτε τη διεύθυνση σε έναν περιηγητή. Η εφαρμογή σταματά λίγα δευτερόλεπτα αφού κλείσει το τελευταίο της παράθυρο ή με Ctrl+C εδώ.</value>
+  </data>
+  <data name="LauncherNeverConnected">
+    <value>Κανένα παράθυρο δεν συνδέθηκε μέσα σε ένα λεπτό· τερματισμός.</value>
+  </data>
+  <data name="LauncherWindowClosed">
+    <value>Το παράθυρο έκλεισε· τερματισμός.</value>
+  </data>
+  <data name="LauncherStopping">
+    <value>Τερματισμός.</value>
+  </data>
+</root>
