@@ -52,10 +52,15 @@ public class BerthLabelTests
     {
         var marina = CreateMarina();
         var version = marina.BuildRenderFrame().SceneVersion;
+        Assert.Equal(version, marina.BuildRenderFrame().SceneVersion); // nothing changed, nothing rebuilt
 
         marina.BerthLabelMode = BerthLabelMode.All;
 
-        Assert.Equal(version + 1, marina.BuildRenderFrame().SceneVersion);
+        // Higher, not one more: the numbers come from one counter for the whole process, which the tests running beside
+        // this one move too.
+        var rebuilt = marina.BuildRenderFrame().SceneVersion;
+        Assert.True(rebuilt > version, "the new label mode did not rebuild the scene");
+        Assert.Equal(rebuilt, marina.BuildRenderFrame().SceneVersion);
         Assert.Throws<ArgumentOutOfRangeException>(() => marina.BerthLabelMode = (BerthLabelMode)42);
     }
 
