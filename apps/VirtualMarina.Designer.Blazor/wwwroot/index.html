@@ -19,8 +19,14 @@
         <a class="dismiss">🗙</a>
     </div>
     <script>
-        // The few words shown before .NET is there to translate them, in the browser's language as the app itself is.
-        if (/^el\b/i.test(navigator.language)) {
+        // The desktop launcher opens the page with ?culture=<name>, the language of the computer; anywhere else, or with
+        // a name that is no language, the app follows the browser.
+        var culture = new URLSearchParams(location.search).get("culture");
+        try { culture = culture && Intl.getCanonicalLocales(culture)[0]; } catch { culture = null; }
+        culture = culture || (navigator.languages && navigator.languages[0]) || navigator.language;
+
+        // The few words shown before .NET is there to translate them.
+        if (/^el\b/i.test(culture)) {
             document.documentElement.lang = "el";
             document.getElementById("vm-loading").textContent = "Φόρτωση του VirtualMarina Designer (.NET WebAssembly)…";
             document.getElementById("vm-error").textContent = "Παρουσιάστηκε σφάλμα.";
@@ -28,6 +34,9 @@
         }
     </script>
     <script src="designer.js"></script>
-    <script src="_framework/blazor.webassembly.js"></script>
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script>
+        Blazor.start({ applicationCulture: culture });
+    </script>
 </body>
 </html>

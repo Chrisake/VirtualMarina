@@ -321,6 +321,12 @@ user's local application data (`%LOCALAPPDATA%\VirtualMarina\Designer\BrowserPro
 `~/.local/share/VirtualMarina/Designer/BrowserProfiles` on Linux, `~/Library/Application Support/...` on macOS),
 readable by that user alone. Snaps and Flatpaks cannot use it, so they open the window in the user's usual profile.
 
+**Language.** The window speaks the language the native designer would on the same computer
+([how it is chosen](15-localization.md#choosing-the-language)). A browser tells the page only its own language, which
+follows that of Windows and not the regional settings, so the launcher adds the language to the address
+(`&culture=el-GR`). The address works by hand as well: `?culture=el` on any copy of the Blazor edition opens it in Greek,
+and without it the page follows the browser.
+
 **When it stops.** The launcher stops when its window closes, however the window was opened. It opens the page with a
 random token in its address (`?launcher=<token>`); a page opened that way probes `/launcher/heartbeat`, keeps a
 Server-Sent Events stream open to `/launcher/events` for as long as it lives, and says goodbye on `/launcher/bye` when

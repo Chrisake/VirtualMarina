@@ -14,6 +14,9 @@ internal static class Strings
     /// <summary>Culture used for this assembly's text alone; null (the default) settles it as <see cref="ResourceText.DisplayCulture"/> says.</summary>
     internal static CultureInfo? Culture { get => Text.Culture; set => Text.Culture = value; }
 
+    /// <summary>The culture text is looked up in. The desktop launcher hands it to the page, where .NET sees only the browser's language.</summary>
+    internal static CultureInfo DisplayCulture => Text.DisplayCulture;
+
     /// <summary>The text of a resource by name, or the name itself when the resource is missing.</summary>
     internal static string Get(string name) => Text.Get(name);
 

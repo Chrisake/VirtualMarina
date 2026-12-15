@@ -15,6 +15,13 @@ public class GreekTextTests
     }
 
     [Fact]
+    public void TheCultureTheLauncherHandsToThePage_IsTheOneTextIsIn()
+    {
+        Assert.Equal("en-US", Strings.DisplayCulture.Name);
+        Assert.Equal("el-GR", TestCulture.InGreece(() => Strings.DisplayCulture.Name));
+    }
+
+    [Fact]
     public void CompassLetters_FollowTheLanguage_AndTheirHeadingsDoNot()
     {
         Assert.Equal("NESW", string.Concat(DesignerChoices.CompassHeadings.Select(choice => choice.Text)));

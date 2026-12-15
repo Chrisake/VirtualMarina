@@ -31,7 +31,7 @@ A culture without a translation falls back to the neutral English text, and a si
 
 `MarinaLocalization.Culture` is one setting for the whole process (it also sets `CultureInfo.DefaultThreadCurrentUICulture`), which suits a desktop application. A Blazor Server application serving users in different languages should leave it null and set `CultureInfo.CurrentCulture` and `CurrentUICulture` per request or circuit, as ASP.NET Core's request localization does.
 
-**Blazor WebAssembly.** Both cultures start as the browser's language, so the view and the Blazor Designer follow it with no code. To choose another, set `MarinaLocalization.Culture` in `Program.cs` before `RunAsync`: the runtime loads the satellite assemblies for the culture that is current when the app starts, so changing it later takes a reload of the page.
+**Blazor WebAssembly.** Both cultures start as the browser's language, so the view and the Blazor Designer follow it with no code. To choose another, set `MarinaLocalization.Culture` in `Program.cs` before `RunAsync`: the runtime loads the satellite assemblies for the culture that is current when the app starts, so changing it later takes a reload of the page. A browser does not reveal the regional format of Windows, so on an English Windows with Greek regional settings a page is in English unless Greek comes first in the browser's languages. The Blazor Designer also takes the language from its address (`?culture=el`), which is how its [desktop launcher](14-designer-app.md#the-desktop-launcher) gives it the computer's.
 
 ## Where the text lives
 

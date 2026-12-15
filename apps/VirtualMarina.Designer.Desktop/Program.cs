@@ -27,6 +27,10 @@ namespace VirtualMarina.Designer.Desktop;
 /// The page is opened with a random token in its address, which the launcher's own endpoints require; the page only
 /// looks for the launcher when it has one, so the same app served by any static host never tries.
 /// </para>
+/// <para>
+/// The address carries the language too. In a browser .NET knows only the browser's language, which follows that of
+/// Windows; the launcher also sees the regional settings, so the window speaks the language the native designer would.
+/// </para>
 /// </remarks>
 internal static class Program
 {
@@ -81,6 +85,7 @@ internal static class Program
 
         var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
         var url = $"{address}/?launcher={token}";
+        if (Strings.DisplayCulture.Name is { Length: > 0 } culture) url += $"&culture={Uri.EscapeDataString(culture)}";
         Console.WriteLine(Strings.Format(Strings.LauncherRunning, Strings.AppName, url));
 
         var window = noBrowser ? new BrowserWindow(Strings.LauncherNoBrowserAsked, null, Opened: false) : BrowserLauncher.Open(url);
