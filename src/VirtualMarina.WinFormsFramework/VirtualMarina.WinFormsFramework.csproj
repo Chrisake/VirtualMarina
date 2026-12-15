@@ -50,7 +50,7 @@
   </ItemGroup>
 
   <ItemGroup Label="VirtualMarina.WinForms">
-    <Compile Include="..\VirtualMarina.WinForms\**\*.cs" Exclude="..\VirtualMarina.WinForms\bin\**;..\VirtualMarina.WinForms\obj\**;..\VirtualMarina.WinForms\MarinaViewControl.cs" Link="WinForms\%(RecursiveDir)%(Filename)%(Extension)" Net48Rewrite="true" />
+    <Compile Include="..\VirtualMarina.WinForms\**\*.cs" Exclude="..\VirtualMarina.WinForms\bin\**;..\VirtualMarina.WinForms\obj\**;..\VirtualMarina.WinForms\MarinaViewControl.cs;..\VirtualMarina.WinForms\GlSurface.cs" Link="WinForms\%(RecursiveDir)%(Filename)%(Extension)" Net48Rewrite="true" />
     <EmbeddedResource Include="..\VirtualMarina.WinForms\Resources\Strings*.resx" Link="WinForms\Resources\%(Filename)%(Extension)" LogicalName="VirtualMarina.WinForms.Resources.%(Filename).resources" />
     <!-- The copy is kept as close to the original as it can be, so it goes through the same rewrite. -->
     <Compile Update="MarinaViewControl.cs" Net48Rewrite="true" />

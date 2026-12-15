@@ -42,6 +42,11 @@ public sealed class MarinaViewControl : UserControl
     /// <summary>How often a view with nothing to draw checks whether that is still so (a camera moved by code, say).</summary>
     private const int IdleIntervalMilliseconds = 100;
 
+    /// <summary>
+    /// How many frames in a row may be skipped because the context could not be made current before that counts as a failure.
+    /// </summary>
+    private const int MaxSkippedFrames = 20;
+
     private static readonly Color ViewBackColor = Color.FromArgb(194, 217, 235);
 
     private readonly System.Windows.Forms.Timer _frameTimer;
@@ -53,6 +58,7 @@ public sealed class MarinaViewControl : UserControl
     private OpenGlSceneRenderer? _renderer;
     private MarinaVisualizer _marina;
     private double _lastFrameSeconds;
+    private int _skippedFrames;
     private bool _renderFailed;
     private string? _renderFailure;
     private bool _animate = true;
@@ -400,6 +406,7 @@ public sealed class MarinaViewControl : UserControl
         if (IsInDesigner()) return;
         _renderFailed = false;
         _renderFailure = null;
+        _skippedFrames = 0;
         if (IsHandleCreated) RecreateGlControl();
         Invalidate();
     }
@@ -666,7 +673,7 @@ public sealed class MarinaViewControl : UserControl
     }
 
     /// <summary>True when a frame has to be drawn: something changed, something moves, or every frame is asked for.</summary>
-    private bool WantsFrame() => ContinuousRendering || _marina.NeedsRedraw || (_animate && _marina.IsAnimating);
+    private bool WantsFrame() => _skippedFrames > 0 || ContinuousRendering || _marina.NeedsRedraw || (_animate && _marina.IsAnimating);
 
     /// <summary>False while the view, or the window it is in, is hidden or minimized: nothing is drawn then.</summary>
     private bool IsOnScreen() =>
@@ -680,6 +687,27 @@ public sealed class MarinaViewControl : UserControl
         _frameTimer.Interval = _frameInterval;
     }
 
+    /// <summary>
+    /// Makes the surface's context current, or skips this frame when the driver refuses. Some drivers (Intel's, for one) now
+    /// and then refuse a perfectly good context ("The handle is invalid") and take it again a moment later, so the frame is
+    /// left for the timer to ask for again; only a context refused <see cref="MaxSkippedFrames"/> times in a row has failed.
+    /// </summary>
+    private bool TryMakeCurrent(GLControl gl)
+    {
+        try
+        {
+            gl.MakeCurrent();
+            _skippedFrames = 0;
+            return true;
+        }
+        catch (GraphicsContextException) when (_skippedFrames < MaxSkippedFrames)
+        {
+            _skippedFrames++;
+            _frameTimer.Interval = _frameInterval;
+            return false;
+        }
+    }
+
     private void OnGlPaint(object? sender, PaintEventArgs e)
     {
         var gl = _glControl;
@@ -687,7 +715,7 @@ public sealed class MarinaViewControl : UserControl
 
         try
         {
-            gl.MakeCurrent();
+            if (!TryMakeCurrent(gl)) return;
             if (_renderer is null)
             {
                 _renderer = new OpenGlSceneRenderer();

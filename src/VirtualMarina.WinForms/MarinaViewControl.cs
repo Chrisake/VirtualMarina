@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using OpenTK.GLControl;
 using OpenTK.Windowing.Common;
+using GLFWException = OpenTK.Windowing.GraphicsLibraryFramework.GLFWException;
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Design;
 using VirtualMarina.Core.Input;
@@ -42,6 +43,11 @@ public sealed class MarinaViewControl : UserControl
     /// <summary>How often a view with nothing to draw checks whether that is still so (a camera moved by code, say).</summary>
     private const int IdleIntervalMilliseconds = 100;
 
+    /// <summary>
+    /// How many frames in a row may be skipped because the context could not be made current before that counts as a failure.
+    /// </summary>
+    private const int MaxSkippedFrames = 20;
+
     private static readonly Color ViewBackColor = Color.FromArgb(194, 217, 235);
 
     private readonly System.Windows.Forms.Timer _frameTimer;
@@ -53,6 +59,7 @@ public sealed class MarinaViewControl : UserControl
     private OpenGlSceneRenderer? _renderer;
     private MarinaVisualizer _marina;
     private double _lastFrameSeconds;
+    private int _skippedFrames;
     private bool _renderFailed;
     private string? _renderFailure;
     private bool _animate = true;
@@ -396,6 +403,7 @@ public sealed class MarinaViewControl : UserControl
         if (IsInDesigner()) return;
         _renderFailed = false;
         _renderFailure = null;
+        _skippedFrames = 0;
         if (IsHandleCreated) RecreateGlControl();
         Invalidate();
     }
@@ -505,16 +513,18 @@ public sealed class MarinaViewControl : UserControl
         CreateGlControl();
     }
 
-    private GLControl NewGlControl(int samples)
+    private GlSurface NewGlControl(int samples)
     {
-        var gl = new GLControl(new GLControlSettings
+        // The GL context lives and dies with the surface's window, which is re-created whenever this control's is. The
+        // renderer's buffers and programs die with the old context, so it is let go then and rebuilt on the next paint.
+        var gl = new GlSurface(new GLControlSettings
         {
             API = ContextAPI.OpenGL,
             APIVersion = new Version(3, 3),
             Profile = ContextProfile.Core,
             Flags = ContextFlags.ForwardCompatible,
             NumberOfSamples = samples,
-        })
+        }, ReleaseRenderer)
         {
             Dock = DockStyle.Fill,
             TabStop = true,
@@ -536,10 +546,6 @@ public sealed class MarinaViewControl : UserControl
 
         // Letting go of the view entirely is the same as letting go of every key: nothing is held any more.
         gl.LostFocus += (_, _) => _marina.Input.ModifiersChanged(InputModifiers.None);
-
-        // The GL context lives and dies with the GL control's window, which is re-created whenever this control's is. The
-        // renderer's buffers and programs die with the old context, so it is let go here and rebuilt on the next paint.
-        gl.HandleDestroyed += (_, _) => ReleaseRenderer();
 
         ForwardMouseEvents(gl);
         return gl;
@@ -594,11 +600,21 @@ public sealed class MarinaViewControl : UserControl
         _renderer = null;
 
         // Without a live context there is nothing to free: the resources went with it.
-        if (_glControl is { IsHandleCreated: true, IsDisposed: false } gl)
+        if (_glControl is not { IsHandleCreated: true, IsDisposed: false } gl) return;
+
+        try
         {
             gl.MakeCurrent();
-            renderer.Dispose();
         }
+        catch (GLFWException)
+        {
+            // The window is already being torn down (closing the form destroys it from the top), and some drivers then
+            // refuse to make its context current. GLControl deletes that context straight after, and every buffer and
+            // program in it goes with it, so there is nothing left to free by hand, and nothing may be called without it.
+            return;
+        }
+
+        renderer.Dispose();
     }
 
     private void OnPopupChanged(object? sender, BerthPopupChangedEventArgs e) => Post(() =>
@@ -657,7 +673,7 @@ public sealed class MarinaViewControl : UserControl
     }
 
     /// <summary>True when a frame has to be drawn: something changed, something moves, or every frame is asked for.</summary>
-    private bool WantsFrame() => ContinuousRendering || _marina.NeedsRedraw || (_animate && _marina.IsAnimating);
+    private bool WantsFrame() => _skippedFrames > 0 || ContinuousRendering || _marina.NeedsRedraw || (_animate && _marina.IsAnimating);
 
     /// <summary>False while the view, or the window it is in, is hidden or minimized: nothing is drawn then.</summary>
     private bool IsOnScreen() =>
@@ -671,6 +687,27 @@ public sealed class MarinaViewControl : UserControl
         _frameTimer.Interval = _frameInterval;
     }
 
+    /// <summary>
+    /// Makes the surface's context current, or skips this frame when the driver refuses. Some drivers (Intel's, for one) now
+    /// and then refuse a perfectly good context ("The handle is invalid") and take it again a moment later, so the frame is
+    /// left for the timer to ask for again; only a context refused <see cref="MaxSkippedFrames"/> times in a row has failed.
+    /// </summary>
+    private bool TryMakeCurrent(GLControl gl)
+    {
+        try
+        {
+            gl.MakeCurrent();
+            _skippedFrames = 0;
+            return true;
+        }
+        catch (GLFWException) when (_skippedFrames < MaxSkippedFrames)
+        {
+            _skippedFrames++;
+            _frameTimer.Interval = _frameInterval;
+            return false;
+        }
+    }
+
     private void OnGlPaint(object? sender, PaintEventArgs e)
     {
         var gl = _glControl;
@@ -678,7 +715,7 @@ public sealed class MarinaViewControl : UserControl
 
         try
         {
-            gl.MakeCurrent();
+            if (!TryMakeCurrent(gl)) return;
             if (_renderer is null)
             {
                 _renderer = new OpenGlSceneRenderer();

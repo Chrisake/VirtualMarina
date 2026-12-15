@@ -54,7 +54,9 @@ view.Marina.InitializeLayout(layout);
 
 The OpenGL context is created as the surface joins the control, which is where a machine without a usable driver (a
 virtual machine, a remote desktop session) fails. The control catches that and tries again **without anti-aliasing**,
-since multisampling is what such drivers most often refuse. If that fails too, or a frame throws later, the control:
+since multisampling is what such drivers most often refuse. Later on, a driver that briefly refuses to make the context
+current costs a skipped frame, not an error. If starting fails without anti-aliasing too, if the context stays refused, or
+if drawing a frame throws, the control:
 
 1. stops drawing and releases the renderer;
 2. shows a placeholder describing the render area, with the error;
