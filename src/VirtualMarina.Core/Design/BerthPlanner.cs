@@ -44,7 +44,8 @@ internal sealed class BerthPlanner
     /// <summary>
     /// The berths a row between two distances along a pier would add: one every width + gap meters, lined up with the
     /// existing berths on that side unless the settings say otherwise, skipping the places already taken. They have no
-    /// finger piers of their own, and no dividers come with them.
+    /// finger piers of their own, and no dividers come with them. They come, and are numbered, in the direction the row is
+    /// drawn: from <paramref name="fromAlong"/> toward <paramref name="toAlong"/>, whichever way along the pier that is.
     /// </summary>
     /// <param name="pier">The pier.</param>
     /// <param name="side">Its side.</param>
@@ -77,14 +78,22 @@ internal sealed class BerthPlanner
             last = MathF.Max(hi, first + pitch);
         }
 
-        var names = preview ? null : new BerthNames(settings.Naming, _marina.GetBerths().Select(s => s.Id));
-        var berths = new List<Berth>();
-        for (var offset = first; offset < last - 1e-3f && berths.Count < MaxRow; offset += pitch)
+        var offsets = new List<float>();
+        for (var offset = first; offset < last - 1e-3f && offsets.Count < MaxRow; offset += pitch)
         {
             var center = offset + width * 0.5f;
             if (center < -1e-3f || center > pier.Length + 1e-3f) continue;
             if (occupied.Overlaps(offset, offset + width)) continue;
+            offsets.Add(offset);
+        }
 
+        // Drawn toward the pier's start: the places are the same, but the first number goes where the drawing began.
+        if (toAlong < fromAlong) offsets.Reverse();
+
+        var names = preview ? null : new BerthNames(settings.Naming, _marina.GetBerths().Select(s => s.Id));
+        var berths = new List<Berth>(offsets.Count);
+        foreach (var offset in offsets)
+        {
             var id = names?.Next(number => settings.Naming.Format(pier, side, number)) ?? "~preview";
             berths.Add(BerthGenerator.AtPier(pier, id, side, offset, width, settings.Length) with
             {

@@ -157,7 +157,8 @@ public sealed partial class MarinaDesigner
     /// pier, covering the stretch between two distances from the pier's start (equal distances add one berth), <see cref="BerthGap"/>
     /// apart. With <see cref="AlignBerthsToExisting"/> the row lines up with existing berths on that side; otherwise it starts exactly at
     /// <paramref name="fromAlong"/>. Places already taken are skipped, and <see cref="BerthServices"/> switches the pier's pedestals on.
-    /// Returns the berths added (empty when none fit or a handler cancels).
+    /// The berths are numbered from <paramref name="fromAlong"/> toward <paramref name="toAlong"/>, so a row drawn toward the pier's
+    /// start counts up that way. Returns the berths added, in that order (empty when none fit or a handler cancels).
     /// </summary>
     /// <remarks>
     /// The berths have nothing between them — no finger piers of their own and no dividers — so neighbours start out

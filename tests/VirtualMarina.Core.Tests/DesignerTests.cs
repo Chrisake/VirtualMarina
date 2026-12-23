@@ -445,6 +445,22 @@ public class DesignerTests
     }
 
     [Fact]
+    public void AddBerths_ClickedTowardThePiersStart_NumbersFromTheFirstClick()
+    {
+        var marina = CreateDesigner(DesignTool.AddBerths);
+        marina.AddPier(new Pier("A", "A", new Vector2(0, -25), 0f, 50f, 2f));
+        marina.Designer.BerthWidth = 5f;
+        marina.Designer.BerthLength = 10f;
+
+        Click(marina, new Vector2(-8, -25 + 24));
+        Click(marina, new Vector2(-8, -25 + 11));
+
+        var row = marina.GetBerthsByPier("A");
+        Assert.Equal(new[] { "A-R01", "A-R02", "A-R03" }, row.Select(b => b.Id));
+        Assert.True(row[0].Center.Y > row[1].Center.Y && row[1].Center.Y > row[2].Center.Y);
+    }
+
+    [Fact]
     public void AddBerths_PutsNothingBetweenTheBerths_SoNeighboursAreConnected()
     {
         var marina = CreateDesigner(DesignTool.AddBerths);

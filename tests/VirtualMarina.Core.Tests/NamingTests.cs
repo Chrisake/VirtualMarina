@@ -63,6 +63,27 @@ public class NamingTests
         Assert.Equal(new[] { "107", "109" }, more.Select(b => b.Id));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Designer_NumbersARow_InTheDirectionItIsDrawn(bool align)
+    {
+        var marina = WithPier(out var designer);
+        designer.AlignBerthsToExisting = align;
+        var pier = marina.GetPier("A")!;
+        float Along(Berth berth) => MathF.Round(Vector2.Dot(berth.Center - pier.Start, pier.Direction), 2);
+
+        // Toward the pier's start: the first number is at the far end, where the row was begun.
+        var back = designer.CreateBerths("A", PierSide.Left, 15f, 0f);
+        Assert.Equal(new[] { "A-L01", "A-L02", "A-L03" }, back.Select(b => b.Id));
+        Assert.Equal(new[] { 12.5f, 7.5f, 2.5f }, back.Select(Along));
+
+        // Away from it: the same places, counted the other way.
+        var forth = designer.CreateBerths("A", PierSide.Right, 0f, 15f);
+        Assert.Equal(new[] { "A-R01", "A-R02", "A-R03" }, forth.Select(b => b.Id));
+        Assert.Equal(new[] { 2.5f, 7.5f, 12.5f }, forth.Select(Along));
+    }
+
     [Fact]
     public void Designer_NamesLandBerths_ByTheLandPattern()
     {
