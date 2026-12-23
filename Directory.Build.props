@@ -41,7 +41,7 @@
         analysis"). 8.0-all turns on the whole catalogue rather than the small default set; the
         rules that do not apply to a 3D visualisation library are switched off by name in
         .editorconfig, where each one carries its reason. The level is pinned to the .NET 8
-        catalogue rather than "latest": global.json lets the build roll forward to any 8.0.x SDK,
+        catalogue rather than "latest": global.json lets the build roll forward to a newer SDK,
         and with warnings as errors a rule a newer SDK band adds must not fail a build whose code
         did not change. Raising it is a deliberate change, made together with the fixes it asks for.
       * SonarAnalyzer.CSharp (the Sxxxx rules). The same analyzer SonarQube Cloud runs server-side,

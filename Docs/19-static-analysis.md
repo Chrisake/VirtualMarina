@@ -24,7 +24,7 @@ Each rule number links to its explanation: `CA` rules at [learn.microsoft.com](h
 
 ## Which rules are on
 
-The .NET analyzers run at `8.0-all`, the whole catalogue, rather than the small default set. The level is pinned to the .NET 8 catalogue rather than `latest`: `global.json` lets the build roll forward to any 8.0.x SDK, and with every finding an error, a rule added by a newer SDK band would otherwise fail a build whose code had not changed. Raising the level is a deliberate change, made together with the fixes it asks for. The default set finds nothing here — the code was already clean against it — so every interesting rule is in the part that is off by default.
+The .NET analyzers run at `8.0-all`, the whole catalogue, rather than the small default set. The level is pinned to the .NET 8 catalogue rather than `latest`: `global.json` lets the build roll forward to a newer SDK (CI stays on 8.0), and with every finding an error, a rule added by a newer SDK band would otherwise fail a build whose code had not changed. Raising the level is a deliberate change, made together with the fixes it asks for. The default set finds nothing here — the code was already clean against it — so every interesting rule is in the part that is off by default.
 
 The whole catalogue also contains rules that are about a different kind of program than this one. Those are switched off **by name** in `.editorconfig`, each with its reason next to it. The four that mattered:
 

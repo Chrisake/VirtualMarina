@@ -40,6 +40,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      # global.json rolls forward to any newer SDK, for machines without the 8.0 one, and the runner images carry
+      # newer ones. Here the build stays on 8.0, so a new SDK's analyzer rules cannot fail code that did not change.
+      - name: Keep the build on the .NET 8 SDK
+        run: dotnet new globaljson --sdk-version 8.0.100 --roll-forward latestFeature --force
+
       - name: Cache NuGet packages
         uses: actions/cache@v6
         with:

@@ -68,12 +68,15 @@ jobs:
           # single commit a shallow clone would give it. MinVer needs the tags as well.
           fetch-depth: 0
 
-      # global.json pins the build to the .NET 8 SDK band (rollForward latestFeature); this installs the newest
-      # 8.0 SDK, which is the one global.json then selects.
       - name: Set up the .NET SDK
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
+
+      # global.json rolls forward to any newer SDK, for machines without the 8.0 one, and the runner images carry
+      # newer ones. Here the build stays on 8.0, so a new SDK's analyzer rules cannot fail code that did not change.
+      - name: Keep the build on the .NET 8 SDK
+        run: dotnet new globaljson --sdk-version 8.0.100 --roll-forward latestFeature --force
 
       - name: Set up the JDK the scanner runs on
         uses: actions/setup-java@v6

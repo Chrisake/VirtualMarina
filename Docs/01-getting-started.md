@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- **.NET SDK:** a .NET 8 SDK. `global.json` rolls forward within 8.0 only (`latestFeature`), so a newer SDK on the machine does not bring new analyser rules into a warnings-as-errors build.
+- **.NET SDK:** a .NET 8 SDK or newer. `global.json` rolls forward to the newest one installed (`latestMajor`); a newer SDK can bring analyser rules of its own into this warnings-as-errors build, so CI stays on 8.0.
 - **Desktop:** a GPU and driver supporting OpenGL 3.3 core profile.
 - **Browser:** a browser with WebGL 2. The Blazor component requires **Blazor WebAssembly**, because it uses synchronous JS interop.
 

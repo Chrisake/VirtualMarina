@@ -46,12 +46,15 @@ jobs:
           # MinVer versions the build from the most recent tag, so it needs the history and the tags.
           fetch-depth: 0
 
-      # global.json pins the 8.0 SDK band (rollForward latestFeature); this installs the newest 8.0 SDK, which
-      # is the one it then selects rather than a newer SDK preinstalled on the runner image.
       - name: Set up the .NET SDK
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
+
+      # global.json rolls forward to any newer SDK, for machines without the 8.0 one, and the runner images carry
+      # newer ones. Here the build stays on 8.0, so a new SDK's analyzer rules cannot fail code that did not change.
+      - name: Keep the build on the .NET 8 SDK
+        run: dotnet new globaljson --sdk-version 8.0.100 --roll-forward latestFeature --force
 
       - name: Cache NuGet packages
         uses: actions/cache@v6

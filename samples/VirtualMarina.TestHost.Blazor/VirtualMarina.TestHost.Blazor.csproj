@@ -17,7 +17,7 @@
       this in-browser sample is not.
 
       S3881 "dispose pattern": Razor generates its components as unsealed classes, and theirs only drop event
-      subscriptions and timers, with nothing unmanaged for a finalizer to free. Newer .NET 8 SDKs report it on the
+      subscriptions and timers, with nothing unmanaged for a finalizer to free. SDKs newer than 8 report it on the
       generated class, as CI saw.
     -->
     <NoWarn>$(NoWarn);CA5394;S5693;S3881</NoWarn>
