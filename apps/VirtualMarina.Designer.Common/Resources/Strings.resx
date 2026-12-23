@@ -93,6 +93,9 @@
   <data name="MenuOpen">
     <value>&amp;Open…</value>
   </data>
+  <data name="MenuOpenRecent">
+    <value>Open &amp;Recent</value>
+  </data>
   <data name="MenuSave">
     <value>&amp;Save</value>
   </data>
@@ -1497,6 +1500,12 @@ With the Move tool
   </data>
   <data name="FileWriteRefused">
     <value>Permission to write the file was refused.</value>
+  </data>
+  <data name="FileReadRefused">
+    <value>Permission to read the file was refused.</value>
+  </data>
+  <data name="FileMissing">
+    <value>The file is no longer there.</value>
   </data>
   <data name="LauncherRunning">
     <value>{0} is running at {1}</value>

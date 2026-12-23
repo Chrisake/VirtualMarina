@@ -90,6 +90,9 @@
   <data name="MenuOpen">
     <value>Άν&amp;οιγμα…</value>
   </data>
+  <data name="MenuOpenRecent">
+    <value>&amp;Πρόσφατα</value>
+  </data>
   <data name="MenuSave">
     <value>Απο&amp;θήκευση</value>
   </data>
@@ -1395,6 +1398,12 @@
   </data>
   <data name="FileWriteRefused">
     <value>Δεν δόθηκε άδεια εγγραφής στο αρχείο.</value>
+  </data>
+  <data name="FileReadRefused">
+    <value>Δεν δόθηκε άδεια ανάγνωσης του αρχείου.</value>
+  </data>
+  <data name="FileMissing">
+    <value>Το αρχείο δεν υπάρχει πια εκεί.</value>
   </data>
   <data name="LauncherRunning">
     <value>Το {0} εκτελείται στη διεύθυνση {1}</value>

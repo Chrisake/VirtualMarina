@@ -128,7 +128,30 @@ public sealed class BlazorDialogs(IJSRuntime js) : IDesignerDialogs, IDisposable
         return saved is null ? null : new DesignerSavedFile(saved.Name, saved.Key);
     }
 
+    public IReadOnlyList<RecentDesign> RecentDesigns { get; private set; } = [];
+
+    /// <summary>Reads the recent designs the browser kept from earlier visits.</summary>
+    public async Task LoadRecentDesignsAsync() => ShowRecent(await js.InvokeAsync<RecentDesignFile[]>("vmDesigner.recentDesigns"));
+
+    public async Task RememberDesignAsync(string location) =>
+        ShowRecent(await js.InvokeAsync<RecentDesignFile[]>("vmDesigner.rememberDesign", location));
+
+    public async Task<DesignerOpenedFile> OpenRecentDesignAsync(RecentDesign recent)
+    {
+        ArgumentNullException.ThrowIfNull(recent);
+        var read = await js.InvokeAsync<ReadDesignFile>("vmDesigner.readRecentDesign", recent.Location, Strings.FileReadRefused, Strings.FileMissing);
+
+        // Permission refused, or the file is gone: the session tells the user when it goes to read it.
+        return new DesignerOpenedFile(recent.Name, recent.Location, () => MarinaDocument.Parse(read.Text ?? throw new IOException(read.Error)));
+    }
+
     public void Dispose() => _modal.Dispose();
+
+    private void ShowRecent(RecentDesignFile[] files)
+    {
+        RecentDesigns = files.Select(file => new RecentDesign(file.Name, file.Key)).ToList();
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
 
     /// <summary>Shows a question on the modal and waits for its answer. Questions asked meanwhile wait their turn.</summary>
     private async Task<(ModalButton Button, IReadOnlyList<string> Values)> AskAsync(
@@ -157,6 +180,16 @@ public sealed record PickedDesignFile(
     [property: JsonPropertyName("name")] string Name,
     [property: JsonPropertyName("key")] string? Key,
     [property: JsonPropertyName("text")] string Text);
+
+/// <summary>A recent design the script kept: its name, and a key to its file handle.</summary>
+public sealed record RecentDesignFile(
+    [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("key")] string Key);
+
+/// <summary>What the script read of a recent design: its text, or why there is none.</summary>
+public sealed record ReadDesignFile(
+    [property: JsonPropertyName("text")] string? Text,
+    [property: JsonPropertyName("error")] string? Error);
 
 /// <summary>Where the script wrote a design: its name, and a key to its file handle (null for a download).</summary>
 public sealed record SavedDesignFile(

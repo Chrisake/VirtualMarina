@@ -106,4 +106,15 @@ public interface IDesignerDialogs
     /// </summary>
     /// <param name="request">What to write, and where.</param>
     Task<DesignerSavedFile?> SaveDesignAsync(DesignerSaveRequest request);
+
+    /// <summary>The designs opened or saved lately, newest first; empty where they cannot be opened again.</summary>
+    IReadOnlyList<RecentDesign> RecentDesigns { get; }
+
+    /// <summary>Gets a recent design ready to open. Whatever keeps it from being read is thrown by its <see cref="DesignerOpenedFile.Read"/>.</summary>
+    /// <param name="recent">One of <see cref="RecentDesigns"/>.</param>
+    Task<DesignerOpenedFile> OpenRecentDesignAsync(RecentDesign recent);
+
+    /// <summary>Told of every design opened or saved, to put it at the top of <see cref="RecentDesigns"/>. Does not throw.</summary>
+    /// <param name="location">Where the design is.</param>
+    Task RememberDesignAsync(string location);
 }

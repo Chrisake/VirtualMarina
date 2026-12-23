@@ -71,6 +71,27 @@ internal sealed class FakeDialogs : IDesignerDialogs
         return Task.FromResult(Saves.Count > 0 ? Saves.Dequeue()(request) : null);
     }
 
+    public IReadOnlyList<RecentDesign> RecentDesigns { get; set; } = [];
+
+    public List<RecentDesign> RecentOpened { get; } = [];
+
+    public List<string> Remembered { get; } = [];
+
+    /// <summary>What reading a recent design gives, or throws.</summary>
+    public Func<RecentDesign, MarinaDocument> ReadRecent { get; set; } = _ => new MarinaDocument { Name = "Recent" };
+
+    public Task<DesignerOpenedFile> OpenRecentDesignAsync(RecentDesign recent)
+    {
+        RecentOpened.Add(recent);
+        return Task.FromResult(new DesignerOpenedFile(recent.Name, recent.Location, () => ReadRecent(recent)));
+    }
+
+    public Task RememberDesignAsync(string location)
+    {
+        Remembered.Add(location);
+        return Task.CompletedTask;
+    }
+
     /// <summary>A save that succeeds, writing the JSON nowhere but keeping it for the test to read.</summary>
     public static Func<DesignerSaveRequest, DesignerSavedFile?> SavesAs(string name, string? location, List<string>? written = null) =>
         request =>

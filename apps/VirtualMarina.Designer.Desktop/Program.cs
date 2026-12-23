@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Hosting.Server;
@@ -51,6 +52,14 @@ internal static class Program
 
     private const string NoBrowserSwitch = "--no-browser";
 
+    /// <summary>
+    /// The ports tried first, in order. A browser keeps what it remembers of a page, such as the folder its file
+    /// pickers were last in, by the page's address, port included; the same port every time is what lets the next run
+    /// start in that folder. More than one, so a second window has a lasting address too. They are below the ranges
+    /// Windows, macOS and Linux hand out by themselves.
+    /// </summary>
+    private static readonly int[] PreferredPorts = [27431, 27432, 27433, 27434];
+
     private static async Task<int> Main(string[] args)
     {
         var noBrowser = args.Contains(NoBrowserSwitch, StringComparer.OrdinalIgnoreCase);
@@ -70,7 +79,7 @@ internal static class Program
         // wwwroot from any working directory.
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = hostArgs, ContentRootPath = AppContext.BaseDirectory });
         builder.Logging.ClearProviders();     // a launcher, not a server: keep the console quiet
-        builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, 0));   // any free loopback port
+        builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, ChoosePort()));
         builder.WebHost.UseStaticWebAssets();  // a build (not a publish) serves the client's files from where they were built
 
         var liveness = new LauncherLiveness();
@@ -79,8 +88,11 @@ internal static class Program
         var app = builder.Build();
         MapLauncherEndpoints(app, liveness, token);
         app.UseBlazorFrameworkFiles();
-        app.UseStaticFiles();
-        app.MapFallbackToFile("index.html");
+
+        // The address outlives an update of the app, so the browser has to ask whether its copy of a file is still good.
+        var files = new StaticFileOptions { OnPrepareResponse = context => context.Context.Response.Headers.CacheControl = "no-cache" };
+        app.UseStaticFiles(files);
+        app.MapFallbackToFile("index.html", files);
         await app.StartAsync();
 
         var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
@@ -101,6 +113,26 @@ internal static class Program
         {
             window.Process?.Dispose();
             if (encoding is not null) Console.OutputEncoding = encoding;
+        }
+
+        return 0;
+    }
+
+    /// <summary>The first preferred port that is free, or 0 (any free port) when none is.</summary>
+    private static int ChoosePort()
+    {
+        foreach (var port in PreferredPorts)
+        {
+            try
+            {
+                using var probe = new TcpListener(IPAddress.Loopback, port);
+                probe.Start();
+                return port;
+            }
+            catch (SocketException)
+            {
+                // Taken, or reserved by the system.
+            }
         }
 
         return 0;

@@ -193,6 +193,19 @@ public sealed class DesignerSession : IDisposable
         return file is not null && await OpenFileAsync(file);
     }
 
+    /// <summary>The designs opened or saved lately, newest first.</summary>
+    public IReadOnlyList<RecentDesign> RecentDesigns => _dialogs.RecentDesigns;
+
+    /// <summary>Asks about unsaved changes, then opens a design from <see cref="RecentDesigns"/>.</summary>
+    /// <param name="recent">The design.</param>
+    /// <returns>True when it was opened.</returns>
+    public async Task<bool> OpenRecentAsync(RecentDesign recent)
+    {
+        ArgumentNullException.ThrowIfNull(recent);
+        using var busy = Busy();
+        return await ConfirmDiscardChangesCoreAsync() && await OpenFileAsync(await _dialogs.OpenRecentDesignAsync(recent));
+    }
+
     /// <summary>Opens a design file already picked, without asking about unsaved changes.</summary>
     /// <param name="file">The file.</param>
     /// <returns>True when it opened; false when it could not be read (the user has been told why).</returns>
@@ -218,6 +231,7 @@ public sealed class DesignerSession : IDisposable
         DocumentReplaced?.Invoke(this, EventArgs.Empty);
         Log.Add(Strings.Format(Strings.LogOpened, file.Name, document.Layout.Berths.Count, document.Layout.Piers.Count) +
             (document.IsFromNewerVersion ? Strings.Format(Strings.LogOpenedNewerVersion, document.Version) : string.Empty));
+        if (file.Location is { } location) await _dialogs.RememberDesignAsync(location);
         return true;
     }
 
@@ -418,6 +432,7 @@ public sealed class DesignerSession : IDisposable
         if (saved is null) return false;
         SetFile(saved.Name, saved.Location, document, dirty: false);
         Log.Add(Strings.Format(Strings.LogSaved, saved.Name, document.Layout.Berths.Count));
+        if (saved.Location is { } location) await _dialogs.RememberDesignAsync(location);
         return true;
     }
 

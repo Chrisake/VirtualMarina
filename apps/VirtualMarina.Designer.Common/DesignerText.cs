@@ -181,6 +181,16 @@ public static class DesignerText
         return cleaned.Length == 0 ? Strings.DefaultFileName : cleaned;
     }
 
+    /// <summary>What the Open Recent menu calls a design: its name, and the end of its folder where that is known.</summary>
+    /// <param name="recent">The design.</param>
+    public static string RecentDesign(RecentDesign recent)
+    {
+        ArgumentNullException.ThrowIfNull(recent);
+        const int longest = 50;
+        if (recent.Folder is not { Length: > 0 } folder) return recent.Name;
+        return $"{recent.Name} — {(folder.Length <= longest ? folder : "…" + folder[^longest..])}";
+    }
+
     /// <summary>A menu label without its <c>&amp;</c> accelerator; <c>&amp;&amp;</c> stays a literal ampersand.</summary>
     /// <param name="label">The label.</param>
     public static string StripMnemonic(string label)

@@ -400,7 +400,7 @@
     }
 
     function menuEntries(menubar) {
-        return Array.from(menubar.querySelectorAll(".vm-menu__drop > .vm-menu__entry:not(:disabled)"));
+        return Array.from(menubar.querySelectorAll(".vm-menu__drop .vm-menu__entry:not(:disabled)"));
     }
 
     // Opens (or moves to) a menu, then puts the focus on its first entry once Blazor has drawn it.
@@ -518,6 +518,42 @@
         handles.set(key, handle);
         return key;
     }
+
+    // The designs opened or saved lately, newest first, as { key, name, handle }. IndexedDB is the one store that takes
+    // file handles; the browser asks again for permission to use one from an earlier visit.
+    const RECENT_MAX = 10;
+    const RECENT_STORE = "files";
+    const RECENT_KEY = "recent";
+
+    function settled(request) {
+        return new Promise((resolve, reject) => {
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function withRecentStore(mode, action) {
+        const opening = indexedDB.open("vmDesigner", 1);
+        opening.onupgradeneeded = () => opening.result.createObjectStore(RECENT_STORE);
+        const db = await settled(opening);
+        try {
+            return await settled(action(db.transaction(RECENT_STORE, mode).objectStore(RECENT_STORE)));
+        } finally {
+            db.close();
+        }
+    }
+
+    // What this page knows of has to do when the browser keeps nothing (private browsing, storage blocked).
+    let recent = [];
+    async function loadRecent() {
+        try {
+            recent = (await withRecentStore("readonly", (store) => store.get(RECENT_KEY))) || recent;
+        } catch { /* see above */ }
+        for (const entry of recent) handles.set(entry.key, entry.handle);
+        return recent;
+    }
+
+    const recentList = () => recent.map(({ key, name }) => ({ key, name }));
 
     function isAbort(error) {
         return !!error && (error.name === "AbortError" || (error.name === "NotAllowedError" && /abort/i.test(error.message || "")));
@@ -765,6 +801,49 @@
             await writable.write(text);
             await writable.close();
             return { name: handle.name, key };
+        },
+
+        /** The designs opened or saved lately, newest first, as { name, key }. */
+        async recentDesigns() {
+            await loadRecent();
+            return recentList();
+        },
+
+        /** Puts the file a key names at the top of the recent designs, and returns them. */
+        async rememberDesign(key) {
+            const handle = handles.get(key);
+            await loadRecent();
+            if (!handle) return recentList();
+
+            const others = [];
+            for (const entry of recent) {
+                if (!(await handle.isSameEntry(entry.handle))) others.push(entry);
+            }
+            // A key of its own: the h1, h2… of keep() start again with every page.
+            const id = `r${Array.from(crypto.getRandomValues(new Uint32Array(3)), (n) => n.toString(36)).join("")}`;
+            handles.set(id, handle);
+            recent = [{ key: id, name: handle.name, handle }, ...others].slice(0, RECENT_MAX);
+            try {
+                await withRecentStore("readwrite", (store) => store.put(recent, RECENT_KEY));
+            } catch { /* kept for as long as the page lives */ }
+            return recentList();
+        },
+
+        /**
+         * Reads a recent design. Returns { text, error }, one of them null; refused and missing are the messages when
+         * reading it is not allowed and when the file is no longer there.
+         */
+        async readRecentDesign(key, refused, missing) {
+            try {
+                const handle = handles.get(key);
+                if (typeof handle.requestPermission === "function" &&
+                    (await handle.requestPermission({ mode: "read" })) !== "granted") {
+                    return { text: null, error: refused };
+                }
+                return { text: await (await handle.getFile()).text(), error: null };
+            } catch (error) {
+                return { text: null, error: error?.name === "NotFoundError" ? missing : error?.message || String(error) };
+            }
         },
 
         fontFamilies() {

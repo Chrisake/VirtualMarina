@@ -110,6 +110,19 @@ html, body {
     z-index: 40;
 }
 
+.vm-menu__group { position: relative; }
+.vm-menu__sub {
+    position: absolute;
+    top: -5px;
+    left: 100%;
+    min-width: 220px;
+    max-width: 60vw;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(20, 35, 55, .16);
+    padding: 4px;
+}
+
 .vm-menu__entry {
     display: flex;
     align-items: baseline;

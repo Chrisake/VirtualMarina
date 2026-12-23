@@ -8,7 +8,9 @@ namespace VirtualMarina.Designer;
 /// the main window. Every answer is ready by the time the method returns.
 /// </summary>
 /// <param name="owner">The window the dialogs belong to.</param>
-internal sealed class WinFormsDialogs(IWin32Window owner) : IDesignerDialogs
+/// <param name="lastFolder">Where the file dialogs start, and what is told of every design read or written.</param>
+/// <param name="recentFiles">The designs read or written lately.</param>
+internal sealed class WinFormsDialogs(IWin32Window owner, LastFolder lastFolder, RecentFiles recentFiles) : IDesignerDialogs
 {
     public Task<SaveChangesChoice> AskToSaveChangesAsync(string message)
     {
@@ -38,7 +40,12 @@ internal sealed class WinFormsDialogs(IWin32Window owner) : IDesignerDialogs
 
     public Task<DesignerOpenedFile?> PickDesignAsync()
     {
-        using var dialog = new OpenFileDialog { Filter = MarinaDocument.LocalizedFileDialogFilter, Title = Strings.OpenDesignTitle };
+        using var dialog = new OpenFileDialog
+        {
+            Filter = MarinaDocument.LocalizedFileDialogFilter,
+            Title = Strings.OpenDesignTitle,
+            InitialDirectory = lastFolder.Current ?? string.Empty,
+        };
         if (dialog.ShowDialog(owner) != DialogResult.OK) return Task.FromResult<DesignerOpenedFile?>(null);
 
         var path = dialog.FileName;
@@ -60,6 +67,7 @@ internal sealed class WinFormsDialogs(IWin32Window owner) : IDesignerDialogs
                 Title = Strings.SaveDesignTitle,
                 FileName = request.SuggestedName,
                 AddExtension = true,
+                InitialDirectory = lastFolder.Current ?? string.Empty,
             };
             if (dialog.ShowDialog(owner) != DialogResult.OK) return Task.FromResult<DesignerSavedFile?>(null);
             path = dialog.FileName;
@@ -67,5 +75,17 @@ internal sealed class WinFormsDialogs(IWin32Window owner) : IDesignerDialogs
 
         request.Document.Save(path);
         return Task.FromResult<DesignerSavedFile?>(new DesignerSavedFile(Path.GetFileName(path), path));
+    }
+
+    public IReadOnlyList<RecentDesign> RecentDesigns => recentFiles.Items;
+
+    public Task<DesignerOpenedFile> OpenRecentDesignAsync(RecentDesign recent) =>
+        Task.FromResult(new DesignerOpenedFile(recent.Name, recent.Location, () => MarinaDocument.Load(recent.Location)));
+
+    public Task RememberDesignAsync(string location)
+    {
+        lastFolder.Remember(location);
+        recentFiles.Add(location);
+        return Task.CompletedTask;
     }
 }

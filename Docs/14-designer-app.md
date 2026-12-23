@@ -189,7 +189,14 @@ in the log. The title shows the file name and marks unsaved changes with `*`; cl
 **File ▸ New** starts an empty marina but keeps the tool settings, which are the user's rather than the design's.
 
 On the desktop, Save replaces the file only once the new one is completely written, so a failed save never leaves a
-half-written design behind. How the browser edition saves is described [below](#opening-and-saving-in-a-browser).
+half-written design behind. The file dialogs start in the folder a design or reference image was last read from or
+written to, also the next time the designer runs; it is kept in
+`%LOCALAPPDATA%\VirtualMarina\Designer\last-folder.txt`. How the browser edition saves is described
+[below](#opening-and-saving-in-a-browser).
+
+**File ▸ Open Recent** lists the ten designs last opened or saved, newest first, and is remembered between runs (in
+`recent-files.txt` beside the last folder). Choosing one asks about unsaved changes first, just as Open does. A file that
+is no longer there is reported and leaves the design on screen as it was.
 
 The host application loads that one file:
 
@@ -205,7 +212,7 @@ has **Open design…** and **Save design…** buttons on its Designer tab as a w
 
 | Menu | What it holds |
 |---|---|
-| **File** | New, Open…, Save, Save As…, Reference Image…, Exit (desktop only) |
+| **File** | New, Open…, Open Recent, Save, Save As…, Reference Image…, Exit (desktop only) |
 | **Edit** | Undo, Redo, Cancel Drawing, Move Berths or Pier, Rename, Properties… (of the selected berth, pier or land area, or the marina's name) |
 | **View** | Top View (north up), Fit Marina, Fit Image, Activity Log |
 | **Marina** | Appearance (the Look panel), Cameras, Berth Labels |
@@ -295,8 +302,13 @@ A page cannot write to the disk on its own, so the browser edition uses what the
 
 - **Chromium browsers — Chrome, Edge and the like** (the File System Access API): Open and Save As show the system's file pickers, and **Save
   writes back to the same file**, as on the desktop. The browser may ask once for permission to write to it. The file
-  handle lasts as long as the page, so after a reload the first Save asks where again.
-- **Other browsers**: Open uses an ordinary file upload, and Save downloads the design as a file — every time, since
+  handle lasts as long as the page, so after a reload the first Save asks where again. The
+  browser itself remembers the folder last used and starts the next picker there, for as long as the app is served from
+  the same address.
+  **Open Recent** keeps the file handles in the browser's own storage (IndexedDB), so it too belongs to the address the app
+  is served from; the browser may ask for permission before reading a file from an earlier visit. It shows names only,
+  since a browser does not tell a page which folder a file is in.
+- **Other browsers**: Open Recent is empty. Open uses an ordinary file upload, and Save downloads the design as a file — every time, since
   there is no file to write back to. A download cannot tell whether it was kept, so it counts as saved.
 
 Closing or reloading the tab with unsaved changes asks first, as the browser's own "Leave site?" question. The
@@ -318,7 +330,7 @@ written. There is no File ▸ Exit: close the tab or window.
 ## The desktop launcher
 
 `apps/VirtualMarina.Designer.Desktop` runs the browser edition as a windowed app on Windows, macOS and Linux. It
-serves the WebAssembly build on a free loopback port and opens it in a Chromium-family browser in application mode (a
+serves the WebAssembly build on a loopback port and opens it in a Chromium-family browser in application mode (a
 window with no tabs or address bar). It is not a native wrapper: the page is the ordinary app in the ordinary browser
 engine, so WebGL behaves exactly as in a tab.
 
@@ -358,6 +370,9 @@ A browser the launcher can start as a process of its own gets a profile of its o
 user's local application data (`%LOCALAPPDATA%\VirtualMarina\Designer\BrowserProfiles` on Windows,
 `~/.local/share/VirtualMarina/Designer/BrowserProfiles` on Linux, `~/Library/Application Support/...` on macOS),
 readable by that user alone. Snaps and Flatpaks cannot use it, so they open the window in the user's usual profile.
+
+**The port.** The launcher takes the first free port of 27431–27434, and any free one when all are taken. Browsers keep
+what they remember by address, port included, so a steady port is what makes Open start in the folder used last time.
 
 **Language.** The window speaks the language the native designer would on the same computer
 ([how it is chosen](15-localization.md#choosing-the-language)). A browser tells the page only its own language, which

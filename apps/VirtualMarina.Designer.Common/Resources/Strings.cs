@@ -54,6 +54,9 @@ internal static class Strings
     /// <summary>"&amp;Open…"</summary>
     internal static string MenuOpen => Get("MenuOpen");
 
+    /// <summary>"Open &amp;Recent"</summary>
+    internal static string MenuOpenRecent => Get("MenuOpenRecent");
+
     /// <summary>"&amp;Save"</summary>
     internal static string MenuSave => Get("MenuSave");
 
@@ -1371,6 +1374,12 @@ internal static class Strings
 
     /// <summary>"Permission to write the file was refused."</summary>
     internal static string FileWriteRefused => Get("FileWriteRefused");
+
+    /// <summary>"Permission to read the file was refused."</summary>
+    internal static string FileReadRefused => Get("FileReadRefused");
+
+    /// <summary>"The file is no longer there."</summary>
+    internal static string FileMissing => Get("FileMissing");
 
     // ---- Desktop launcher -------------------------------------------------------------------------------
 

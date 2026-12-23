@@ -43,6 +43,10 @@
                                     <span class="vm-menu__shortcut" aria-hidden="true">@shortcut</span>
                                 }
                             </button>
+                            @if (command == DesignerCommandId.Open)
+                            {
+                                @RecentMenu
+                            }
                         }
                     </div>
                 }
@@ -143,6 +147,7 @@
     private bool _logVisible;
     private string? _rendererDescription;
     private string _openMenu = string.Empty;
+    private bool _recentOpen;
     private string? _notice;
     private int _noticeVersion;
 
@@ -174,6 +179,7 @@
         _self = DotNetObjectReference.Create(this);
         await JS.InvokeVoidAsync("vmDesigner.registerShortcuts", _self, DesignerCommands.ForBrowser());
         await JS.InvokeVoidAsync("vmDesigner.attachMenuKeys", _menubar);
+        await _dialogs.LoadRecentDesignsAsync();
     }
 
     public void Dispose()
@@ -204,9 +210,49 @@
         new("help", Strings.MenuHelp, [DesignerCommandId.Shortcuts, DesignerCommandId.About]),
     ];
 
-    private void ToggleMenu(string title) => _openMenu = _openMenu == title ? string.Empty : title;
+    /// <summary>File ▸ Open Recent: its entries open beside it, and the arrow keys go through them after it.</summary>
+    private RenderFragment RecentMenu => __builder =>
+    {
+        var recents = _session.RecentDesigns;
+        <div class="vm-menu__group">
+            <button type="button" class="vm-menu__entry" tabindex="-1" role="menuitem" aria-haspopup="menu" aria-expanded="@(_recentOpen ? "true" : "false")"
+                    disabled="@(recents.Count == 0)" @onclick="() => _recentOpen = !_recentOpen">
+                <span class="vm-menu__check" aria-hidden="true"></span>
+                <span class="vm-menu__text">@DesignerText.StripMnemonic(Strings.MenuOpenRecent)</span>
+                <span class="vm-menu__shortcut" aria-hidden="true">▸</span>
+            </button>
+            @if (_recentOpen)
+            {
+                <div class="vm-menu__sub" role="menu" aria-label="@DesignerText.StripMnemonic(Strings.MenuOpenRecent)">
+                    @foreach (var recent in recents)
+                    {
+                        <button type="button" class="vm-menu__entry" tabindex="-1" role="menuitem" @key="recent.Location" @onclick="() => OpenRecentAsync(recent)">
+                            <span class="vm-menu__check" aria-hidden="true"></span>
+                            <span class="vm-menu__text">@DesignerText.RecentDesign(recent)</span>
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    };
 
-    private void CloseMenu() => _openMenu = string.Empty;
+    private async Task OpenRecentAsync(RecentDesign recent)
+    {
+        CloseMenu();
+        if (!_session.IsBusy) await _session.OpenRecentAsync(recent);
+    }
+
+    private void ToggleMenu(string title)
+    {
+        _recentOpen = false;
+        _openMenu = _openMenu == title ? string.Empty : title;
+    }
+
+    private void CloseMenu()
+    {
+        _recentOpen = false;
+        _openMenu = string.Empty;
+    }
 
     private async Task RunFromMenuAsync(DesignerCommandId command)
     {

@@ -40,6 +40,8 @@ internal sealed class MainForm : Form
 
     private readonly MarinaViewControl _view = new() { Dock = DockStyle.Fill };
     private readonly DesignerSession _session;
+    private readonly LastFolder _lastFolder = LastFolder.ForCurrentUser();
+    private readonly ToolStripMenuItem _recentMenu = new(Strings.MenuOpenRecent);
     private readonly InspectorPanel _inspector;
     private readonly AppearancePanel _appearance;
     private readonly CamerasPanel _cameras;
@@ -96,7 +98,7 @@ internal sealed class MainForm : Form
         BackColor = Theme.Background;
         Font = Theme.Body;
 
-        var dialogs = new WinFormsDialogs(this);
+        var dialogs = new WinFormsDialogs(this, _lastFolder, RecentFiles.ForCurrentUser());
         _session = new DesignerSession(Marina, dialogs, DesignerText.Generator(typeof(MainForm)));
         _inspector = new InspectorPanel(_session, () => Run(DesignerCommandId.LoadImage));
         _appearance = new AppearancePanel(Marina, _session.Log.Add, _session.MarkDirty, Confirm);
@@ -290,6 +292,10 @@ internal sealed class MainForm : Form
         var marina = Menu(Strings.MenuMarina, DesignerCommandId.Appearance, DesignerCommandId.Cameras, DesignerCommandId.BerthLabels);
         var help = Menu(Strings.MenuHelp, DesignerCommandId.Shortcuts, DesignerCommandId.About);
 
+        // Under Open; filled in every time the menu opens, since other designer windows add to the same list.
+        file.DropDownItems.Insert(2, _recentMenu);
+        file.DropDownOpening += (_, _) => FillRecentMenu(_recentMenu);
+
         // The history's items say what they would take back or put back, and the ticks what is shown, every time a
         // menu opens.
         edit.DropDownOpening += (_, _) => UpdateHistoryCommands();
@@ -298,6 +304,29 @@ internal sealed class MainForm : Form
 
         MainMenuStrip = new MenuStrip { BackColor = Theme.Surface, Font = Theme.Body, Padding = new Padding(6, 2, 0, 2), ShowItemToolTips = true };
         MainMenuStrip.Items.AddRange(new ToolStripItem[] { file, edit, view, marina, help });
+    }
+
+    private void FillRecentMenu(ToolStripMenuItem menu)
+    {
+        foreach (var old in menu.DropDownItems.Cast<ToolStripItem>().ToList()) old.Dispose();
+
+        foreach (var recent in _session.RecentDesigns)
+        {
+            var number = menu.DropDownItems.Count + 1;
+            var mnemonic = number < 10 ? $"&{number}" : "1&0";
+            var text = DesignerText.RecentDesign(recent).Replace("&", "&&", StringComparison.Ordinal);
+            menu.DropDownItems.Add(new ToolStripMenuItem($"{mnemonic}  {text}", null, (_, _) => OpenRecent(recent)) { ToolTipText = recent.Location });
+        }
+
+        menu.Enabled = menu.DropDownItems.Count > 0;
+    }
+
+    private void OpenRecent(RecentDesign recent)
+    {
+        if (_session.IsBusy) return;
+        CommitPendingEdit();
+        _ = _session.OpenRecentAsync(recent);
+        RequestRefresh();
     }
 
     /// <summary>A top-level menu of commands from the table; a null entry is a separator.</summary>
@@ -661,12 +690,14 @@ internal sealed class MainForm : Form
         {
             Filter = ReferenceImageLoader.FileDialogFilter,
             Title = Strings.OpenImageTitle,
+            InitialDirectory = _lastFolder.Current ?? string.Empty,
         };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
 
         try
         {
             _view.LoadReferenceImage(dialog.FileName);
+            _lastFolder.Remember(dialog.FileName);
             Designer.IsActive = true;
             Designer.FocusReferenceImage();
             Designer.Tool = DesignTool.MeasureScale;

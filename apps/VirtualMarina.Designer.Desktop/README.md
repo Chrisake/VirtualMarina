@@ -1,8 +1,9 @@
 # VirtualMarina Designer — desktop launcher
 
 Runs the Blazor designer (`apps/VirtualMarina.Designer.Blazor`) as a windowed app on Windows, macOS and Linux. It
-serves the WebAssembly build on a free loopback port and opens it in a Chromium-family browser in application mode
-(a window with no tabs or address bar). It is not a native wrapper: the page is the ordinary app in the ordinary
+serves the WebAssembly build on a loopback port (27431–27434, or any free one when those are taken; a steady address is
+what lets the browser remember the last folder used) and opens it in a Chromium-family browser in application mode (a
+window with no tabs or address bar). It is not a native wrapper: the page is the ordinary app in the ordinary
 browser engine.
 
 ## Publish it before handing it out
