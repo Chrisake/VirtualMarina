@@ -49,6 +49,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualMarina.Designer.Comm
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualMarina.WinFormsFramework", "src\VirtualMarina.WinFormsFramework\VirtualMarina.WinFormsFramework.csproj", "{B9114868-8A92-4DAF-8FF9-0E6BF9801667}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualMarina.Designer.Setup", "apps\VirtualMarina.Designer.Setup\VirtualMarina.Designer.Setup.csproj", "{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -275,6 +277,12 @@ Global
 		{B9114868-8A92-4DAF-8FF9-0E6BF9801667}.Release|x64.Build.0 = Release|Any CPU
 		{B9114868-8A92-4DAF-8FF9-0E6BF9801667}.Release|x86.ActiveCfg = Release|Any CPU
 		{B9114868-8A92-4DAF-8FF9-0E6BF9801667}.Release|x86.Build.0 = Release|Any CPU
+		{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B}.Release|x64.ActiveCfg = Release|Any CPU
+		{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -298,5 +306,6 @@ Global
 		{4BEB67EB-9A98-4686-91F6-8CCC547D4619} = {1787FE1D-075E-9E68-7218-25F1BD1BBEAB}
 		{ABF6FD27-E307-4462-BA95-50778752F8E6} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{B9114868-8A92-4DAF-8FF9-0E6BF9801667} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{5E0B7A34-2C1D-4B8F-9D66-A1F3C7E2489B} = {1787FE1D-075E-9E68-7218-25F1BD1BBEAB}
 	EndGlobalSection
 EndGlobal

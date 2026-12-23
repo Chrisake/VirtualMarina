@@ -1,0 +1,80 @@
+<Project>
+
+  <!--
+    Builds the Windows installer of the native designer (apps/VirtualMarina.Designer):
+
+        dotnet build apps/VirtualMarina.Designer.Setup      ->  artifacts/setup/VirtualMarina.Designer-<version>-setup.exe
+
+    There is no code here. Building publishes the designer for win-x64 with the .NET runtime included, then compiles
+    VirtualMarinaDesigner.iss over the result with Inno Setup 6, which has to be installed. The project is listed in
+    the solution but not built with it, so neither CI nor an ordinary build needs Inno Setup or waits for a setup.
+
+    The SDK is imported by hand, rather than named on the Project element, because the targets at the end replace the
+    SDK's own Build and so have to come after it.
+  -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IsPublishable>false</IsPublishable>
+    <!-- Visual Studio would otherwise call the project up to date without looking at the designer. -->
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DesignerProject>$(MSBuildThisFileDirectory)..\VirtualMarina.Designer\VirtualMarina.Designer.csproj</DesignerProject>
+    <SetupScript>$(MSBuildThisFileDirectory)VirtualMarinaDesigner.iss</SetupScript>
+    <SetupOutputDir Condition="'$(SetupOutputDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\artifacts\setup'))</SetupOutputDir>
+  </PropertyGroup>
+
+  <!-- Inno Setup installs for everyone or for one user. Pass -p:InnoSetupCompiler=<path to ISCC.exe> for anywhere else. -->
+  <PropertyGroup Condition="'$(InnoSetupCompiler)' == ''">
+    <InnoSetupCompiler>$(MSBuildProgramFiles32)\Inno Setup 6\ISCC.exe</InnoSetupCompiler>
+    <InnoSetupCompiler Condition="!Exists('$(InnoSetupCompiler)')">$(LOCALAPPDATA)\Programs\Inno Setup 6\ISCC.exe</InnoSetupCompiler>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="VirtualMarinaDesigner.iss" />
+    <None Include="Languages\Greek.isl" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+  <Target Name="CheckInnoSetup">
+    <Error Condition="!$([MSBuild]::IsOSPlatform('Windows'))" Text="The designer's setup can only be built on Windows." />
+    <Error Condition="!Exists('$(InnoSetupCompiler)')"
+           Text="Inno Setup 6 was not found. Install it from https://jrsoftware.org/isdl.php, or pass -p:InnoSetupCompiler=&lt;path to ISCC.exe&gt;." />
+  </Target>
+
+  <!--
+    A process of its own, so that nothing of this build (its configuration above all) leaks into the designer's:
+    a setup always carries a Release build.
+  -->
+  <Target Name="PublishDesigner" DependsOnTargets="CheckInnoSetup">
+    <PropertyGroup>
+      <_DotNet>$(DOTNET_HOST_PATH)</_DotNet>
+      <_DotNet Condition="'$(_DotNet)' == ''">dotnet</_DotNet>
+      <DesignerPublishDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)$(BaseIntermediateOutputPath)publish'))</DesignerPublishDir>
+      <!-- The framework's own messages in English only; the designer's Greek text is not affected by this. -->
+      <_PublishArguments>--configuration Release --runtime win-x64 --self-contained true -p:SatelliteResourceLanguages=en</_PublishArguments>
+      <_PublishArguments Condition="'$(MinVerVersionOverride)' != ''">$(_PublishArguments) -p:MinVerVersionOverride=$(MinVerVersionOverride)</_PublishArguments>
+    </PropertyGroup>
+    <RemoveDir Directories="$(DesignerPublishDir)" />
+    <Exec Command="&quot;$(_DotNet)&quot; publish &quot;$(DesignerProject)&quot; $(_PublishArguments) --output &quot;$(DesignerPublishDir)&quot;" />
+  </Target>
+
+  <!-- MinVer reads the version from the git tags, the same one the designer itself was just built with. -->
+  <Target Name="CompileSetup" DependsOnTargets="MinVer;PublishDesigner">
+    <PropertyGroup>
+      <SetupBaseName>VirtualMarina.Designer-$(MinVerVersion)-setup</SetupBaseName>
+      <SetupFile>$(SetupOutputDir)\$(SetupBaseName).exe</SetupFile>
+    </PropertyGroup>
+    <Exec Command="&quot;$(InnoSetupCompiler)&quot; /Qp &quot;/DAppVersion=$(MinVerVersion)&quot; &quot;/DFileVersion=$(MinVerMajor).$(MinVerMinor).$(MinVerPatch).0&quot; &quot;/DPublishDir=$(DesignerPublishDir)&quot; &quot;/O$(SetupOutputDir)&quot; &quot;/F$(SetupBaseName)&quot; &quot;$(SetupScript)&quot;" />
+    <Message Importance="high" Text="$(MSBuildProjectName) -> $(SetupFile)" />
+  </Target>
+
+  <!-- Instead of the SDK's Build: there is nothing to compile. -->
+  <Target Name="Build" DependsOnTargets="CompileSetup" />
+
+</Project>

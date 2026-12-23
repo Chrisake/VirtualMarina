@@ -72,6 +72,7 @@ VirtualMarina.sln
 │  ├─ VirtualMarina.Designer/             net8.0-windows WinExe – the marina designer tool (draws to scale, saves .marina.json)
 │  ├─ VirtualMarina.Designer.Blazor/      Blazor WebAssembly – the same designer in the browser
 │  ├─ VirtualMarina.Designer.Common/      net8.0 – what both designers share: session, command table, dialogs contract, strings
+│  ├─ VirtualMarina.Designer.Setup/       Inno Setup – builds the setup.exe of the WinForms designer
 │  └─ VirtualMarina.Designer.Desktop/     net8.0 – launcher that serves the Blazor designer and opens it in an app window
 ├─ samples/
 │  ├─ VirtualMarina.SampleData/           mock marina + simulated ERP activity (shared by both hosts)

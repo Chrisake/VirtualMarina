@@ -92,6 +92,7 @@ object[] everything = marina.ExportObjects();                  // shoreline, tra
 | `apps/VirtualMarina.Designer` | net8.0-windows | The WinForms designer application |
 | `apps/VirtualMarina.Designer.Blazor` | net8.0 (browser) | The Blazor WebAssembly designer application |
 | `apps/VirtualMarina.Designer.Common` | net8.0 | What both designers share: session, command table, shortcut help, rename planning, strings |
+| `apps/VirtualMarina.Designer.Setup` | (installer) | Builds the `setup.exe` of the WinForms designer with Inno Setup |
 | `apps/VirtualMarina.Designer.Desktop` | net8.0 | Launcher that serves the Blazor designer on a loopback port and opens it in a browser in application mode, on Windows, macOS and Linux |
 | `samples/VirtualMarina.SampleData` | net8.0 | Sample marina and `SampleErpIntegration` (tooltip/action handlers) |
 | `samples/VirtualMarina.TestHost.WinForms` / `.Blazor` | net8.0-windows / net8.0 (browser) | Test harnesses exercising every API |

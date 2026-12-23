@@ -11,6 +11,7 @@ the same and save the same files:
 | `apps/VirtualMarina.Designer.Blazor` | The same tool as a Blazor WebAssembly app (WebGL) | Any browser with WebGL 2 |
 | `apps/VirtualMarina.Designer.Desktop` | A launcher that opens the Blazor edition in its own window | Windows, macOS, Linux |
 | `apps/VirtualMarina.Designer.Common` | What the two editions share: the file workflow, the command table, the text | (library) |
+| `apps/VirtualMarina.Designer.Setup` | Builds the [installer](#the-windows-installer) of the native application | Windows |
 
 ```
 dotnet run --project apps/VirtualMarina.Designer            # Windows
@@ -269,6 +270,26 @@ letters for itself, so Ctrl+Z there undoes the typing, not the last design step.
 L Land, P Piers, B Berths, Y Ashore, V Dividers, T Trees, U Pedestals, R Rename, E Erase. None of them clashes with the view's
 own W A S D, and they never fire while the focus is anywhere else, so typing an "e" into a name field does not pick
 the eraser. The toolbar buttons show each tool's letter in their tooltips.
+
+## The Windows installer
+
+`apps/VirtualMarina.Designer.Setup` packs the native application into one `setup.exe`:
+
+```
+dotnet build apps/VirtualMarina.Designer.Setup      # -> artifacts/setup/VirtualMarina.Designer-<version>-setup.exe
+```
+
+It needs Windows and [Inno Setup 6](https://jrsoftware.org/isdl.php); if `ISCC.exe` is not in its usual folder, pass
+`-p:InnoSetupCompiler=<path>`. The project is in the solution but not built with it. In Visual Studio, right-click it
+and choose Build. Whatever the configuration, the setup carries a Release build.
+
+- **Nothing to install first.** The .NET runtime is included. The setup runs on 64-bit Windows 10 (1607) or later.
+- **For one user or for everyone.** It asks. Only installing for everyone needs an administrator.
+- **English and Greek.** It asks which, with the language of Windows already chosen.
+- **Upgrades in place.** The version comes from the git tag, as everywhere else. A newer setup replaces the older one.
+- **Uninstalling** leaves the designs alone, and the list of recent ones under `%LOCALAPPDATA%\VirtualMarina\Designer`.
+
+The setup is not code-signed, so Windows SmartScreen may warn about an unknown publisher when it has been downloaded.
 
 ## The browser edition
 
