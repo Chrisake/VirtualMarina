@@ -406,6 +406,14 @@
     <value>Changed the properties of berth {0}</value>
     <comment>{0} = the berth id.</comment>
   </data>
+  <data name="LogBerthsMoved">
+    <value>Moved {0}</value>
+    <comment>{0} = the berth ids.</comment>
+  </data>
+  <data name="MoveDividersStayed">
+    <value>Dividers beside the berths stayed where they were: {0}</value>
+    <comment>{0} = the divider ids.</comment>
+  </data>
   <data name="DialogOk">
     <value>OK</value>
   </data>
@@ -762,6 +770,9 @@ Runtime      {4}
   <data name="TitleSelect">
     <value>Select</value>
   </data>
+  <data name="TitleMove">
+    <value>Move berths</value>
+  </data>
   <data name="CardSelect">
     <value>Select</value>
   </data>
@@ -771,6 +782,15 @@ Runtime      {4}
   <data name="SelectCount">
     <value>{0} berth(s) selected</value>
     <comment>{0} = how many.</comment>
+  </data>
+  <data name="CardMove">
+    <value>Move</value>
+  </data>
+  <data name="MoveHint">
+    <value>Click a berth to select it, then drag it. Berths on a pier move along it and snap to the edge of the next one; hold Shift to move them freely, Alt to stop them snapping. Red means they cannot go there.</value>
+  </data>
+  <data name="MoveKeysHint">
+    <value>The arrow keys move them 10 cm at a time, with Shift 1 m. Esc cancels a drag, and Undo puts them back.</value>
   </data>
   <data name="ServicesHint">
     <value>Pick what the pedestals offer, then click a berth. Hold Alt or Ctrl to change every berth down that side of the pier.</value>
@@ -882,14 +902,23 @@ Change the pattern and try again.</value>
   <data name="ToolSelect">
     <value>Select</value>
   </data>
+  <data name="ToolMove">
+    <value>Move</value>
+  </data>
   <data name="ToolSelectTip">
     <value>Drag a box to select the berths it touches, or click one</value>
+  </data>
+  <data name="ToolMoveTip">
+    <value>Move the selected berths by dragging one of them</value>
   </data>
   <data name="ToolRenameTip">
     <value>Rename a berth or a pier</value>
   </data>
   <data name="MenuRename">
     <value>&amp;Rename</value>
+  </data>
+  <data name="MenuMoveBerths">
+    <value>&amp;Move Berths</value>
   </data>
   <data name="RenameTakenTitle">
     <value>Name already used</value>
@@ -1348,7 +1377,12 @@ Change the pattern and try again.</value>
   Backspace            take back the last corner
   Delete               remove what the eraser points at
   Shift                snap a pier or a bow direction to 15° steps
-  Alt                  ignore the snapping to corners and edges</value>
+  Alt                  ignore the snapping to corners and edges
+
+With the Move tool
+  Arrows, W A S D      move the selected berths 10 cm, with Shift 1 m
+  Shift, dragging      move them freely, not only along the pier
+  Alt, dragging        ignore the snapping to the next berth</value>
     <comment>Keep the columns lined up when translating.</comment>
   </data>
   <data name="ShortcutsTools" xml:space="preserve">

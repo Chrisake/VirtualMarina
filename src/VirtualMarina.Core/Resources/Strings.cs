@@ -208,6 +208,9 @@ internal static class Strings
     /// <summary>"Select"</summary>
     internal static string ToolSelectArea => Get("ToolSelectArea");
 
+    /// <summary>"Move"</summary>
+    internal static string ToolMoveBerths => Get("ToolMoveBerths");
+
     /// <summary>"Move image"</summary>
     internal static string ToolMoveReferenceImage => Get("ToolMoveReferenceImage");
 
@@ -321,6 +324,12 @@ internal static class Strings
 
     /// <summary>"Drag a box over the water to select the berths inside it; hold Shift or Ctrl to add to the on..."</summary>
     internal static string HintSelectArea => Get("HintSelectArea");
+
+    /// <summary>"Drag one of the selected berths to move them along the pier; hold Shift to move them freely, Alt to stop them snapping. The arrow keys move them 10 cm, with Shift 1 m."</summary>
+    internal static string HintMoveBerths => Get("HintMoveBerths");
+
+    /// <summary>"Click the berth to move (Shift or Ctrl adds more), then drag it."</summary>
+    internal static string HintMoveBerthsNone => Get("HintMoveBerthsNone");
 
     /// <summary>"Click a berth to give it the pedestals chosen above; Alt or Ctrl changes that whole side of t..."</summary>
     internal static string HintEditServices => Get("HintEditServices");
@@ -465,6 +474,12 @@ internal static class Strings
 
     /// <summary>"Edit berth {0}"</summary>
     internal static string UndoEditBerth => Get("UndoEditBerth");
+
+    /// <summary>"Move berth {1}" (see <see cref="Plural"/>)</summary>
+    internal static string UndoMoveBerthsOne => Get("UndoMoveBerths_One");
+
+    /// <summary>"Move {0} berths" (see <see cref="Plural"/>)</summary>
+    internal static string UndoMoveBerthsOther => Get("UndoMoveBerths_Other");
 
     /// <summary>"Rename {0} berth on {1}" (see <see cref="Plural"/>)</summary>
     internal static string UndoRenumberBerthsOne => Get("UndoRenumberBerths_One");
@@ -963,6 +978,21 @@ internal static class Strings
     /// <summary>"The {0} '{1}' no longer exists."</summary>
     internal static string ErrorPropertyGone => Get("ErrorPropertyGone");
 
+    /// <summary>"Berth {0} would overlap berth {1}."</summary>
+    internal static string ErrorMoveOverlaps => Get("ErrorMoveOverlaps");
+
+    /// <summary>"Berth {0} would lie on {1}."</summary>
+    internal static string ErrorMoveOnto => Get("ErrorMoveOnto");
+
+    /// <summary>"Berth {0} would leave its pier."</summary>
+    internal static string ErrorMoveOffPier => Get("ErrorMoveOffPier");
+
+    /// <summary>"Berth {0} would leave its land area."</summary>
+    internal static string ErrorMoveOffLand => Get("ErrorMoveOffLand");
+
+    /// <summary>"Berth {0} shares a boat with {1}; select them all to move them."</summary>
+    internal static string ErrorMoveMultiBerth => Get("ErrorMoveMultiBerth");
+
     /// <summary>"The {0} of '{1}' has been changed since."</summary>
     internal static string ErrorPropertyChanged => Get("ErrorPropertyChanged");
 
@@ -980,6 +1010,9 @@ internal static class Strings
 
     /// <summary>"properties"</summary>
     internal static string PropertyDetails => Get("PropertyDetails");
+
+    /// <summary>"position"</summary>
+    internal static string PropertyPosition => Get("PropertyPosition");
 
     // ---- Values that cannot be used ---------------------------------------------------------------------
 

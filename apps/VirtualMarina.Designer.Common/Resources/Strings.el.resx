@@ -371,6 +371,12 @@
   <data name="LogBerthEdited">
     <value>Άλλαξαν οι ιδιότητες της θέσης {0}</value>
   </data>
+  <data name="LogBerthsMoved">
+    <value>Μετακινήθηκαν: {0}</value>
+  </data>
+  <data name="MoveDividersStayed">
+    <value>Τα διαχωριστικά δίπλα στις θέσεις έμειναν εκεί που ήταν: {0}</value>
+  </data>
   <data name="DialogOk">
     <value>OK</value>
   </data>
@@ -711,6 +717,9 @@
   <data name="TitleSelect">
     <value>Επιλογή</value>
   </data>
+  <data name="TitleMove">
+    <value>Μετακίνηση θέσεων</value>
+  </data>
   <data name="CardSelect">
     <value>Επιλογή</value>
   </data>
@@ -719,6 +728,15 @@
   </data>
   <data name="SelectCount">
     <value>Επιλεγμένες θέσεις: {0}</value>
+  </data>
+  <data name="CardMove">
+    <value>Μετακίνηση</value>
+  </data>
+  <data name="MoveHint">
+    <value>Κάντε κλικ σε μια θέση για να την επιλέξετε και μετά σύρετέ την. Οι θέσεις σε προβλήτα κινούνται κατά μήκος της και κουμπώνουν στην άκρη της διπλανής· κρατήστε Shift για ελεύθερη μετακίνηση, Alt για να μην κουμπώνουν. Κόκκινο σημαίνει ότι δεν μπορούν να πάνε εκεί.</value>
+  </data>
+  <data name="MoveKeysHint">
+    <value>Τα βελάκια τις μετακινούν 10 cm τη φορά, με Shift 1 m. Το Esc ακυρώνει το σύρσιμο και η Αναίρεση τις επαναφέρει.</value>
   </data>
   <data name="ServicesHint">
     <value>Επιλέξτε τι προσφέρουν τα πίλαρ και κάντε κλικ σε μια θέση. Κρατήστε Alt ή Ctrl για να αλλάξει κάθε θέση σε εκείνη την πλευρά της προβλήτας.</value>
@@ -824,14 +842,23 @@
   <data name="ToolSelect">
     <value>Επιλογή</value>
   </data>
+  <data name="ToolMove">
+    <value>Μετακίνηση</value>
+  </data>
   <data name="ToolSelectTip">
     <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε μία</value>
+  </data>
+  <data name="ToolMoveTip">
+    <value>Μετακινήστε τις επιλεγμένες θέσεις σύροντας μία από αυτές</value>
   </data>
   <data name="ToolRenameTip">
     <value>Μετονομάστε μια θέση ή μια προβλήτα</value>
   </data>
   <data name="MenuRename">
     <value>&amp;Μετονομασία</value>
+  </data>
+  <data name="MenuMoveBerths">
+    <value>Μετα&amp;κίνηση θέσεων</value>
   </data>
   <data name="RenameTakenTitle">
     <value>Το όνομα χρησιμοποιείται ήδη</value>
@@ -1255,7 +1282,12 @@
   Backspace            αφαίρεση της τελευταίας γωνίας
   Delete               διαγραφή αυτού που δείχνει το εργαλείο διαγραφής
   Shift                κούμπωμα προβλήτας ή πλώρης σε βήματα 15°
-  Alt                  χωρίς κούμπωμα σε γωνίες και ακμές</value>
+  Alt                  χωρίς κούμπωμα σε γωνίες και ακμές
+
+Με το εργαλείο Μετακίνηση
+  Βελάκια, W A S D     μετακίνηση των επιλεγμένων θέσεων κατά 10 cm, με Shift 1 m
+  Shift με σύρσιμο     ελεύθερη μετακίνηση, όχι μόνο κατά μήκος της προβλήτας
+  Alt με σύρσιμο       χωρίς κούμπωμα στη διπλανή θέση</value>
   </data>
   <data name="ShortcutsTools" xml:space="preserve">
     <value>Εργαλεία (όσο η προβολή έχει την εστίαση· ποτέ όσο πληκτρολογείτε σε πεδίο)</value>

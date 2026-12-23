@@ -61,11 +61,32 @@ While `IsActive` is true, clicks go to the designer instead of selecting berths.
 | `Rename` | Click a berth or a pier to give it another name; the designer asks the host for it through `ElementRenaming` | |
 | `EditServices` | Click a berth to give it the pedestals in `BerthServices`; Alt or Ctrl changes every berth down that side of the pier. The berths about to change are highlighted | |
 | `SelectArea` | Drag a box to select every berth it touches on screen, however the view is turned or tilted; the berths about to be selected light up. A click selects one berth, and a click on open water clears the selection. Shift or Ctrl adds to the selection, and with a click also takes a selected berth out | Delete removes the selected berths (`EraseSelectedBerths`) |
+| `MoveBerths` | Drag one of the selected berths to move them all: along their pier, with their edges snapping to the berths that stay. Shift moves them freely, Alt stops the snapping. A click selects a berth as with `SelectArea`; a drag anywhere else moves the camera. After a drag the tool goes back to `SelectArea` | The arrows move them 10 cm, with Shift 1 m; Esc cancels the drag |
 | `DrawShoreline` | Click along the coast of the mainland (two points make a straight one), then click the side that is land | Enter settles the line, Backspace takes it back to the points, Esc cancels |
 | `MoveReferenceImage` | Drag the image with the left button | |
 | `MeasureScale` | Click both ends of the image's scale bar | |
 
 Ctrl+Z undoes the last change and Ctrl+Shift+Z or Ctrl+Y makes it again, with any tool (see [Undo and redo](#undo-and-redo)); while a drawing is in progress, Ctrl+Z takes back its last point instead. When there's nothing to cancel, Esc puts the tool down and switches back to `Navigate` — unless `EscapeReturnsToNavigate` is false, in which case that Esc is left to the host (to close a panel or leave design mode on the first press); Esc still abandons a drag or a drawing first either way.
+
+### Moving berths
+
+`MoveBerths` only moves berths that are already selected, and only when the drag starts on one of them, so a stray drag
+moves the camera and not the marina. While dragging, the berths stay put and their outlines show where they would go, with
+the distance; letting go moves them, as one step for `Undo`. They keep their ids, names, headings and pier.
+
+A move is refused, and shown in red while dragging, when a berth would:
+
+- overlap a berth that stays,
+- lie on a pier or have its middle on land (a berth afloat),
+- have its middle past the end of its pier, or outside its land area (a berth ashore), or
+- leave its pier's line without Shift (`leavePier: true` from code), or
+- leave behind a berth it shares a boat with (a multi-berth moves whole).
+
+What was already so before the move, such as two berths drawn overlapping, does not hold it back. A refused drag raises
+`ActionFailed`, and `MoveBerths(...)` throws `InvalidOperationException`. Dividers never move; `BerthsMoved` lists those that
+no longer stand beside a berth that moved, so the host can say so. While berths are selected with this tool the arrow
+keys (and W/A/S/D, which are the same keys to the view) move them instead of the camera, along the pier for berths on one;
+presses that follow each other are undone together.
 
 **Snapping.** Land corners and pier ends snap, within `SnapDistancePixels` (default 12) on screen, to existing land corners, pier ends, points of the coast, berth corners and the drawing's own points; failing those, to the nearest point of a land edge or the coast. Each candidate is judged where it is actually drawn — a quay's corner at the quay's height — not where it would be on the water. Holding Alt turns snapping off. The point under the pointer (`PointerPosition`) is picked on the plane the drawing is shown on — the new land's height for an outline, the deck for a pier, the land for a berth ashore — so a drawing seen at an angle stays under the pointer rather than drifting to where the ray meets the water.
 
@@ -227,6 +248,7 @@ The API behind all of it:
 | `ChangePierId(pierId, newPierId)` | Moves a pier's id, taking its berths with it |
 | `DefaultBerthPattern(pierId)` | The pattern a pier's berths are named by when nothing else is asked for |
 | `PlanBerthNames(pierId, pattern)` / `ApplyBerthNames(plan)` | Name a whole pier from scratch, checking for clashes first |
+| `MoveBerths(berthIds, offset, leavePier)` | Move berths by the same distance as one step ([moving berths](#moving-berths)) |
 | `EditBerth(berthId, changed)` | Change one berth's id, label, position, heading, size, draft, finger piers and pedestals as one step |
 | `RenumberBerths(pierId)` / `RenumberBerths(pierId, pattern)` | Rebuild the names, keeping the number each berth has |
 
@@ -414,6 +436,7 @@ The camera limits and the water surface grow to cover the image.
 | `ElementCreating` | A drawing is complete and about to be added | `Tool`, `LandArea`, `Pier`, `Berths`, `Dividers`, `Shoreline` (all settable), `Cancel` |
 | `ElementCreated` | The element was added | `Tool`, `LandArea`, `Pier`, `Berths`, `Dividers`, `Shoreline` |
 | `ElementErased` | Something was removed with the eraser (or `Erase`, `EraseBerthsOfPier`, `EraseSelectedBerths`), or dividers with `PlaceDividers` (or `RemoveDividers`); once per berth for a selection | `Element`, `RemovedBerths`, `RemovedDividers` |
+| `BerthsMoved` | Berths were moved with the `MoveBerths` tool, the arrows or `MoveBerths(...)` | `Berths` (where they now stand), `Offset`, `DividersLeft` |
 | `ElementRenaming` | A berth or pier was clicked with `DesignTool.Rename` | `Scope`, `Berth`, `Pier`, `CurrentName`, `BerthPattern`, settable `NewName`, `NewPierId`, `NewBerthPattern`, `Cancel` |
 | `TreesPlanted` | Trees were scattered or removed | `LandArea`, `PreviousCount` |
 | `ActionUndone` | `Undo()` reverted a change | `Description`, `RemainingSteps` |

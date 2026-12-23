@@ -625,6 +625,11 @@
     });
 
     window.vmDesigner = {
+        // Hands the keyboard to the 3D view, once whatever was clicked has finished with the focus.
+        focusView() {
+            setTimeout(() => document.querySelector(".vm-view canvas")?.focus({ preventScroll: true }), 0);
+        },
+
         clickElement(id) {
             document.getElementById(id)?.click();
         },

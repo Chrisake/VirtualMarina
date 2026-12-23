@@ -82,6 +82,15 @@ public enum DesignTool
     /// longer connected (<see cref="Berth.ConnectedBerthIds"/>).
     /// </summary>
     PlaceDividers = 13,
+
+    /// <summary>
+    /// Drag one of the selected berths to move all of them. Berths on a pier move along it, and their edges snap to those of
+    /// the berths that stay; hold Shift to move them freely, Alt to stop them snapping. Where they cannot go is shown in red,
+    /// and letting go there moves nothing. The arrow keys move them 10 cm at a time, with Shift 1 m. A click selects a berth,
+    /// as with <see cref="SelectArea"/>, and a drag anywhere else moves the camera. Once berths have been dragged the tool
+    /// goes back to <see cref="SelectArea"/>, so the next drag does not move them again.
+    /// </summary>
+    MoveBerths = 14,
 }
 
 /// <summary>
@@ -474,6 +483,27 @@ public sealed class DesignActionRedoneEventArgs : EventArgs
 
     /// <summary>How many undone steps can still be redone.</summary>
     public int RemainingSteps { get; }
+}
+
+/// <summary>Data for <see cref="MarinaDesigner.BerthsMoved"/>.</summary>
+public sealed class DesignBerthsMovedEventArgs : EventArgs
+{
+    /// <summary>Creates the event data.</summary>
+    public DesignBerthsMovedEventArgs(IReadOnlyList<Berth> berths, Vector2 offset, IReadOnlyList<Divider> dividersLeft)
+    {
+        Berths = berths;
+        Offset = offset;
+        DividersLeft = dividersLeft;
+    }
+
+    /// <summary>The berths, where they now stand.</summary>
+    public IReadOnlyList<Berth> Berths { get; }
+
+    /// <summary>How far they moved, in plan coordinates.</summary>
+    public Vector2 Offset { get; }
+
+    /// <summary>Dividers that ran along one of the berths before and no longer do. They were not moved.</summary>
+    public IReadOnlyList<Divider> DividersLeft { get; }
 }
 
 /// <summary>Data for <see cref="MarinaDesigner.ActionFailed"/>: something asked for in the view could not be done.</summary>

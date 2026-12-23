@@ -32,7 +32,7 @@ public sealed class MarinaDesignerPanel : UserControl
     /// <summary>The tools offered in the toolbar, in the order they appear (the image's own two are with the image).</summary>
     private static readonly DesignTool[] Tools =
     [
-        DesignTool.Navigate, DesignTool.SelectArea, DesignTool.DrawShoreline, DesignTool.DrawLandArea, DesignTool.DrawPier,
+        DesignTool.Navigate, DesignTool.SelectArea, DesignTool.MoveBerths, DesignTool.DrawShoreline, DesignTool.DrawLandArea, DesignTool.DrawPier,
         DesignTool.AddBerths, DesignTool.AddLandBerths, DesignTool.PlaceDividers, DesignTool.PlantTrees, DesignTool.EditServices,
         DesignTool.Rename, DesignTool.Erase,
     ];

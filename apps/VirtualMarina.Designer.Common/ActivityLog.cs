@@ -83,6 +83,14 @@ public static class DesignerLogText
         return Strings.Format(Strings.LogRemoved, Describe(e.Element), e.RemovedBerths.Count, e.RemovedDividers.Count);
     }
 
+    /// <summary>Berths were moved.</summary>
+    /// <param name="e">The designer's event.</param>
+    public static string Moved(DesignBerthsMovedEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        return Strings.Format(Strings.LogBerthsMoved, string.Join(", ", e.Berths.Select(berth => berth.Id)));
+    }
+
     /// <summary>Trees were planted on, or cleared from, a lawn.</summary>
     /// <param name="e">The designer's event.</param>
     public static string TreesPlanted(DesignTreesPlantedEventArgs e)

@@ -219,6 +219,9 @@
   <data name="ToolSelectArea">
     <value>Επιλογή</value>
   </data>
+  <data name="ToolMoveBerths">
+    <value>Μετακίνηση</value>
+  </data>
   <data name="ToolMoveReferenceImage">
     <value>Μετακίνηση εικόνας</value>
   </data>
@@ -321,6 +324,12 @@
   <data name="HintSelectArea">
     <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε μία· κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες, ή για να αφαιρέσετε μία με κλικ.</value>
   </data>
+  <data name="HintMoveBerths">
+    <value>Σύρετε μία από τις επιλεγμένες θέσεις για να τις μετακινήσετε κατά μήκος της προβλήτας· κρατήστε Shift για ελεύθερη μετακίνηση, Alt για να μην κουμπώνουν. Τα βελάκια τις μετακινούν 10 cm, με Shift 1 m.</value>
+  </data>
+  <data name="HintMoveBerthsNone">
+    <value>Κάντε κλικ στη θέση που θα μετακινήσετε (με Shift ή Ctrl προσθέτετε κι άλλες) και μετά σύρετέ την.</value>
+  </data>
   <data name="HintEditServices">
     <value>Κάντε κλικ σε μια θέση για να της δώσετε τα πίλαρ που επιλέξατε παραπάνω· με Alt ή Ctrl αλλάζει όλη αυτή η πλευρά της προβλήτας.</value>
   </data>
@@ -413,6 +422,12 @@
   </data>
   <data name="UndoEditBerth">
     <value>Αλλαγή θέσης {0}</value>
+  </data>
+  <data name="UndoMoveBerths_One">
+    <value>Μετακίνηση θέσης {1}</value>
+  </data>
+  <data name="UndoMoveBerths_Other">
+    <value>Μετακίνηση {0} θέσεων</value>
   </data>
   <data name="UndoRenumberBerths_One">
     <value>Μετονομασία {0} θέσης: {1}</value>
@@ -942,6 +957,21 @@
   <data name="ErrorPropertyGone">
     <value>Το στοιχείο «{1}» δεν υπάρχει πια ({0}).</value>
   </data>
+  <data name="ErrorMoveOverlaps">
+    <value>Η θέση {0} θα έπεφτε πάνω στη θέση {1}.</value>
+  </data>
+  <data name="ErrorMoveOnto">
+    <value>Η θέση {0} θα έπεφτε πάνω σε: {1}.</value>
+  </data>
+  <data name="ErrorMoveOffPier">
+    <value>Η θέση {0} θα έβγαινε από την προβλήτα της.</value>
+  </data>
+  <data name="ErrorMoveOffLand">
+    <value>Η θέση {0} θα έβγαινε από τη χερσαία περιοχή της.</value>
+  </data>
+  <data name="ErrorMoveMultiBerth">
+    <value>Η θέση {0} έχει κοινό σκάφος με: {1}· επιλέξτε τες όλες για να μετακινηθούν.</value>
+  </data>
   <data name="ErrorPropertyChanged">
     <value>Έχει αλλάξει στο μεταξύ στο «{1}»: {0}.</value>
   </data>
@@ -959,6 +989,9 @@
   </data>
   <data name="PropertyDetails">
     <value>ιδιότητες</value>
+  </data>
+  <data name="PropertyPosition">
+    <value>θέση στον χώρο</value>
   </data>
   <data name="ErrorRenameToBlank">
     <value>Μια θέση δεν μπορεί να μετονομαστεί σε κενό όνομα.</value>

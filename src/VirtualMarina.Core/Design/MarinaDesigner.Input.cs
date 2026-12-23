@@ -73,8 +73,8 @@ public sealed partial class MarinaDesigner
         return Marina.SetSelection(ids.ToArray()).SelectedBerthIds;
     }
 
-    /// <summary>True when a left drag belongs to a tool — moving the picture or dragging a selection box — not the camera.</summary>
-    internal bool CapturesDrag(PointerButton button) => _active && button == PointerButton.Left && _handler.CapturesDrag;
+    /// <summary>True when a left drag from here belongs to a tool — moving berths or the picture, or dragging a selection box — not the camera.</summary>
+    internal bool CapturesDrag(PointerButton button, float x, float y) => _active && button == PointerButton.Left && _handler.CapturesDragAt(x, y);
 
     internal void BeginImageDrag(float x, float y, InputModifiers modifiers)
     {
@@ -88,7 +88,8 @@ public sealed partial class MarinaDesigner
         _handler.Drag(x, y);
     }
 
-    internal void EndImageDrag() => _handler.EndDrag();
+    /// <summary>The pointer was lost in the middle of a drag, without the button being let go.</summary>
+    internal void LoseImageDrag() => _handler.LoseDrag();
 
     /// <summary>Ends a drag with the button let go, and the modifier keys held as it was.</summary>
     internal void EndImageDrag(InputModifiers modifiers)

@@ -345,6 +345,12 @@ internal static class Strings
     /// <summary>"Changed the properties of berth {0}"</summary>
     internal static string LogBerthEdited => Get("LogBerthEdited");
 
+    /// <summary>"Moved {0}"</summary>
+    internal static string LogBerthsMoved => Get("LogBerthsMoved");
+
+    /// <summary>"Dividers beside the berths stayed where they were: {0}"</summary>
+    internal static string MoveDividersStayed => Get("MoveDividersStayed");
+
     /// <summary>"OK"</summary>
     internal static string DialogOk => Get("DialogOk");
 
@@ -696,6 +702,9 @@ internal static class Strings
     /// <summary>"Select"</summary>
     internal static string TitleSelect => Get("TitleSelect");
 
+    /// <summary>"Move berths"</summary>
+    internal static string TitleMove => Get("TitleMove");
+
     /// <summary>"Select"</summary>
     internal static string CardSelect => Get("CardSelect");
 
@@ -704,6 +713,15 @@ internal static class Strings
 
     /// <summary>"{0} berth(s) selected"</summary>
     internal static string SelectCount => Get("SelectCount");
+
+    /// <summary>"Move"</summary>
+    internal static string CardMove => Get("CardMove");
+
+    /// <summary>"Click a berth to select it, then drag it. Berths on a pier move along it and snap to the edge of the next one; hold Shift to move them freely, Alt to stop them snapping. Red means they cannot go there."</summary>
+    internal static string MoveHint => Get("MoveHint");
+
+    /// <summary>"The arrow keys move them 10 cm at a time, with Shift 1 m. Esc cancels a drag, and Undo puts them back."</summary>
+    internal static string MoveKeysHint => Get("MoveKeysHint");
 
     /// <summary>"Pick what the pedestals offer, then click a berth. Hold Alt or Ctrl to change every berth down th..."</summary>
     internal static string ServicesHint => Get("ServicesHint");
@@ -807,14 +825,23 @@ internal static class Strings
     /// <summary>"Select"</summary>
     internal static string ToolSelect => Get("ToolSelect");
 
+    /// <summary>"Move"</summary>
+    internal static string ToolMove => Get("ToolMove");
+
     /// <summary>"Drag a box over the water to select the berths inside it"</summary>
     internal static string ToolSelectTip => Get("ToolSelectTip");
+
+    /// <summary>"Move the selected berths by dragging one of them"</summary>
+    internal static string ToolMoveTip => Get("ToolMoveTip");
 
     /// <summary>"Rename a berth or a pier"</summary>
     internal static string ToolRenameTip => Get("ToolRenameTip");
 
     /// <summary>"&amp;Rename"</summary>
     internal static string MenuRename => Get("MenuRename");
+
+    /// <summary>"&amp;Move Berths"</summary>
+    internal static string MenuMoveBerths => Get("MenuMoveBerths");
 
     /// <summary>"Name already used"</summary>
     internal static string RenameTakenTitle => Get("RenameTakenTitle");

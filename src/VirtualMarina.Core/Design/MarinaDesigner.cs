@@ -94,6 +94,7 @@ public sealed partial class MarinaDesigner
             new SelectAreaTool(this),
             new ShorelineTool(this),
             new DividerTool(this),
+            new MoveBerthsTool(this),
         ];
         _handler = _handlers[(int)DesignTool.Navigate];
 
@@ -219,6 +220,7 @@ public sealed partial class MarinaDesigner
                 var previous = _tool;
                 _tool = value;
                 _handler = _handlers[(int)value];
+                _handler.OnPickedUp();
                 InvalidateOverlay();
                 ToolChanged?.Invoke(this, new DesignToolChangedEventArgs(previous, value));
                 RaiseStateChanged();

@@ -233,6 +233,14 @@ internal static class DesignProperties
         (marina, berth) => marina.UpdateBerth(berth),
         EqualityComparer<PierServices?>.Default);
 
+    public static readonly PropertyAccess<Berth, Vector2> BerthCenter = new(
+        static () => Strings.PropertyPosition,
+        (marina, id) => marina.GetBerth(id),
+        berth => berth.Center,
+        (berth, center) => berth with { Center = center },
+        (marina, berth) => marina.UpdateBerth(berth),
+        EqualityComparer<Vector2>.Default);
+
     public static readonly PropertyAccess<Berth, BerthDetails> BerthDetails = new(
         static () => Strings.PropertyDetails,
         (marina, id) => marina.GetBerth(id),

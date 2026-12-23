@@ -24,7 +24,7 @@ edition differs are collected in [The browser edition](#the-browser-edition).
 
 ## The window
 
-- **A fixed toolbar** across the top, grouped by what each tool is for: Navigate and Select; Coast, Land, Piers,
+- **A fixed toolbar** across the top, grouped by what each tool is for: Navigate, Select and Move; Coast, Land, Piers,
   Berths and Ashore; Dividers, Trees and Pedestals; Rename and Erase; then Look, Cameras, the two view commands (Top View and
   Fit Marina), and Undo and Redo. The tool in hand is highlighted, each tool's tooltip names its key, and the toolbar
   never scrolls away. Undo and Redo are greyed out when there is nothing to take back or put back.
@@ -60,6 +60,14 @@ value in with the wheel.
    the snapping.
 
 The picture is saved with the design, so it can be traced further or checked against later.
+
+## Moving berths
+
+Select one or more berths with **Select**, then pick **Move** (M, or **Edit ▸ Move Berths**) and drag one of them. Berths
+on a pier move along it and snap to the edge of the next berth; Shift moves them freely. The outline turns red where they
+cannot go — over another berth, past the end of the pier, off their land area — and letting go there moves nothing. Esc
+cancels a drag, and Undo puts all of them back together. After a drag the application returns to **Select**, so berths
+are not moved again by mistake. Dividers stay where they are, and a notice names the ones left behind.
 
 ## Naming piers and berths
 
@@ -180,7 +188,7 @@ has **Open design…** and **Save design…** buttons on its Designer tab as a w
 | Menu | What it holds |
 |---|---|
 | **File** | New, Open…, Save, Save As…, Reference Image…, Exit (desktop only) |
-| **Edit** | Undo, Redo, Cancel Drawing, Rename, Properties… (of the selected berth, or the marina's name) |
+| **Edit** | Undo, Redo, Cancel Drawing, Move Berths, Rename, Properties… (of the selected berth, or the marina's name) |
 | **View** | Top View (north up), Fit Marina, Fit Image, Activity Log |
 | **Marina** | Appearance (the Look panel), Cameras, Berth Labels |
 | **Help** | Shortcuts… (F1), About |
@@ -211,6 +219,7 @@ letters for itself, so Ctrl+Z there undoes the typing, not the last design step.
 | Click | Use the current tool |
 | Right click | Finish a land area, or clear the trees under the pointer |
 | Arrows or W A S D / Shift+arrows | Pan / orbit (click the view first) |
+| Arrows or W A S D with the Move tool | Move the selected berths 10 cm, with Shift 1 m |
 | Page Up, Page Down / + − / Home | Tilt / zoom / frame the whole marina |
 | Esc | Cancel the shape being drawn, then go back to Navigate |
 | Enter | Finish the shape being drawn |
@@ -219,6 +228,7 @@ letters for itself, so Ctrl+Z there undoes the typing, not the last design step.
 | Ctrl+Z | Undo the last change (held down, step after step); while drawing, take back the last point |
 | Ctrl+Y, Ctrl+Shift+Z | Redo |
 | Shift while drawing | Snap a pier, or a bow direction, to 15° steps |
+| Shift / Alt while moving berths | Move them freely, not only along the pier / without snapping |
 | Alt while drawing | Ignore the snapping to corners and edges |
 | Alt while erasing | Take the whole row of berths, not just the one under the pointer |
 | Alt while renaming | Rename the whole pier by a pattern, not just the berth under the pointer |
@@ -228,7 +238,7 @@ letters for itself, so Ctrl+Z there undoes the typing, not the last design step.
 | Ctrl+F | Fit the marina |
 | F1 / F2 | Shortcuts / rename |
 
-**Tool letters.** While the 3D view has the focus, a single letter picks a tool: N Navigate, X Select, C Coast,
+**Tool letters.** While the 3D view has the focus, a single letter picks a tool: N Navigate, X Select, M Move, C Coast,
 L Land, P Piers, B Berths, Y Ashore, V Dividers, T Trees, U Pedestals, R Rename, E Erase. None of them clashes with the view's
 own W A S D, and they never fire while the focus is anywhere else, so typing an "e" into a name field does not pick
 the eraser. The toolbar buttons show each tool's letter in their tooltips.

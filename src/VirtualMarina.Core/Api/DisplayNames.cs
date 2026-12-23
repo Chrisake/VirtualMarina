@@ -29,6 +29,7 @@ public static class DisplayNames
         DesignTool.EditServices => Strings.ToolEditServices,
         DesignTool.PlaceDividers => Strings.ToolPlaceDividers,
         DesignTool.SelectArea => Strings.ToolSelectArea,
+        DesignTool.MoveBerths => Strings.ToolMoveBerths,
         DesignTool.MoveReferenceImage => Strings.ToolMoveReferenceImage,
         DesignTool.MeasureScale => Strings.ToolMeasureScale,
         DesignTool.DrawShoreline => Strings.ToolDrawShoreline,

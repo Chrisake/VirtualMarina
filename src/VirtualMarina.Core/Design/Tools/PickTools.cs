@@ -184,6 +184,36 @@ internal sealed class PlantTreesTool : DesignToolHandler
     }
 }
 
+/// <summary>A tool that works on the selected berths, and selects them with a click.</summary>
+internal abstract class BerthSelectionTool : DesignToolHandler
+{
+    /// <summary>Held to add to the selection instead of replacing it.</summary>
+    protected const InputModifiers Adding = InputModifiers.Shift | InputModifiers.Control;
+
+    protected BerthSelectionTool(MarinaDesigner designer)
+        : base(designer)
+    {
+    }
+
+    /// <summary>A click selects the berth under it, or none on open water; with Shift or Ctrl it adds the berth or takes it out.</summary>
+    public override void OnClick(float x, float y, InputModifiers modifiers)
+    {
+        var berth = Marina.HitTest(x, y) is { } hit ? Marina.GetBerth(hit.BerthId) : null;
+        if ((modifiers & Adding) == 0)
+        {
+            if (berth is null) Marina.ClearSelection();
+            else if (Marina.IsSelectable(berth)) Marina.SetSelection(berth.Id);
+        }
+        else if (berth is not null && !Marina.RemoveFromSelection(berth.Id))
+        {
+            Marina.AddToSelection(berth.Id);
+        }
+    }
+
+    /// <summary>The height a berth's pad is drawn at: just above the water, or the land it is on.</summary>
+    protected float PadHeight(Berth berth) => BerthPlacement.PadHeightFor(SceneBuilder.GroundHeight(berth, Marina.GetLandArea));
+}
+
 /// <summary>
 /// <see cref="DesignTool.SelectArea"/>: drag a box to select the berths it touches, or click one; Delete then erases them.
 /// </summary>
@@ -191,10 +221,8 @@ internal sealed class PlantTreesTool : DesignToolHandler
 /// The box is kept in view pixels, upright on the screen. What it covers is worked out on the plane each berth is drawn on,
 /// so it takes the berths it is seen to touch however the view is turned or tilted, and ashore as well as afloat.
 /// </remarks>
-internal sealed class SelectAreaTool : DesignToolHandler
+internal sealed class SelectAreaTool : BerthSelectionTool
 {
-    private const InputModifiers Adding = InputModifiers.Shift | InputModifiers.Control;
-
     private Vector2? _from;
     private Vector2? _to;
     private InputModifiers _pressModifiers;
@@ -252,21 +280,6 @@ internal sealed class SelectAreaTool : DesignToolHandler
         return true;
     }
 
-    /// <summary>A click selects the berth under it, or none on open water; with Shift or Ctrl it adds the berth or takes it out.</summary>
-    public override void OnClick(float x, float y, InputModifiers modifiers)
-    {
-        var berth = Marina.HitTest(x, y) is { } hit ? Marina.GetBerth(hit.BerthId) : null;
-        if ((modifiers & Adding) == 0)
-        {
-            if (berth is null) Marina.ClearSelection();
-            else if (Marina.IsSelectable(berth)) Marina.SetSelection(berth.Id);
-        }
-        else if (berth is not null && !Marina.RemoveFromSelection(berth.Id))
-        {
-            Marina.AddToSelection(berth.Id);
-        }
-    }
-
     /// <summary>Delete erases the berths the box selected, as one step.</summary>
     public override bool Delete() => Designer.EraseSelectedBerths() > 0;
 
@@ -279,8 +292,6 @@ internal sealed class SelectAreaTool : DesignToolHandler
         foreach (var berth in Touched()) overlay.Pad(berth, PadHeight(berth) + 0.04f, OverlayColors.SelectionPreview);
         overlay.Outline(corners, y, OverlayColors.SelectionBox);
     }
-
-    private float PadHeight(Berth berth) => BerthPlacement.PadHeightFor(SceneBuilder.GroundHeight(berth, Marina.GetLandArea));
 
     /// <summary>The selectable berths the box touches as it is drawn on screen.</summary>
     private List<Berth> Touched()

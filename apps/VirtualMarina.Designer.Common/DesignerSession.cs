@@ -80,6 +80,7 @@ public sealed class DesignerSession : IDisposable
         var designer = marina.Designer;
         designer.ElementCreated += OnElementCreated;
         designer.ElementErased += OnElementErased;
+        designer.BerthsMoved += OnBerthsMoved;
         designer.TreesPlanted += OnTreesPlanted;
         designer.ActionUndone += OnActionUndone;
         designer.ActionRedone += OnActionRedone;
@@ -516,6 +517,16 @@ public sealed class DesignerSession : IDisposable
         Log.Add(DesignerLogText.Erased(e));
     }
 
+    private void OnBerthsMoved(object? sender, DesignBerthsMovedEventArgs e)
+    {
+        MarkDirty();
+
+        // A held arrow key moves them many times over; one line says it.
+        var moved = DesignerLogText.Moved(e);
+        if (Log.Latest?.Message != moved) Log.Add(moved);
+        if (e.DividersLeft.Count > 0) Report(Strings.Format(Strings.MoveDividersStayed, string.Join(", ", e.DividersLeft.Select(divider => divider.Id))));
+    }
+
     private void OnTreesPlanted(object? sender, DesignTreesPlantedEventArgs e)
     {
         MarkDirty();
@@ -553,6 +564,7 @@ public sealed class DesignerSession : IDisposable
         var designer = Marina.Designer;
         designer.ElementCreated -= OnElementCreated;
         designer.ElementErased -= OnElementErased;
+        designer.BerthsMoved -= OnBerthsMoved;
         designer.TreesPlanted -= OnTreesPlanted;
         designer.ActionUndone -= OnActionUndone;
         designer.ActionRedone -= OnActionRedone;

@@ -47,6 +47,9 @@ internal abstract class DesignToolHandler
     /// <summary>True when a left drag belongs to the tool rather than to the camera.</summary>
     public virtual bool CapturesDrag => false;
 
+    /// <summary>The same for a drag starting at a pixel, for a tool that only takes some.</summary>
+    public virtual bool CapturesDragAt(float x, float y) => CapturesDrag;
+
     /// <summary>True while such a drag is under way.</summary>
     public virtual bool IsDragging => false;
 
@@ -114,11 +117,22 @@ internal abstract class DesignToolHandler
     {
     }
 
+    /// <summary>The pointer was lost without the button being seen to go up: ends the drag where it is, unless that could do harm.</summary>
+    public virtual void LoseDrag() => EndDrag();
+
     /// <summary>Abandons a drag under way, putting back what it moved. Returns false when there was none.</summary>
     public virtual bool CancelDrag() => false;
 
     /// <summary>The Delete key. Returns true when it did something.</summary>
     public virtual bool Delete() => false;
+
+    /// <summary>An arrow key. Returns false to leave it to the camera.</summary>
+    public virtual bool OnArrow(MarinaKey key, InputModifiers modifiers) => false;
+
+    /// <summary>The tool has just been picked.</summary>
+    public virtual void OnPickedUp()
+    {
+    }
 
     /// <summary>The pointer left the view.</summary>
     public virtual void ClearHover()

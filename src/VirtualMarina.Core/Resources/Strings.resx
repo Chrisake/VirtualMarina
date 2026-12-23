@@ -233,6 +233,9 @@
   <data name="ToolSelectArea">
     <value>Select</value>
   </data>
+  <data name="ToolMoveBerths">
+    <value>Move</value>
+  </data>
   <data name="ToolMoveReferenceImage">
     <value>Move image</value>
   </data>
@@ -344,6 +347,12 @@
   <data name="HintSelectArea">
     <value>Drag a box to select the berths it touches, or click one; hold Shift or Ctrl to add to the ones already selected, or to take one out with a click.</value>
   </data>
+  <data name="HintMoveBerths">
+    <value>Drag one of the selected berths to move them along the pier; hold Shift to move them freely, Alt to stop them snapping. The arrow keys move them 10 cm, with Shift 1 m.</value>
+  </data>
+  <data name="HintMoveBerthsNone">
+    <value>Click the berth to move (Shift or Ctrl adds more), then drag it.</value>
+  </data>
   <data name="HintEditServices">
     <value>Click a berth to give it the pedestals chosen above; Alt or Ctrl changes that whole side of the pier.</value>
   </data>
@@ -452,6 +461,14 @@
   <data name="UndoEditBerth">
     <value>Edit berth {0}</value>
     <comment>{0} = the berth id.</comment>
+  </data>
+  <data name="UndoMoveBerths_One">
+    <value>Move berth {1}</value>
+    <comment>{0} = 1, {1} = the berth id.</comment>
+  </data>
+  <data name="UndoMoveBerths_Other">
+    <value>Move {0} berths</value>
+    <comment>{0} = how many berths.</comment>
   </data>
   <data name="UndoRenumberBerths_One">
     <value>Rename {0} berth on {1}</value>
@@ -1153,6 +1170,26 @@
     <value>The {0} '{1}' no longer exists.</value>
     <comment>{0} = one of the Property… names below, {1} = the element's id.</comment>
   </data>
+  <data name="ErrorMoveOverlaps">
+    <value>Berth {0} would overlap berth {1}.</value>
+    <comment>{0}, {1} = berth ids.</comment>
+  </data>
+  <data name="ErrorMoveOnto">
+    <value>Berth {0} would lie on {1}.</value>
+    <comment>{0} = the berth id, {1} = the pier or land area.</comment>
+  </data>
+  <data name="ErrorMoveOffPier">
+    <value>Berth {0} would leave its pier.</value>
+    <comment>{0} = the berth id.</comment>
+  </data>
+  <data name="ErrorMoveOffLand">
+    <value>Berth {0} would leave its land area.</value>
+    <comment>{0} = the berth id.</comment>
+  </data>
+  <data name="ErrorMoveMultiBerth">
+    <value>Berth {0} shares a boat with {1}; select them all to move them.</value>
+    <comment>{0} = the berth id, {1} = the ids of the others.</comment>
+  </data>
   <data name="ErrorPropertyChanged">
     <value>The {0} of '{1}' has been changed since.</value>
     <comment>{0} = one of the Property… names below, {1} = the element's id.</comment>
@@ -1171,6 +1208,9 @@
   </data>
   <data name="PropertyDetails">
     <value>properties</value>
+  </data>
+  <data name="PropertyPosition">
+    <value>position</value>
   </data>
   <data name="ErrorRenameToBlank">
     <value>A berth cannot be renamed to a blank name.</value>

@@ -800,6 +800,12 @@ sealed class VirtualMarina.Core.Design.DesignActionUndoneEventArgs : EventArgs
     int RemainingSteps { get; }
     string Description { get; }
 
+sealed class VirtualMarina.Core.Design.DesignBerthsMovedEventArgs : EventArgs
+    .ctor(IReadOnlyList<VirtualMarina.Core.Domain.Berth> berths, Vector2 offset, IReadOnlyList<VirtualMarina.Core.Domain.Divider> dividersLeft)
+    IReadOnlyList<VirtualMarina.Core.Domain.Berth> Berths { get; }
+    IReadOnlyList<VirtualMarina.Core.Domain.Divider> DividersLeft { get; }
+    Vector2 Offset { get; }
+
 enum VirtualMarina.Core.Design.DesignDraftChange : IComparable, IConvertible, IFormattable, ISpanFormattable
     Canceled = 2
     Completed = 3
@@ -864,6 +870,7 @@ enum VirtualMarina.Core.Design.DesignTool : IComparable, IConvertible, IFormatta
     EditServices = 10
     Erase = 4
     MeasureScale = 6
+    MoveBerths = 14
     MoveReferenceImage = 5
     Navigate = 0
     PlaceDividers = 13
@@ -950,6 +957,7 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     IReadOnlyList<Vector2>? SelectionQuad { get; }
     IReadOnlyList<Vector2>? ShorelineAwaitingSide { get; }
     IReadOnlyList<VirtualMarina.Core.Domain.Berth> CreateBerths(string pierId, VirtualMarina.Core.Domain.PierSide side, float fromAlong, float toAlong)
+    IReadOnlyList<VirtualMarina.Core.Domain.Berth> MoveBerths(IEnumerable<string> berthIds, Vector2 offset, bool leavePier = false)
     IReadOnlyList<VirtualMarina.Core.Domain.Berth> SetBerthServices(string berthId, bool wholeSide = false)
     IReadOnlyList<VirtualMarina.Core.Domain.Divider> PlaceDividers(string pierId, VirtualMarina.Core.Domain.PierSide side, float along, bool wholeRow = false)
     IReadOnlyList<VirtualMarina.Core.Domain.Divider> RemoveDividers(string pierId, VirtualMarina.Core.Domain.PierSide side, float along, bool wholeRow = false)
@@ -1012,6 +1020,7 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     event EventHandler<VirtualMarina.Core.Design.DesignActionFailedEventArgs>? ActionFailed
     event EventHandler<VirtualMarina.Core.Design.DesignActionRedoneEventArgs>? ActionRedone
     event EventHandler<VirtualMarina.Core.Design.DesignActionUndoneEventArgs>? ActionUndone
+    event EventHandler<VirtualMarina.Core.Design.DesignBerthsMovedEventArgs>? BerthsMoved
     event EventHandler<VirtualMarina.Core.Design.DesignDraftChangedEventArgs>? DraftChanged
     event EventHandler<VirtualMarina.Core.Design.DesignElementCreatedEventArgs>? ElementCreated
     event EventHandler<VirtualMarina.Core.Design.DesignElementCreatingEventArgs>? ElementCreating

@@ -55,6 +55,21 @@ internal sealed class DesignHistory
 
     public string? RedoDescription => _redo.Count > 0 ? _redo[^1].Description : null;
 
+    /// <summary>The last step made, only to be told apart from another; null when there is none.</summary>
+    internal object? LastStep => _undo.Count > 0 ? _undo[^1] : null;
+
+    /// <summary>
+    /// Joins the last step to the one before it, when that one is <paramref name="previous"/>: many small moves of a held key
+    /// are one thing to undo.
+    /// </summary>
+    internal void JoinLast(object previous)
+    {
+        if (_undo.Count < 2 || !ReferenceEquals(_undo[^2], previous)) return;
+        _undo[^2] = new Entry(_undo[^2].Description, [.. _undo[^2].Commands, .. _undo[^1].Commands]);
+        _undo.RemoveAt(_undo.Count - 1);
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
     /// <summary>Opens an action; commands recorded until it is closed become one step.</summary>
     /// <param name="description">What the step is called; null takes the name of the first action opened inside it.</param>
     /// <param name="onClosed">Called when the scope closes, whether it was completed or rolled back.</param>

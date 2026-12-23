@@ -131,6 +131,7 @@ internal sealed class MainForm : Form
         _commands[DesignerCommandId.Redo] = () => _session.Redo();
         _commands[DesignerCommandId.CancelDraft] = () => Designer.CancelDraft();
         _commands[DesignerCommandId.Rename] = () => SelectTool(DesignTool.Rename);
+        _commands[DesignerCommandId.MoveBerths] = () => SelectTool(DesignTool.MoveBerths);
         _commands[DesignerCommandId.MarinaProperties] = () => _ = _session.EditPropertiesAsync();
         _commands[DesignerCommandId.TopView] = _session.ViewTopDown;
         _commands[DesignerCommandId.FitMarina] = () => Marina.ResetCamera();
@@ -185,6 +186,9 @@ internal sealed class MainForm : Form
     {
         Designer.IsActive = true;
         Designer.Tool = tool;
+
+        // The arrow keys move the berths, and only reach the view while it has the focus.
+        if (tool == DesignTool.MoveBerths) _view.Focus();
     }
 
     private bool Confirm(string title, string message) =>
@@ -279,7 +283,7 @@ internal sealed class MainForm : Form
     private void BuildMenu()
     {
         var file = Menu(Strings.MenuFile, DesignerCommandId.New, DesignerCommandId.Open, null, DesignerCommandId.Save, DesignerCommandId.SaveAs, null, DesignerCommandId.LoadImage, null, DesignerCommandId.Exit);
-        var edit = Menu(Strings.MenuEdit, DesignerCommandId.Undo, DesignerCommandId.Redo, DesignerCommandId.CancelDraft, null, DesignerCommandId.Rename, null, DesignerCommandId.MarinaProperties);
+        var edit = Menu(Strings.MenuEdit, DesignerCommandId.Undo, DesignerCommandId.Redo, DesignerCommandId.CancelDraft, null, DesignerCommandId.MoveBerths, DesignerCommandId.Rename, null, DesignerCommandId.MarinaProperties);
         var view = Menu(Strings.MenuView, DesignerCommandId.TopView, DesignerCommandId.FitMarina, DesignerCommandId.FitImage, null, DesignerCommandId.ShowLog);
 
         // Ticked when on: they show or hide something beside the marina, rather than open a window.
@@ -340,6 +344,7 @@ internal sealed class MainForm : Form
         // Getting around, then what you place, then what you dress it with, then what you change.
         AddToolButton(DesignTool.Navigate, Strings.ToolNavigate, Strings.ToolNavigateTip);
         AddToolButton(DesignTool.SelectArea, Strings.ToolSelect, Strings.ToolSelectTip);
+        AddToolButton(DesignTool.MoveBerths, Strings.ToolMove, Strings.ToolMoveTip);
         _toolbar.Items.Add(new ToolStripSeparator());
         AddToolButton(DesignTool.DrawShoreline, Strings.ToolCoast, Strings.ToolCoastTip);
         AddToolButton(DesignTool.DrawLandArea, Strings.ToolLand, Strings.ToolLandTip);

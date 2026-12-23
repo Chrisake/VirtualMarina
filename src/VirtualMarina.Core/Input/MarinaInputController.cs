@@ -14,7 +14,8 @@ namespace VirtualMarina.Core.Input;
 /// clears the selection, Home resets the view. The popup stays anchored above its berth while the camera moves.
 /// Keys pressed with Ctrl or Alt are left to the host's own shortcuts, all but Undo and Redo (see <see cref="MarinaKeyMap"/>).
 /// While <see cref="Design.MarinaDesigner.IsActive"/> is true, clicks, double-clicks, pointer movement and Enter/Backspace/Delete/Escape/Undo/Redo
-/// go to the designer instead (camera dragging, the wheel and navigation keys work as usual).
+/// go to the designer instead (camera dragging, the wheel and navigation keys work as usual, except that the arrows move the
+/// selected berths while <see cref="Design.DesignTool.MoveBerths"/> is in hand).
 /// </remarks>
 public sealed class MarinaInputController
 {
@@ -91,7 +92,7 @@ public sealed class MarinaInputController
         _activeModifiers = modifiers;
         _downPosition = _lastPosition = new Vector2(x, y);
         _dragging = false;
-        _designerDrag = _marina.Designer.CapturesDrag(button);
+        _designerDrag = _marina.Designer.CapturesDrag(button, x, y);
         if (_designerDrag) _marina.Designer.BeginImageDrag(x, y, modifiers);
     }
 
@@ -204,7 +205,7 @@ public sealed class MarinaInputController
         if (_designerDrag)
         {
             _designerDrag = false;
-            _marina.Designer.EndImageDrag();
+            _marina.Designer.LoseImageDrag();
         }
     }
 
@@ -240,6 +241,8 @@ public sealed class MarinaInputController
         {
             return true;
         }
+
+        if (key is MarinaKey.Left or MarinaKey.Right or MarinaKey.Up or MarinaKey.Down && _marina.Designer.HandleArrow(key, modifiers)) return true;
 
         var camera = _marina.Camera;
         var orbit = (modifiers & InputModifiers.Shift) != 0;

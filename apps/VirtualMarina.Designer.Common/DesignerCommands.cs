@@ -36,6 +36,9 @@ public enum DesignerCommandId
     /// <summary>Edit ▸ Rename: picks the rename tool.</summary>
     Rename,
 
+    /// <summary>Edit ▸ Move Berths: picks the tool that moves the selected berths.</summary>
+    MoveBerths,
+
     /// <summary>Edit ▸ Properties: of the one berth selected, or else the marina's.</summary>
     MarinaProperties,
 
@@ -266,6 +269,7 @@ public static class DesignerCommands
         Command(DesignerCommandId.Redo, "redo", () => Strings.MenuRedo, ["Ctrl+Y", "Ctrl+Shift+Z"], yieldsToTextFields: true, repeats: true),
         Command(DesignerCommandId.CancelDraft, "cancelDraft", () => Strings.MenuCancelDraft, []),
         Command(DesignerCommandId.Rename, "rename", () => Strings.MenuRename, ["F2"], yieldsToTextFields: true),
+        Command(DesignerCommandId.MoveBerths, "moveBerths", () => Strings.MenuMoveBerths, []),
         Command(DesignerCommandId.MarinaProperties, "properties", () => Strings.MenuMarinaProperties, []),
         Command(DesignerCommandId.TopView, "topView", () => Strings.MenuTopView, ["Ctrl+T"], browser: ["Alt+T"]),
         Command(DesignerCommandId.FitMarina, "fitMarina", () => Strings.MenuFitMarina, ["Ctrl+F"]),
@@ -281,6 +285,7 @@ public static class DesignerCommands
         // The tools, on letters that none of the view's own keys (W A S D for moving about) use.
         Tool(DesignTool.Navigate, "N", () => Strings.ToolNavigate),
         Tool(DesignTool.SelectArea, "X", () => Strings.ToolSelect),
+        Tool(DesignTool.MoveBerths, "M", () => Strings.ToolMove),
         Tool(DesignTool.DrawShoreline, "C", () => Strings.ToolCoast),
         Tool(DesignTool.DrawLandArea, "L", () => Strings.ToolLand),
         Tool(DesignTool.DrawPier, "P", () => Strings.ToolPier),

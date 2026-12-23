@@ -36,6 +36,7 @@ public static class DesignerText
         DesignTool.EditServices => Strings.TitleServices,
         DesignTool.PlaceDividers => Strings.TitleDividers,
         DesignTool.SelectArea => Strings.TitleSelect,
+        DesignTool.MoveBerths => Strings.TitleMove,
         DesignTool.DrawShoreline => Strings.TitleCoast,
         DesignTool.MoveReferenceImage => Strings.TitleMoveImage,
         DesignTool.MeasureScale => Strings.TitleMeasureScale,

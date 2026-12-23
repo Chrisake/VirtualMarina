@@ -68,6 +68,8 @@ internal sealed class InspectorPanel : SidePanel
     // Select
     private readonly Panel _selectCard;
     private readonly Label _selectCount = Theme.Hint(string.Empty);
+    private readonly Panel _moveCard;
+    private readonly Label _moveCount = Theme.Hint(string.Empty);
 
     // Pedestals
     private readonly Panel _servicesCard;
@@ -153,11 +155,12 @@ internal sealed class InspectorPanel : SidePanel
         _servicesCard = BuildServicesCard();
         _dividersCard = BuildDividersCard();
         _selectCard = BuildSelectCard();
+        _moveCard = BuildMoveCard();
         _imageCard = BuildImageCard(out _imageMove, out _imageMeasure, out _applyScale);
         _summaryCard = BuildSummaryCard();
 
         Stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
-        foreach (var card in new[] { _landCard, _pierCard, _berthCard, _landBerthCard, _coastCard, _treeCard, _eraseCard, _renameCard, _servicesCard, _dividersCard, _selectCard, _imageCard, _summaryCard })
+        foreach (var card in new[] { _landCard, _pierCard, _berthCard, _landBerthCard, _coastCard, _treeCard, _eraseCard, _renameCard, _servicesCard, _dividersCard, _selectCard, _moveCard, _imageCard, _summaryCard })
         {
             // Top, not Fill: the column still decides the width, but the height stays the card's own.
             card.Dock = DockStyle.Top;
@@ -231,6 +234,7 @@ internal sealed class InspectorPanel : SidePanel
             _servicesCard.Visible = tool == DesignTool.EditServices;
             _dividersCard.Visible = tool == DesignTool.PlaceDividers;
             _selectCard.Visible = tool == DesignTool.SelectArea;
+            _moveCard.Visible = tool == DesignTool.MoveBerths;
             _coastCard.Visible = tool == DesignTool.DrawShoreline;
             _imageCard.Visible = tool is DesignTool.Navigate or DesignTool.MoveReferenceImage or DesignTool.MeasureScale;
             _summaryCard.Visible = tool is DesignTool.Navigate or DesignTool.Erase;
@@ -238,7 +242,7 @@ internal sealed class InspectorPanel : SidePanel
             _coastScenery.SelectedItem = Choice.Of(_coastScenery, designer.Scenery);
             _coastRemove.Enabled = Marina.Shoreline is not null;
             _coastState.Text = DesignerText.CoastState(Marina);
-            _selectCount.Text = Strings.Format(Strings.SelectCount, Marina.SelectedBerths.Count);
+            _selectCount.Text = _moveCount.Text = Strings.Format(Strings.SelectCount, Marina.SelectedBerths.Count);
 
             _landKind.SelectedItem = Choice.Of(_landKind, designer.LandKind);
             SetNumber(_landHeight, designer.LandHeight);
@@ -408,6 +412,15 @@ internal sealed class InspectorPanel : SidePanel
         var card = Theme.Card(Strings.CardSelect, out var table);
         Theme.FullRow(table, Theme.Hint(Strings.SelectHint));
         Theme.FullRow(table, _selectCount);
+        return card;
+    }
+
+    private Panel BuildMoveCard()
+    {
+        var card = Theme.Card(Strings.CardMove, out var table);
+        Theme.FullRow(table, Theme.Hint(Strings.MoveHint));
+        Theme.FullRow(table, Theme.Hint(Strings.MoveKeysHint));
+        Theme.FullRow(table, _moveCount);
         return card;
     }
 
