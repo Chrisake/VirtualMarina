@@ -38,7 +38,7 @@
     "hinterlandScenery": { "enum": [ "None", "Countryside", "Fields", "Town" ] },
     "treeShape": { "enum": [ "Broadleaf", "Conifer", "Palm", "Cypress", "Cherry" ] },
     "pierType": { "enum": [ "FloatingWooden", "FloatingConcrete", "Concrete" ] },
-    "pierSides": { "enum": [ "Left", "Right", "Both" ] },
+    "pierSides": { "enum": [ "Left", "Right", "Both", "Head", "LeftAndHead", "RightAndHead", "All" ] },
     "pierServices": { "enum": [ "None", "Power", "Water", "PowerAndWater" ] },
     "dividerType": { "enum": [ "FingerPier", "Piles", "Boom", "SinglePile" ] },
     "berthStatus": { "enum": [ "Free", "Occupied", "Reserved", "TemporarilyFree" ] },
@@ -391,7 +391,8 @@
         "increment": { "type": "integer" },
         "numberDigits": { "type": "integer" },
         "leftSide": { "type": "string" },
-        "rightSide": { "type": "string" }
+        "rightSide": { "type": "string" },
+        "headSide": { "type": "string" }
       }
     },
     "referenceImage": {

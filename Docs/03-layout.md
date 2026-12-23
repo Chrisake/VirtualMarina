@@ -83,7 +83,7 @@ Useful when your ERP stores only berth numbers and pier dimensions.
 | `Type` | `PierType`: controls the look and the default deck height |
 | `DeckHeight` | Deck height above water; defaults from `Type` unless set |
 | `PilingSpacing` | Column spacing (`Concrete`) or cleat spacing (`FloatingConcrete`); default 6 m |
-| `BerthingSides` | `PierSides.Both` (default), `Left` or `Right`: see [Single-sided piers](#single-sided-piers) |
+| `BerthingSides` | `PierSides.Both` (left and right, the default), `Left` or `Right`: see [Single-sided piers](#single-sided-piers). `All`, `LeftAndHead`, `RightAndHead` and `Head` add the seaward end: see [Berths at the head](#berths-at-the-head) |
 | `Services` | `PierServices.None` (default), `Power`, `Water` or `PowerAndWater`: see [Power and water pedestals](#power-and-water-pedestals) |
 | `HasBerthsOn(side)` | True when boats can berth on that side |
 | `WithCenter(center)` | Copy moved to a new center |
@@ -117,6 +117,29 @@ builder.AddPier(pontoon, pier => pier.AddBerths(PierSide.Right, 9, 5, 10));
   puts existing names right after a pier changes which sides it berths on.
 - `PierBuilder.AddBerths`, `BerthGenerator.AtPier`, `AlongPier` and `DividersAlongPier` throw `InvalidOperationException` for the closed side. Berths placed by absolute position aren't checked, so guest berths off the pier's end still work.
 - `PierUpdate.BerthingSides` changes it at runtime; existing berths are not moved or removed.
+
+### Berths at the head
+
+A pier wide enough for it can take boats at its **head** as well: the seaward end, across its width, with their bows to the pier.
+
+```csharp
+var wide = new Pier("T", "Pier T", new Vector2(0, 0), 0, 60, 16, PierType.Concrete) { BerthingSides = PierSides.All };
+builder.AddPier(wide, pier => pier
+    .AddBerths(PierSide.Left, 12, 5, 12, startOffset: 0)
+    .AddBerths(PierSide.Head, 3, 5, 12, startOffset: 0.5f));   // T-H01, T-H02, T-H03
+```
+
+- **`PierSides.Both` means left and right, as it always has.** It does not include the head, so existing layouts, files and
+  code that compares with `Both` keep their meaning. Ask for the head with `All` (both sides and the head), `LeftAndHead`,
+  `RightAndHead` or `Head`.
+- Distances along the head (`startOffset`, `offsetAlong`, `fromAlong`) are measured from the corner of the left side to the
+  corner of the right, so they run from 0 to `Pier.Width`. The builder places what it is asked for; `startOffset` is 2 m unless you
+  set it, so give it one that suits the width. The [designer](12-designer.md) only adds berths that fit whole.
+- Berths at the head are named with an `H`: `T-H01`. Opening the head leaves the names down the sides as they were: on a pier with
+  berths on the left and at the head, the left ones are still `T-01`, `T-02`.
+- A berth counts as being at the head when its middle lies off the end of the pier, within its width, and the pier takes boats
+  there. A guest berth placed by hand off the end of any other pier is treated as before.
+- Kerbs, fenders, bollards and pedestals are drawn along the head too.
 
 ### Power and water pedestals
 

@@ -645,7 +645,7 @@ Runtime      {4}
     <value>Berths</value>
   </data>
   <data name="PierBerthsTip">
-    <value>A pier along a quay wall or a mole only takes boats on its water side.</value>
+    <value>A pier along a quay wall or a mole only takes boats on its water side. A wide one can take them at its head too: the seaward end, across its width.</value>
   </data>
   <data name="PierHint">
     <value>Click the shore end, then the far end. The pier squares up with the quay and the piers already there — hold Alt to draw it at any angle, Shift for 15° steps.</value>
@@ -691,7 +691,7 @@ Runtime      {4}
     <value>Power and water points, placed between every two berths of the pier.</value>
   </data>
   <data name="BerthHint">
-    <value>Click beside a pier where the row starts, then where it ends. Clear the tick above to start the row exactly where you click.</value>
+    <value>Click beside a pier where the row starts, then where it ends. Clear the tick above to start the row exactly where you click. For berths at the head of a pier drawn without them, click the pier with the Rename tool and let it take boats there.</value>
   </data>
   <data name="BerthNamingHeading">
     <value>Names</value>
@@ -700,7 +700,7 @@ Runtime      {4}
     <value>Pattern</value>
   </data>
   <data name="BerthNamePatternTip">
-    <value>Name of each new berth. {pier} is the pier, {pierName} its name, {side} the side (L or R) and {number} the running number.</value>
+    <value>Name of each new berth. {pier} is the pier, {pierName} its name, {side} the side (L, R, or H at the head) and {number} the running number.</value>
   </data>
   <data name="BerthStartNumber">
     <value>Start at</value>
@@ -846,6 +846,9 @@ Runtime      {4}
   <data name="RenamePierIdQuestion">
     <value>Its id, which its berths and dividers point at:</value>
   </data>
+  <data name="RenamePierSidesQuestion">
+    <value>Where boats berth:</value>
+  </data>
   <data name="RenameBerthsTitle">
     <value>Rename the berths on pier {0}</value>
     <comment>{0} = the pier id.</comment>
@@ -880,6 +883,10 @@ Change the pattern and try again.</value>
   <data name="LogPierIdChanged">
     <value>Pier id {0} is now {1}</value>
     <comment>{0} = the old id, {1} = the new one.</comment>
+  </data>
+  <data name="LogPierSides">
+    <value>Pier {0}: {1}</value>
+    <comment>{0} = the pier id, {1} = where its boats berth, e.g. Boats on both sides and at the head.</comment>
   </data>
   <data name="TitleRename">
     <value>Rename</value>

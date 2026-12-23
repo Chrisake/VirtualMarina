@@ -225,6 +225,14 @@ internal static class DesignProperties
         (marina, pier) => marina.UpdatePier(pier),
         EqualityComparer<PierServices>.Default);
 
+    public static readonly PropertyAccess<Pier, PierSides> PierBerthingSides = new(
+        static () => Strings.PropertyBerthingSides,
+        (marina, id) => marina.GetPier(id),
+        pier => pier.BerthingSides,
+        (pier, sides) => pier with { BerthingSides = sides },
+        (marina, pier) => marina.UpdatePier(pier),
+        EqualityComparer<PierSides>.Default);
+
     public static readonly PropertyAccess<Berth, PierServices?> BerthServices = new(
         static () => Strings.PropertyPedestals,
         (marina, id) => marina.GetBerth(id),

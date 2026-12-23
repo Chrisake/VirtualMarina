@@ -76,7 +76,7 @@ public sealed partial class MarinaDesigner
         set => SetSetting(ref _pierWidth, DesignerDefaults.PierWidth.Require(value));
     }
 
-    /// <summary>Berthing sides of new piers (<see cref="Pier.BerthingSides"/>). Default <see cref="PierSides.Both"/>.</summary>
+    /// <summary>Berthing sides of new piers (<see cref="Pier.BerthingSides"/>). Default <see cref="PierSides.Both"/>, which leaves the head out.</summary>
     public PierSides PierBerthingSides
     {
         get => _pierSides;

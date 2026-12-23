@@ -44,45 +44,28 @@ internal sealed class BerthPlanner
     /// <summary>
     /// The berths a row between two distances along a pier would add: one every width + gap meters, lined up with the
     /// existing berths on that side unless the settings say otherwise, skipping the places already taken. They have no
-    /// finger piers of their own, and no dividers come with them. They come, and are numbered, in the direction the row is
+    /// finger piers of their own, and no dividers come with them. At the head only berths that fit whole within the pier's width
+    /// are laid, in the middle of it when there are none to line up with yet. They come, and are numbered, in the direction the row is
     /// drawn: from <paramref name="fromAlong"/> toward <paramref name="toAlong"/>, whichever way along the pier that is.
     /// </summary>
     /// <param name="pier">The pier.</param>
     /// <param name="side">Its side.</param>
-    /// <param name="fromAlong">Where the row begins, from the pier's start.</param>
+    /// <param name="fromAlong">Where the row begins, from the pier's start; at the head, from its left corner.</param>
     /// <param name="toAlong">Where it ends.</param>
     /// <param name="settings">How the berths are sized, spaced and named.</param>
     /// <param name="preview">True for the preview under the pointer: uses what was cached about the pier, and leaves the berths unnamed.</param>
     public IReadOnlyList<Berth> Plan(Pier pier, PierSide side, float fromAlong, float toAlong, BerthRowSettings settings, bool preview)
     {
         var width = settings.Width;
-        var gap = settings.Gap;
-        var pitch = width + gap;
+        var pitch = width + settings.Gap;
         var occupied = preview ? PreviewOccupancy(pier, side) : Occupancy.Of(_marina, pier, side);
+        var edge = PierEdge.Of(pier, side);
 
-        var lo = MathF.Min(fromAlong, toAlong);
-        var hi = MathF.Max(fromAlong, toAlong);
-        float first;
-        float last;
-        if (settings.Align)
-        {
-            // Line up with the nearest existing berth edge on this side, or with the pier's start.
-            var origin = occupied.NearestSlotEdge(fromAlong, gap);
-            first = origin + MathF.Floor((lo - origin) / pitch + 1e-4f) * pitch;
-            last = MathF.Max(origin + MathF.Ceiling((hi - origin) / pitch - 1e-4f) * pitch, first + pitch);
-        }
-        else
-        {
-            // The row starts exactly where the user clicked, at any offset from the pier's start.
-            first = lo;
-            last = MathF.Max(hi, first + pitch);
-        }
-
+        var (first, last) = Reach(edge, occupied, fromAlong, toAlong, settings);
         var offsets = new List<float>();
         for (var offset = first; offset < last - 1e-3f && offsets.Count < MaxRow; offset += pitch)
         {
-            var center = offset + width * 0.5f;
-            if (center < -1e-3f || center > pier.Length + 1e-3f) continue;
+            if (!edge.Holds(offset, offset + width)) continue;
             if (occupied.Overlaps(offset, offset + width)) continue;
             offsets.Add(offset);
         }
@@ -103,6 +86,43 @@ internal sealed class BerthPlanner
         }
 
         return berths;
+    }
+
+    /// <summary>Where the first berth of a row starts, and how far the row goes.</summary>
+    private static (float First, float Last) Reach(PierEdge edge, Occupancy occupied, float fromAlong, float toAlong, BerthRowSettings settings)
+    {
+        var (width, gap) = (settings.Width, settings.Gap);
+        var pitch = width + gap;
+        var atHead = edge.Side == PierSide.Head;
+        var lo = MathF.Min(fromAlong, toAlong);
+        var hi = MathF.Max(fromAlong, toAlong);
+        if (!settings.Align)
+        {
+            // The row starts exactly where the user clicked, at any offset from the pier's start; at the head, where it still fits.
+            var start = atHead && edge.Length >= width ? MathF.Min(lo, edge.Length - width) : lo;
+            return (start, MathF.Max(hi, start + pitch));
+        }
+
+        // Line up with the nearest existing berth edge on this side, or with the pier's start (at the head, with its middle).
+        var origin = occupied.NearestSlotEdge(fromAlong, gap, atHead ? CenteredStart(edge.Length, width, gap) : 0f);
+        var index = MathF.Floor((lo - origin) / pitch + 1e-4f);
+        if (atHead)
+        {
+            // A head is short, so a click anywhere on it reaches the nearest place that fits.
+            var least = MathF.Ceiling(-origin / pitch - 1e-3f);
+            var most = MathF.Floor((edge.Length - width - origin) / pitch + 1e-3f);
+            if (least <= most) index = Math.Clamp(index, least, most);
+        }
+
+        var first = origin + index * pitch;
+        return (first, MathF.Max(origin + MathF.Ceiling((hi - origin) / pitch - 1e-4f) * pitch, first + pitch));
+    }
+
+    /// <summary>Where a row filling as much as it can of an edge starts for the water left over to be the same at both ends.</summary>
+    private static float CenteredStart(float length, float width, float gap)
+    {
+        var count = MathF.Floor((length + gap) / (width + gap) + 1e-3f);
+        return count < 1f ? 0f : (length - (count * (width + gap) - gap)) * 0.5f;
     }
 
     /// <summary>
@@ -213,15 +233,14 @@ internal sealed class BerthPlanner
         public static Occupancy Of(MarinaVisualizer marina, Pier pier, PierSide side)
         {
             var spans = new List<(float Min, float Max)>();
+            var edge = PierEdge.Of(pier, side);
             foreach (var berth in marina.GetBerthsByPier(pier.Id))
             {
-                if (PierGeometry.SideOf(pier, berth.Center) != side) continue;
-                var along = Vector2.Dot(berth.Center - pier.Start, pier.Direction);
-                var extent = MathF.Abs(Vector2.Dot(berth.Right, pier.Direction)) * berth.Width * 0.5f +
-                    MathF.Abs(Vector2.Dot(berth.Forward, pier.Direction)) * berth.Length * 0.5f;
+                if (PierEdge.SideOf(pier, berth.Center) != side) continue;
+                var span = edge.Span(berth);
 
                 // A sliver can never overlap a berth by more than the tolerance, so it is left out.
-                if (extent * 2f > OverlapTolerance) spans.Add((along - extent, along + extent));
+                if (span.Max - span.Min > OverlapTolerance) spans.Add(span);
             }
 
             return new Occupancy(pier, spans);
@@ -238,10 +257,10 @@ internal sealed class BerthPlanner
             return count > 0 && _reach[count - 1] > min + OverlapTolerance;
         }
 
-        /// <summary>The existing slot edge — a berth's near edge, or one gap past its far edge — nearest <paramref name="along"/>; 0 without berths.</summary>
-        public float NearestSlotEdge(float along, float gap)
+        /// <summary>The existing slot edge — a berth's near edge, or one gap past its far edge — nearest <paramref name="along"/>; <paramref name="empty"/> without berths.</summary>
+        public float NearestSlotEdge(float along, float gap, float empty)
         {
-            var origin = 0f;
+            var origin = empty;
             var nearest = float.MaxValue;
             foreach (var (min, max) in Spans)
             {

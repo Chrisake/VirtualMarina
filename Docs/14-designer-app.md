@@ -61,10 +61,20 @@ value in with the wheel.
 
 The picture is saved with the design, so it can be traced further or checked against later.
 
+## Berths at the head of a pier
+
+A wide pier can take boats at its head too: the end toward the sea, across its width. For a new pier, choose it under
+**Berths** on the Pier panel, for example **Boats on both sides and at the head**. For a pier already drawn, click the pier
+with **Rename** and choose it under **Where boats berth**. Then pick **Berths** and click off the end of the pier where the
+row starts and where it ends.
+
+Only berths that fit whole within the pier's width are added; a pier narrower than one berth gets none. A side that still has
+berths cannot be closed until they are moved or erased.
+
 ## Moving berths
 
 Select one or more berths with **Select**, then pick **Move** (M, or **Edit ▸ Move Berths**) and drag one of them. Berths
-on a pier move along it and snap to the edge of the next berth; Shift moves them freely. The outline turns red where they
+on a pier move along it (at its head, across it) and snap to the edge of the next berth; Shift moves them freely. The outline turns red where they
 cannot go — over another berth, past the end of the pier, off their land area — and letting go there moves nothing. Esc
 cancels a drag, and Undo puts all of them back together. After a drag the application returns to **Select**, so berths
 are not moved again by mistake. Dividers stay where they are, and a notice names the ones left behind.
@@ -78,7 +88,7 @@ The Berths panel has a **Names** section deciding what the berths drawn next are
 
 | Field | What it does |
 |---|---|
-| **Pattern** | The name itself. `{pier}` is the pier, `{pierName}` its name, `{side}` the side (L or R), `{number}` the running number |
+| **Pattern** | The name itself. `{pier}` is the pier, `{pierName}` its name, `{side}` the side (L, R, or H at the head), `{number}` the running number |
 | **Start at** | The number the first new berth gets |
 | **Count by** | The step from one berth to the next: 1 gives 1, 2, 3; 2 gives 1, 3, 5 |
 | **Digits** | Leading zeros: 2 writes 1 as `01` |
@@ -100,7 +110,7 @@ The **Rename** tool (or Edit ▸ Rename, F2) does three different things dependi
 | Click | What it asks for |
 |---|---|
 | A berth | Its new name |
-| A pier | The pier's name, its id, and the pattern its berths are named by |
+| A pier | The pier's name, its id, the pattern its berths are named by, and where boats berth |
 | A berth with **Alt** held | A naming pattern for that berth's whole pier |
 
 **One berth.** A berth's name is also its id, so a name already in use is refused and the dialog asks again. The name

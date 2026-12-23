@@ -274,6 +274,19 @@
   <data name="PierSidesRight">
     <value>Boats on the right only</value>
   </data>
+  <data name="PierSidesHead">
+    <value>Boats at the head only</value>
+  </data>
+  <data name="PierSidesLeftAndHead">
+    <value>Boats on the left and at the head</value>
+  </data>
+  <data name="PierSidesRightAndHead">
+    <value>Boats on the right and at the head</value>
+  </data>
+  <data name="PierSidesAll">
+    <value>Boats on both sides and at the head</value>
+    <comment>The head of a pier is its seaward end, across its width.</comment>
+  </data>
   <!-- Land surfaces -->
   <data name="LandKindQuay">
     <value>Quay or pier head</value>
@@ -510,6 +523,10 @@
     <value>Rename pier {0} to {1}</value>
     <comment>{0} = the old pier name, {1} = the new one.</comment>
   </data>
+  <data name="UndoPierSides">
+    <value>Change the berthing sides of pier {0}</value>
+    <comment>{0} = the pier name.</comment>
+  </data>
   <data name="ElementBerth">
     <value>berth {0}</value>
     <comment>{0} = berth name. Reads as part of "Erase berth A-1".</comment>
@@ -529,6 +546,10 @@
   <data name="OverlayBerthCount">
     <value>{0} BERTHS</value>
     <comment>Preview of a row of berths; {0} = how many. The overlay font has capitals, digits and a little punctuation only; anything else shows as a question mark.</comment>
+  </data>
+  <data name="OverlayNoBerthsAtHead">
+    <value>NO BERTHS AT THE HEAD OF THIS PIER</value>
+    <comment>Beside the pointer, off the head of a pier that takes no boats there. Capitals, digits and a little punctuation only.</comment>
   </data>
   <data name="OverlayLandBerth">
     <value>{0} X {1} M AT {2}</value>
@@ -859,7 +880,7 @@
     <comment>{0} = pier id, {1} = the type given. A validation or file error shown to the user.</comment>
   </data>
   <data name="ErrorPierSides">
-    <value>Pier '{0}' berthing sides must be Left, Right or Both.</value>
+    <value>Pier '{0}' berthing sides must be Left, Right, Both or Head, or a mix of them.</value>
     <comment>{0} = pier id. A validation or file error shown to the user.</comment>
   </data>
   <data name="ErrorPierUnknownServices">
@@ -1071,6 +1092,14 @@
     <value>Pier '{0}' has no berths on the {1} side.</value>
     <comment>{0} = pier id, {1} = SideLeft or SideRight.</comment>
   </data>
+  <data name="ErrorPierNoBerthsAtHead">
+    <value>Pier '{0}' takes no berths at its head.</value>
+    <comment>{0} = pier id. The head is the seaward end of the pier.</comment>
+  </data>
+  <data name="ErrorPierSidesInUse">
+    <value>Pier '{0}' still has berths where it would no longer take boats: {1}. Move or erase them first.</value>
+    <comment>{0} = pier id, {1} = berth ids, comma separated.</comment>
+  </data>
   <data name="ErrorPierSingleSided">
     <value>Pier '{0}' is single-sided ({1}); it has no berths on the {2} side.</value>
     <comment>{0} = pier id, {1} and {2} = SideLeft or SideRight.</comment>
@@ -1205,6 +1234,9 @@
   </data>
   <data name="PropertyPedestals">
     <value>pedestals</value>
+  </data>
+  <data name="PropertyBerthingSides">
+    <value>berthing sides</value>
   </data>
   <data name="PropertyDetails">
     <value>properties</value>

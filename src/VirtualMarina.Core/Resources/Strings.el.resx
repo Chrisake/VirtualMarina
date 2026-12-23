@@ -255,6 +255,18 @@
   <data name="PierSidesRight">
     <value>Σκάφη μόνο δεξιά</value>
   </data>
+  <data name="PierSidesHead">
+    <value>Σκάφη μόνο στην κεφαλή</value>
+  </data>
+  <data name="PierSidesLeftAndHead">
+    <value>Σκάφη αριστερά και στην κεφαλή</value>
+  </data>
+  <data name="PierSidesRightAndHead">
+    <value>Σκάφη δεξιά και στην κεφαλή</value>
+  </data>
+  <data name="PierSidesAll">
+    <value>Σκάφη και στις δύο πλευρές και στην κεφαλή</value>
+  </data>
   <data name="LandKindQuay">
     <value>Κρηπίδωμα ή ακρομώλιο</value>
   </data>
@@ -459,6 +471,9 @@
   <data name="UndoRenamePier">
     <value>Μετονομασία προβλήτας {0} σε {1}</value>
   </data>
+  <data name="UndoPierSides">
+    <value>Αλλαγή πλευρών ελλιμενισμού της προβλήτας {0}</value>
+  </data>
   <data name="ElementBerth">
     <value>θέση {0}</value>
   </data>
@@ -473,6 +488,9 @@
   </data>
   <data name="OverlayBerthCount">
     <value>{0} ΘΕΣΕΙΣ</value>
+  </data>
+  <data name="OverlayNoBerthsAtHead">
+    <value>Η ΚΕΦΑΛΗ ΔΕΝ ΔΕΧΕΤΑΙ ΘΕΣΕΙΣ</value>
   </data>
   <data name="OverlayLandBerth">
     <value>{0} X {1} M ΣΤΙΣ {2}</value>
@@ -721,7 +739,7 @@
     <value>Η προβλήτα «{0}» έχει άγνωστο τύπο «{1}».</value>
   </data>
   <data name="ErrorPierSides">
-    <value>Οι πλευρές ελλιμενισμού της προβλήτας «{0}» πρέπει να είναι αριστερή, δεξιά ή και οι δύο.</value>
+    <value>Οι πλευρές ελλιμενισμού της προβλήτας «{0}» πρέπει να είναι αριστερή, δεξιά, κεφαλή ή συνδυασμός τους.</value>
   </data>
   <data name="ErrorPierUnknownServices">
     <value>Η προβλήτα «{0}» έχει άγνωστες παροχές «{1}».</value>
@@ -882,6 +900,12 @@
   <data name="ErrorPierNoBerthsOnSide">
     <value>Η προβλήτα «{0}» δεν έχει θέσεις στην {1} πλευρά.</value>
   </data>
+  <data name="ErrorPierNoBerthsAtHead">
+    <value>Η προβλήτα «{0}» δεν δέχεται θέσεις στην κεφαλή της.</value>
+  </data>
+  <data name="ErrorPierSidesInUse">
+    <value>Η προβλήτα «{0}» έχει ακόμη θέσεις εκεί όπου δεν θα δέχεται πια σκάφη: {1}. Μετακινήστε τες ή διαγράψτε τες πρώτα.</value>
+  </data>
   <data name="ErrorPierSingleSided">
     <value>Η προβλήτα «{0}» έχει θέσεις μόνο από τη μία πλευρά ({1})· δεν έχει θέσεις στην {2} πλευρά.</value>
   </data>
@@ -986,6 +1010,9 @@
   </data>
   <data name="PropertyPedestals">
     <value>πίλαρ</value>
+  </data>
+  <data name="PropertyBerthingSides">
+    <value>πλευρές ελλιμενισμού</value>
   </data>
   <data name="PropertyDetails">
     <value>ιδιότητες</value>

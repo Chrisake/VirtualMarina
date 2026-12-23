@@ -42,7 +42,7 @@ internal sealed class BerthsTool : DraftTool
             return;
         }
 
-        Designer.TryCreate(() => Designer.CreateBerths(anchor.PierId, anchor.Side, anchor.Along, PierGeometry.Along(pier, pointer)).Count > 0);
+        Designer.TryCreate(() => Designer.CreateBerths(anchor.PierId, anchor.Side, anchor.Along, PierEdge.Of(pier, anchor.Side).ClampedAlong(pointer)).Count > 0);
         if (HasDraft) Designer.FinishDraft(DesignDraftChange.Canceled);
     }
 
@@ -58,7 +58,7 @@ internal sealed class BerthsTool : DraftTool
         if (Pointer is not { } pointer) return;
 
         var target = _anchor is { } anchor && Marina.GetPier(anchor.PierId) is { } anchored
-            ? (Pier: anchored, anchor.Side, Along: PierGeometry.Along(anchored, pointer))
+            ? (Pier: anchored, anchor.Side, Along: PierEdge.Of(anchored, anchor.Side).ClampedAlong(pointer))
             : Target(pointer);
         if (target is not { } t)
         {
@@ -68,9 +68,10 @@ internal sealed class BerthsTool : DraftTool
 
         if (!t.Pier.HasBerthsOn(t.Side))
         {
-            var edge = t.Pier.Right * (t.Side == PierSide.Right ? 1f : -1f) * (t.Pier.Width * 0.5f + overlay.LineWidth);
-            overlay.Line(t.Pier.Start + edge, t.Pier.End + edge, t.Pier.DeckHeight + 0.1f, OverlayColors.Invalid);
+            var edge = PierEdge.Of(t.Pier, t.Side);
+            overlay.Line(edge.At(0f, overlay.LineWidth), edge.At(edge.Length, overlay.LineWidth), t.Pier.DeckHeight + 0.1f, OverlayColors.Invalid);
             overlay.Dot(pointer, 0.4f, OverlayColors.Invalid);
+            if (t.Side == PierSide.Head) overlay.Text(Strings.OverlayNoBerthsAtHead, pointer, 0.5f, OverlayColors.Text);
             return;
         }
 

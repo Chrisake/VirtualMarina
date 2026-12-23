@@ -149,10 +149,14 @@ internal sealed class PierTool : DraftTool
         var sides = Designer.PierBerthingSides;
         if (sides != PierSides.Both)
         {
-            // Mark the open side with a strip along its edge.
-            var right = -MarinaMath.HeadingToRight(heading) * (sides == PierSides.Right ? 1f : -1f); // Pier.Right
-            var edge = right * (width * 0.5f + overlay.LineWidth);
-            overlay.Line(start + edge, pointer + edge, deck + 0.1f, OverlayColors.BerthPreview with { W = 0.95f });
+            // Mark the open sides with a strip along their edges.
+            var pier = new Pier("preview", "preview", start, heading, length, width) { BerthingSides = sides };
+            foreach (var side in new[] { PierSide.Left, PierSide.Right, PierSide.Head })
+            {
+                if (!pier.HasBerthsOn(side)) continue;
+                var edge = PierEdge.Of(pier, side);
+                overlay.Line(edge.At(0f, overlay.LineWidth), edge.At(edge.Length, overlay.LineWidth), deck + 0.1f, OverlayColors.BerthPreview with { W = 0.95f });
+            }
         }
 
         overlay.Text(DesignOverlay.Meters(length), pointer, deck + 0.2f, OverlayColors.Text);

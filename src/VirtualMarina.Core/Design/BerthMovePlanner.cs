@@ -57,14 +57,17 @@ internal static class BerthMovePlanner
     /// </summary>
     /// <param name="marina">The marina.</param>
     /// <param name="pier">The pier they move along.</param>
+    /// <param name="side">The side of it they move along: berths at the head and berths down a side do not move the same way.</param>
     /// <param name="moving">The berths being moved; those of other piers are passed over.</param>
     /// <param name="along">How far the pointer has taken them.</param>
     /// <param name="gap">The water left between the berths of a row.</param>
-    public static float? NearestFit(MarinaVisualizer marina, Pier pier, IReadOnlyList<Berth> moving, float along, float gap)
+    public static float? NearestFit(MarinaVisualizer marina, Pier pier, PierSide side, IReadOnlyList<Berth> moving, float along, float gap)
     {
         var ids = new HashSet<string>(moving.Select(berth => berth.Id), StringComparer.OrdinalIgnoreCase);
         var row = marina.GetBerthsByPier(pier.Id)
-            .Select(berth => (Moves: ids.Contains(berth.Id), Side: PierGeometry.SideOf(pier, berth.Center), Span: Span(pier, berth)))
+            .Select(berth => (Moves: ids.Contains(berth.Id), Edge: PierEdge.Of(pier, berth), Berth: berth))
+            .Where(entry => (entry.Edge.Side == PierSide.Head) == (side == PierSide.Head))
+            .Select(entry => (entry.Moves, entry.Edge.Side, Span: entry.Edge.Span(entry.Berth)))
             .ToArray();
         float? best = null;
         foreach (var mover in row.Where(entry => entry.Moves))
@@ -103,8 +106,9 @@ internal static class BerthMovePlanner
         if (berth.PierId is { } pierId && marina.GetPier(pierId) is { } own)
         {
             var offset = moved.Center - berth.Center;
-            var sideways = MathF.Abs(Vector2.Dot(offset, own.Right));
-            if ((!leavePier && sideways > LineTolerance) || (IsBeside(own, berth) && !IsBeside(own, moved)))
+            var edge = PierEdge.Of(own, berth);
+            var sideways = MathF.Abs(Vector2.Dot(offset, edge.Outward));
+            if ((!leavePier && sideways > LineTolerance) || (IsBeside(edge, berth) && !IsBeside(edge, moved)))
             {
                 return Strings.Format(Strings.ErrorMoveOffPier, berth.Id);
             }
@@ -124,20 +128,13 @@ internal static class BerthMovePlanner
         return null;
     }
 
-    /// <summary>True when the middle of the berth is level with the pier, not past either end: the rule rows are drawn by.</summary>
-    private static bool IsBeside(Pier pier, Berth berth)
+    /// <summary>True when the berth is level with its edge of the pier, not past either end: the rule rows are drawn by.</summary>
+    private static bool IsBeside(PierEdge edge, Berth berth)
     {
-        var along = Vector2.Dot(berth.Center - pier.Start, pier.Direction);
-        return along >= -LineTolerance && along <= pier.Length + LineTolerance;
-    }
-
-    /// <summary>The stretch of the pier a berth takes up, from the pier's start.</summary>
-    private static (float Min, float Max) Span(Pier pier, Berth berth)
-    {
-        var along = Vector2.Dot(berth.Center - pier.Start, pier.Direction);
-        var extent = MathF.Abs(Vector2.Dot(berth.Right, pier.Direction)) * berth.Width * 0.5f +
-            MathF.Abs(Vector2.Dot(berth.Forward, pier.Direction)) * berth.Length * 0.5f;
-        return (along - extent, along + extent);
+        // Out past the other end of the pier is not at its head; down a side a berth may cross to the other one.
+        if (edge.Side == PierSide.Head && edge.Beyond(berth.Center) < 0f) return false;
+        var (min, max) = edge.Span(berth);
+        return edge.Holds(min, max);
     }
 
     /// <summary>True when the rectangles share more than an edge.</summary>

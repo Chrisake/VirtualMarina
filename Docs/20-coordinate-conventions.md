@@ -50,6 +50,7 @@ Camera **yaw** is different in kind: it says where the camera *stands* around it
 | **`Pier.Right`** | **`(−cos h, sin h)`** | **−X, west** | the true right-hand side walking from shore end to sea end |
 | `Pier.SideNormal(PierSide.Left)` | `= Pier.LocalX` | +X, east | out across the left side, where its berths lie |
 | `Pier.SideNormal(PierSide.Right)` | `= Pier.Right` | −X, west | out across the right side |
+| `Pier.SideNormal(PierSide.Head)` | `= Pier.Direction` | +Z, south | out off the head, the seaward end |
 
 So `Pier.Right == −Pier.LocalX`, while `Berth.Right == Berth.LocalX`. Both names are kept because designs, files and host code depend on them. In new code prefer the names that cannot be misread: **`LocalX`** for the axis, and **`Pier.SideNormal(side)`** for "the direction of that side of the pier".
 

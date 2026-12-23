@@ -777,6 +777,9 @@ internal static class Strings
     /// <summary>"Its id, which its berths and dividers point at:"</summary>
     internal static string RenamePierIdQuestion => Get("RenamePierIdQuestion");
 
+    /// <summary>"Where boats berth:"</summary>
+    internal static string RenamePierSidesQuestion => Get("RenamePierSidesQuestion");
+
     /// <summary>"Rename the berths on pier {0}"</summary>
     internal static string RenameBerthsTitle => Get("RenameBerthsTitle");
 
@@ -803,6 +806,9 @@ internal static class Strings
 
     /// <summary>"Pier id {0} is now {1}"</summary>
     internal static string LogPierIdChanged => Get("LogPierIdChanged");
+
+    /// <summary>"Pier {0}: {1}"</summary>
+    internal static string LogPierSides => Get("LogPierSides");
 
     /// <summary>"Rename"</summary>
     internal static string TitleRename => Get("TitleRename");

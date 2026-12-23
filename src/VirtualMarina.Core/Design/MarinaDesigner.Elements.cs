@@ -153,12 +153,49 @@ public sealed partial class MarinaDesigner
     }
 
     /// <summary>
+    /// Changes which sides of a pier take boats (<see cref="Pier.BerthingSides"/>), its head included, and records the change for
+    /// <see cref="Undo"/>. No berth is moved or renamed. Returns the pier as it now stands.
+    /// </summary>
+    /// <param name="pierId">The pier.</param>
+    /// <param name="sides">The sides that take boats.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="sides"/> names no side, or one there is not.</exception>
+    /// <exception cref="KeyNotFoundException">No pier has this id.</exception>
+    /// <exception cref="InvalidOperationException">The pier has berths on a side that would no longer take any.</exception>
+    /// <example><code>designer.SetPierBerthingSides("A", PierSides.All);   // boats at the head too</code></example>
+    public Pier SetPierBerthingSides(string pierId, PierSides sides)
+    {
+        ArgumentNullException.ThrowIfNull(pierId);
+        var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
+        if (!DesignerDefaults.IsValidBerthingSides(sides)) throw new ArgumentOutOfRangeException(nameof(sides), sides, Strings.Format(Strings.ErrorPierSides, pier.Id));
+        if (sides == pier.BerthingSides) return pier;
+
+        // Only a side being closed counts: a berth put by hand on one that never took any stays as it was.
+        var after = pier with { BerthingSides = sides };
+        var stranded = Marina.GetBerthsByPier(pier.Id)
+            .Where(berth => PierEdge.SideOf(pier, berth.Center) is var side && pier.HasBerthsOn(side) && !after.HasBerthsOn(side))
+            .Select(berth => berth.Id)
+            .ToArray();
+        if (stranded.Length > 0) throw new InvalidOperationException(Strings.Format(Strings.ErrorPierSidesInUse, pier.Id, string.Join(", ", stranded)));
+
+        using (BeginUpdate())
+        {
+            Marina.UpdatePier(after);
+            _history.Record(
+                DesignProperties.Changed(DesignProperties.PierBerthingSides, pier.Id, pier.BerthingSides, sides),
+                Strings.Format(Strings.UndoPierSides, pier.Name));
+            InvalidateOverlay();
+            RaiseStateChanged();
+            return Marina.GetPier(pier.Id)!;
+        }
+    }
+
+    /// <summary>
     /// Adds a row of berths of the current <see cref="BerthWidth"/>, <see cref="BerthLength"/> and <see cref="BerthDepth"/> on one side of a
     /// pier, covering the stretch between two distances from the pier's start (equal distances add one berth), <see cref="BerthGap"/>
     /// apart. With <see cref="AlignBerthsToExisting"/> the row lines up with existing berths on that side; otherwise it starts exactly at
     /// <paramref name="fromAlong"/>. Places already taken are skipped, and <see cref="BerthServices"/> switches the pier's pedestals on.
     /// The berths are numbered from <paramref name="fromAlong"/> toward <paramref name="toAlong"/>, so a row drawn toward the pier's
-    /// start counts up that way. Returns the berths added, in that order (empty when none fit or a handler cancels).
+    /// start counts up that way. At the head (<see cref="PierSide.Head"/>) only berths that fit whole within the pier's width are added. Returns the berths added, in that order (empty when none fit or a handler cancels).
     /// </summary>
     /// <remarks>
     /// The berths have nothing between them — no finger piers of their own and no dividers — so neighbours start out
@@ -167,15 +204,15 @@ public sealed partial class MarinaDesigner
     /// </remarks>
     /// <param name="pierId">The pier.</param>
     /// <param name="side">Side of the pier.</param>
-    /// <param name="fromAlong">Distance from the pier's start where the row begins.</param>
-    /// <param name="toAlong">Distance from the pier's start where the row ends.</param>
+    /// <param name="fromAlong">Distance from the pier's start where the row begins; at the head, from its left corner.</param>
+    /// <param name="toAlong">Where the row ends, measured the same way.</param>
     /// <exception cref="KeyNotFoundException">No pier has this id.</exception>
     /// <exception cref="InvalidOperationException">The pier has no berths on <paramref name="side"/>.</exception>
     public IReadOnlyList<Berth> CreateBerths(string pierId, PierSide side, float fromAlong, float toAlong)
     {
         ArgumentNullException.ThrowIfNull(pierId);
         var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
-        if (!pier.HasBerthsOn(side)) throw new InvalidOperationException(Strings.Format(Strings.ErrorPierNoBerthsOnSide, pier.Id, Strings.Side(side)));
+        if (!pier.HasBerthsOn(side)) throw new InvalidOperationException(Strings.NoBerthsOn(pier, side));
 
         using (BeginUpdate())
         {
@@ -234,7 +271,7 @@ public sealed partial class MarinaDesigner
     /// </remarks>
     /// <param name="pierId">The pier.</param>
     /// <param name="side">Side of the pier.</param>
-    /// <param name="along">Distance from the pier's start of the boundary wanted; the nearest one is taken.</param>
+    /// <param name="along">Distance from the pier's start (at the head, from its left corner) of the boundary wanted; the nearest one is taken.</param>
     /// <param name="wholeRow">True to fill the whole row, false for the one boundary.</param>
     /// <returns>The dividers added; empty when that side has no berths, every boundary wanted already had one, or a handler canceled.</returns>
     /// <exception cref="KeyNotFoundException">No pier has this id.</exception>
@@ -275,7 +312,7 @@ public sealed partial class MarinaDesigner
     /// </remarks>
     /// <param name="pierId">The pier.</param>
     /// <param name="side">Side of the pier.</param>
-    /// <param name="along">Distance from the pier's start of the boundary; the nearest one is taken.</param>
+    /// <param name="along">Distance from the pier's start (at the head, from its left corner) of the boundary; the nearest one is taken.</param>
     /// <param name="wholeRow">True to clear the whole row, false for the one boundary.</param>
     /// <returns>The dividers removed; empty when there were none there.</returns>
     /// <exception cref="KeyNotFoundException">No pier has this id.</exception>
@@ -524,9 +561,9 @@ public sealed partial class MarinaDesigner
     {
         if (!wholeSide || berth.PierId is not { } pierId || Marina.GetPier(pierId) is not { } pier) return [berth];
 
-        var side = PierGeometry.SideOf(pier, berth.Center);
+        var side = PierEdge.SideOf(pier, berth.Center);
         return Marina.GetBerthsByPier(pier.Id)
-            .Where(other => PierGeometry.SideOf(pier, other.Center) == side)
+            .Where(other => PierEdge.SideOf(pier, other.Center) == side)
             .ToArray();
     }
 

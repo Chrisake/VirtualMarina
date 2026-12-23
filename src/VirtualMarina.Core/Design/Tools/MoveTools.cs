@@ -103,11 +103,11 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
         if (IsDragging) return true;
 
         var direction = OnScreen(key);
-        if (berths.Select(PierOf).FirstOrDefault(pier => pier is not null) is { } pier)
+        if (berths.Select(EdgeOf).FirstOrDefault(edge => edge is not null) is { } edge)
         {
-            var along = Vector2.Dot(direction, pier.Direction);
+            var along = Vector2.Dot(direction, edge.Direction);
             if (MathF.Abs(along) < ArrowReach) return true;
-            direction = pier.Direction * MathF.Sign(along);
+            direction = edge.Direction * MathF.Sign(along);
         }
 
         var step = (modifiers & InputModifiers.Shift) != 0 ? LongStep : Step;
@@ -164,6 +164,9 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
 
     private Pier? PierOf(Berth berth) => berth.PierId is { } id ? Marina.GetPier(id) : null;
 
+    /// <summary>The edge of its pier a berth moves along, or null for one ashore.</summary>
+    private PierEdge? EdgeOf(Berth berth) => PierOf(berth) is { } pier ? PierEdge.Of(pier, berth) : null;
+
     private Berth[] Berths() => _ids.Select(Marina.GetBerth).OfType<Berth>().ToArray();
 
     /// <summary>How far the berths would move as the pointer stands; null without a drag.</summary>
@@ -173,15 +176,16 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
         var offset = to - _from;
         if (Free || PierOf(grabbed) is not { } pier) return offset;
 
-        var along = Vector2.Dot(offset, pier.Direction);
+        var edge = PierEdge.Of(pier, grabbed);
+        var along = Vector2.Dot(offset, edge.Direction);
         if (Designer.SnapDistancePixels > 0f && (Designer.Modifiers & InputModifiers.Alt) == 0 &&
-            BerthMovePlanner.NearestFit(Marina, pier, Berths(), along, Designer.BerthGap) is { } fit &&
-            OnScreenDistance(grabbed, pier.Direction * along, pier.Direction * fit) <= Designer.SnapDistancePixels)
+            BerthMovePlanner.NearestFit(Marina, pier, edge.Side, Berths(), along, Designer.BerthGap) is { } fit &&
+            OnScreenDistance(grabbed, edge.Direction * along, edge.Direction * fit) <= Designer.SnapDistancePixels)
         {
             along = fit;
         }
 
-        return pier.Direction * along;
+        return edge.Direction * along;
     }
 
     /// <summary>How far apart two places for a berth are seen to be, in pixels.</summary>

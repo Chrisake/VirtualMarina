@@ -52,6 +52,10 @@ public static class DisplayNames
         PierSides.Both => Strings.PierSidesBoth,
         PierSides.Left => Strings.PierSidesLeft,
         PierSides.Right => Strings.PierSidesRight,
+        PierSides.Head => Strings.PierSidesHead,
+        PierSides.LeftAndHead => Strings.PierSidesLeftAndHead,
+        PierSides.RightAndHead => Strings.PierSidesRightAndHead,
+        PierSides.All => Strings.PierSidesAll,
         _ => sides.ToString(),
     };
 

@@ -48,6 +48,8 @@ A heading is **not** a compass bearing: it counts from south, so a compass beari
 
 `PierSide.Right` is the right-hand side looking from the pier's start toward its end (where `Pier.Right` points), `PierSide.Left` the left-hand side. Generated berth ids use `L` and `R`: `A-L01`, `A-R01`. A pier with berths along one side only has no left and right to tell apart: its berths are `A-01`, `A-02`, ... Generated dividers are `A-L-D01` and `A-R-D01`, or `A-D01` on a single-sided pier.
 
+`PierSide.Head` is the seaward end, across the pier's width (where `Pier.Direction` points). Distances along it run from the corner of the left side to the corner of the right. Its ids use `H`: `A-H01`, `A-H-D01`. A pier takes boats there only when its `BerthingSides` say so: see [Berths at the head](03-layout.md#berths-at-the-head).
+
 ## Ids
 
 Pier, berth, divider, multi-berth and land-area ids are **case-insensitive** (`"a-l01"` finds `"A-L01"`) and must be unique within their kind. The visualizer stores the id as first given, and APIs that return ids use that stored spelling. Ids are typically your ERP keys.

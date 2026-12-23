@@ -139,7 +139,7 @@ public sealed class MarinaDesignerPanel : UserControl
 
         // Pier
         foreach (var type in Enum.GetValues<PierType>()) _cmbPierType.Items.Add(new Choice<PierType>(type, Core.Domain.Pier.GetDisplayName(type)));
-        foreach (var sides in new[] { PierSides.Both, PierSides.Left, PierSides.Right }) _cmbPierSides.Items.Add(new Choice<PierSides>(sides, sides.GetDisplayName()));
+        foreach (var sides in new[] { PierSides.Both, PierSides.All, PierSides.Left, PierSides.LeftAndHead, PierSides.Right, PierSides.RightAndHead, PierSides.Head }) _cmbPierSides.Items.Add(new Choice<PierSides>(sides, sides.GetDisplayName()));
         var pier = Section(Strings.SectionPier, out var pierTable);
         Row(pierTable, Strings.PierType, _cmbPierType);
         Row(pierTable, Strings.PierWidth, _nudPierWidth);

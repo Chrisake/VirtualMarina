@@ -53,7 +53,7 @@ While `IsActive` is true, clicks go to the designer instead of selecting berths.
 | `Navigate` | Nothing (camera only) | |
 | `DrawLandArea` | Click to add corners. Finish with a double-click, a right-click or a click on the first corner | Enter finishes, Backspace removes the last corner, Esc cancels |
 | `DrawPier` | Click the shore end, then the far end. The direction squares up with the quay and the other piers; Alt draws it free, Shift snaps to 15° steps | Esc cancels |
-| `AddBerths` | Click beside a pier where the row starts, then where it ends. Clicking the same spot twice adds one berth | Esc cancels |
+| `AddBerths` | Click beside a pier where the row starts, then where it ends. Clicking the same spot twice adds one berth. Off the seaward end of a pier that takes boats there, the row goes [across its head](#berths-at-the-head-of-a-pier) | Esc cancels |
 | `PlaceDividers` | Click beside a row of berths to put a divider on the boundary nearest the pointer, or to take away the one there. Alt+click fills the whole row: a divider on every `DividerInterval`-th boundary, counting from the one clicked. Ctrl+click or a right-click only removes — with Alt, every divider along the row. The dividers about to come (green) or go (red) are shown | |
 | `AddLandBerths` | Click a land area where the boat should stand, then click where its bow should point (Shift snaps to 15°; the same spot twice uses `LandBerthHeading`) | Esc cancels |
 | `PlantTrees` | Click a lawn to scatter trees on it, replacing the ones it has. Ctrl+click or right-click removes them | |
@@ -67,6 +67,26 @@ While `IsActive` is true, clicks go to the designer instead of selecting berths.
 | `MeasureScale` | Click both ends of the image's scale bar | |
 
 Ctrl+Z undoes the last change and Ctrl+Shift+Z or Ctrl+Y makes it again, with any tool (see [Undo and redo](#undo-and-redo)); while a drawing is in progress, Ctrl+Z takes back its last point instead. When there's nothing to cancel, Esc puts the tool down and switches back to `Navigate` — unless `EscapeReturnsToNavigate` is false, in which case that Esc is left to the host (to close a panel or leave design mode on the first press); Esc still abandons a drag or a drawing first either way.
+
+### Berths at the head of a pier
+
+A pier whose `BerthingSides` include the head takes a row across its seaward end, drawn and numbered like any other: click off
+the end where it starts, then where it ends.
+
+- Only berths that fit whole within the pier's width are added, so nothing hangs over a corner into the way of the berths down the
+  sides. A pier narrower than a berth gets none, and the preview is a red dot.
+- With `AlignBerthsToExisting` the first row is centered on the head; later ones line up with the berths already there.
+- `CreateBerths`, `PlaceDividers` and `RemoveDividers` take `PierSide.Head`, with distances from the left corner.
+- `MoveBerths` moves these berths across the pier rather than along it, and keeps them within its width.
+- Off the head of a pier that takes no boats there, the berth tool marks the end in red and adds nothing.
+
+`PierSides.Both` does not include the head. `SetPierBerthingSides` opens it on a pier that is already there, as one step for
+`Undo`; it refuses to close a side that still has berths:
+
+```csharp
+designer.SetPierBerthingSides("A", PierSides.All);
+designer.CreateBerths("A", PierSide.Head, fromAlong: 0, toAlong: 16);   // A-H01, A-H02, ...
+```
 
 ### Moving berths
 
@@ -111,7 +131,7 @@ While drawing, the view shows a preview on top of everything: outline and rubber
 | `TreeDensity` (trees per 1000 m², 0–100) | `PlantTrees`, new lawns | 8 |
 | `PierType` | `DrawPier` | `FloatingWooden` |
 | `PierWidth` | `DrawPier` | 2.5 m |
-| `PierBerthingSides` (`Both`, `Left`, `Right`) | `DrawPier` | `Both` |
+| `PierBerthingSides` (`Both`, `Left`, `Right`, and with the head `All`, `LeftAndHead`, `RightAndHead`, `Head`) | `DrawPier` | `Both` |
 | `BerthWidth`, `BerthLength` | `AddBerths`, `AddLandBerths` | 5 m, 12 m |
 | `BerthDepth` (stored as `Berth.MaxDraft`) | `AddBerths` | 3 m |
 | `BerthGap` (space between neighbouring berths, 0–20 m) | `AddBerths` | 0 m |
@@ -319,7 +339,7 @@ A berth's name is also its id, so it is unique; a pier's name is a title beside 
 |---|---|
 | `{pier}` | The pier's id, or the land area's id for a berth ashore |
 | `{pierName}` | The pier's display name |
-| `{side}` | `LeftSide` / `RightSide` (`L` and `R` by default); empty ashore |
+| `{side}` | `LeftSide`, `RightSide` or `HeadSide` (`L`, `R` and `H` by default); empty ashore and on a pier that berths on one side only |
 | `{number}` | The running number, padded to `NumberDigits` digits |
 
 ```csharp

@@ -98,7 +98,8 @@ public sealed record Pier
     public float PilingSpacing { get; init; } = 6f;
 
     /// <summary>
-    /// Sides where boats berth. Default <see cref="PierSides.Both"/>. A single-sided pier (e.g. one running along the edge of a
+    /// Sides where boats berth. Default <see cref="PierSides.Both"/>: the left and the right, but not the head, which a pier wide
+    /// enough for it takes berths at with <see cref="PierSides.All"/>. A single-sided pier (e.g. one running along the edge of a
     /// <see cref="LandArea"/>) only takes berths on its open side, and its mooring points (bollards, cleats and
     /// fenders) are drawn on that side only.
     /// </summary>
@@ -120,7 +121,23 @@ public sealed record Pier
     public IReadOnlyDictionary<string, string> Metadata { get => _metadata; init => _metadata = ValueDictionary.From(value); }
 
     /// <summary>True when boats can berth on <paramref name="side"/> (see <see cref="BerthingSides"/>).</summary>
-    public bool HasBerthsOn(PierSide side) => (BerthingSides & (side == PierSide.Left ? PierSides.Left : PierSides.Right)) != 0;
+    public bool HasBerthsOn(PierSide side) => (BerthingSides & (side switch
+    {
+        PierSide.Left => PierSides.Left,
+        PierSide.Head => PierSides.Head,
+        _ => PierSides.Right,
+    })) != 0;
+
+    /// <summary>
+    /// True when the names of the berths on <paramref name="side"/> have to say which side they are on. Left and right only do on a
+    /// pier that takes boats on both; berths at the head do unless there are no others. So letting boats berth at the head of a
+    /// pier leaves the names down its sides as they were.
+    /// </summary>
+    internal bool NamesSide(PierSide side) =>
+        side == PierSide.Head ? BerthingSides != PierSides.Head : (BerthingSides & PierSides.Both) == PierSides.Both;
+
+    /// <summary>True when boats berth on one side only, so nothing in the pier's berth names has to tell sides apart.</summary>
+    internal bool IsSingleSided => BerthingSides is PierSides.Left or PierSides.Right or PierSides.Head;
 
     /// <summary>Unit plan-view vector along the pier (from start to end).</summary>
     public Vector2 Direction => MarinaMath.HeadingToDirection(HeadingDegrees);
@@ -148,11 +165,16 @@ public sealed record Pier
     /// <summary>
     /// Unit plan-view vector from the pier's center line out across <paramref name="side"/>: where the berths of that side lie.
     /// <see cref="PierSide.Left"/> gives <see cref="LocalX"/> (+X for heading 0°), <see cref="PierSide.Right"/> gives
-    /// <see cref="Right"/> (−X for heading 0°).
+    /// <see cref="Right"/> (−X for heading 0°), <see cref="PierSide.Head"/> gives <see cref="Direction"/> (+Z for heading 0°).
     /// </summary>
     /// <param name="side">The side of the pier.</param>
     /// <example><code>var berthCenter = pier.Center + pier.SideNormal(PierSide.Left) * (pier.Width / 2 + berthLength / 2);</code></example>
-    public Vector2 SideNormal(PierSide side) => side == PierSide.Right ? Right : LocalX;
+    public Vector2 SideNormal(PierSide side) => side switch
+    {
+        PierSide.Right => Right,
+        PierSide.Head => Direction,
+        _ => LocalX,
+    };
 
     /// <summary>Seaward-end center point.</summary>
     public Vector2 End => Start + Direction * Length;
@@ -194,7 +216,7 @@ public sealed record Pier
         if (!(PilingSpacing > 0.5f && float.IsFinite(PilingSpacing))) yield return Strings.Format(Strings.ErrorPierPilingSpacing, Id);
         if (!float.IsFinite(Start.X) || !float.IsFinite(Start.Y) || !float.IsFinite(HeadingDegrees)) yield return Strings.Format(Strings.ErrorPierPosition, Id);
         if (!Enum.IsDefined(Type)) yield return Strings.Format(Strings.ErrorPierUnknownType, Id, Type);
-        if (BerthingSides is not (PierSides.Left or PierSides.Right or PierSides.Both)) yield return Strings.Format(Strings.ErrorPierSides, Id);
+        if (BerthingSides == 0 || (BerthingSides & ~PierSides.All) != 0) yield return Strings.Format(Strings.ErrorPierSides, Id);
         if ((Services & ~PierServices.PowerAndWater) != 0) yield return Strings.Format(Strings.ErrorPierUnknownServices, Id, Services);
         if (!(DeckHeight >= 0f) || DeckHeight > 5f) yield return Strings.Format(Strings.ErrorPierDeckHeight, Id);
     }
@@ -218,6 +240,12 @@ public enum PierSide
     /// (running south), +X (east) for heading 180°. Generated ids use "R": <c>{PierId}-R01</c>.
     /// </summary>
     Right = 1,
+
+    /// <summary>
+    /// The head: the seaward end, across the pier's width, where <see cref="Pier.Direction"/> points. Distances along it run from
+    /// the corner of the left side to the corner of the right. Generated ids use "H": <c>{PierId}-H01</c>.
+    /// </summary>
+    Head = 2,
 }
 
 /// <summary>Supplies offered at a pier's berths, drawn as pedestals beside the berths (<see cref="Pier.Services"/>).</summary>
@@ -247,6 +275,18 @@ public enum PierSides
     /// <summary>Only the <see cref="PierSide.Right"/> side (right looking from start to end).</summary>
     Right = 2,
 
-    /// <summary>Both sides (default).</summary>
+    /// <summary>Both long sides, left and right, and not the head (default).</summary>
     Both = Left | Right,
+
+    /// <summary>Only the <see cref="PierSide.Head"/>: the seaward end, across the pier's width.</summary>
+    Head = 4,
+
+    /// <summary>The left side and the head.</summary>
+    LeftAndHead = Left | Head,
+
+    /// <summary>The right side and the head.</summary>
+    RightAndHead = Right | Head,
+
+    /// <summary>Both sides and the head.</summary>
+    All = Both | Head,
 }

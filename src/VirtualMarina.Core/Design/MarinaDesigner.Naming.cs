@@ -151,7 +151,7 @@ public sealed partial class MarinaDesigner
     {
         ArgumentNullException.ThrowIfNull(pierId);
         var pier = Marina.GetPier(pierId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorPierNotFound, pierId));
-        return pier.BerthingSides is PierSides.Left or PierSides.Right ? "{pier}-{number}" : "{pier}-{side}{number}";
+        return pier.IsSingleSided ? "{pier}-{number}" : "{pier}-{side}{number}";
     }
 
     /// <summary>

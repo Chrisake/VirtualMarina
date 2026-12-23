@@ -157,7 +157,7 @@ internal static class DesignerDefaults
 
     /// <summary>True for the pier berthing sides a pier can be drawn with.</summary>
     /// <param name="sides">The sides asked for.</param>
-    public static bool IsValidBerthingSides(PierSides sides) => sides is PierSides.Left or PierSides.Right or PierSides.Both;
+    public static bool IsValidBerthingSides(PierSides sides) => sides != 0 && (sides & ~PierSides.All) == 0;
 
     /// <summary>True for pedestal flags the designer knows about.</summary>
     /// <param name="services">The pedestals asked for.</param>

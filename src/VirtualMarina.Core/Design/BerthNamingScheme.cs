@@ -17,7 +17,7 @@ namespace VirtualMarina.Core.Design;
 /// <list type="table">
 ///   <item><term><c>{pier}</c></term><description>Id of the pier the berth belongs to, or of the land area for a berth ashore</description></item>
 ///   <item><term><c>{pierName}</c></term><description>The pier's display name</description></item>
-///   <item><term><c>{side}</c></term><description><see cref="LeftSide"/> or <see cref="RightSide"/>; empty for a berth ashore</description></item>
+///   <item><term><c>{side}</c></term><description><see cref="LeftSide"/>, <see cref="RightSide"/> or <see cref="HeadSide"/>; empty for a berth ashore, and on the only side a pier takes boats on</description></item>
 ///   <item><term><c>{number}</c></term><description>The running number, padded to <see cref="NumberDigits"/> digits</description></item>
 /// </list>
 /// <para>
@@ -70,6 +70,9 @@ public sealed record BerthNamingScheme
     /// <summary>What <c>{side}</c> becomes on the right-hand side of a pier. Default <c>R</c>.</summary>
     public string RightSide { get; init; } = "R";
 
+    /// <summary>What <c>{side}</c> becomes at the head of a pier. Default <c>H</c>.</summary>
+    public string HeadSide { get; init; } = "H";
+
     /// <summary>The name this scheme gives berth number <paramref name="number"/> on one side of a pier.</summary>
     /// <param name="pier">The pier.</param>
     /// <param name="side">Side of the pier.</param>
@@ -82,12 +85,16 @@ public sealed record BerthNamingScheme
 
     /// <summary>
     /// What <c>{side}</c> becomes for a berth on this pier: nothing at all when the pier takes boats on one side
-    /// only, because there is no other side to tell it apart from.
+    /// only, because there is no other side to tell it apart from. Berths at the head are the ones marked on a pier with
+    /// berths there and down one side, so the names along that side are the same with a head as without.
     /// </summary>
     private string SideToken(Pier pier, PierSide side) =>
-        pier.BerthingSides is PierSides.Left or PierSides.Right ? string.Empty
-            : side == PierSide.Left ? LeftSide
-            : RightSide;
+        !pier.NamesSide(side) ? string.Empty : side switch
+        {
+            PierSide.Left => LeftSide,
+            PierSide.Head => HeadSide,
+            _ => RightSide,
+        };
 
     /// <summary>The name this scheme gives berth number <paramref name="number"/> on a land area.</summary>
     /// <param name="landArea">The land area the boat stands on.</param>
@@ -110,7 +117,7 @@ public sealed record BerthNamingScheme
     /// now. The number of digits comes back too, so putting the pattern straight back leaves the names untouched.
     /// </para>
     /// <para>
-    /// <see cref="LeftSide"/> and <see cref="RightSide"/> are still read from this scheme, since there is nothing in
+    /// <see cref="LeftSide"/>, <see cref="RightSide"/> and <see cref="HeadSide"/> are still read from this scheme, since there is nothing in
     /// a name to say which letter in it stood for the side. A berth named under a scheme whose side letters differed
     /// comes back with that letter as plain text, which still reproduces the name it has.
     /// </para>

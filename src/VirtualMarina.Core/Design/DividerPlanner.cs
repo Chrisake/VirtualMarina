@@ -8,8 +8,8 @@ namespace VirtualMarina.Core.Design;
 /// One place along a row of berths where a divider can stand: a boundary between two neighbours, or the outer edge of a
 /// berth at the end of the row (or beside a stretch of open pier).
 /// </summary>
-/// <param name="Index">Its place among the row's boundaries, counted from the pier's start.</param>
-/// <param name="Along">Distance from the pier's start.</param>
+/// <param name="Index">Its place among the row's boundaries, counted from the start of that side.</param>
+/// <param name="Along">Distance from the pier's start; at the head, from its left corner.</param>
 /// <param name="BerthLength">Length of the longer berth beside it, which a divider there runs along.</param>
 internal readonly record struct DividerSlot(int Index, float Along, float BerthLength);
 
@@ -38,13 +38,12 @@ internal sealed class DividerPlanner
     public IReadOnlyList<DividerSlot> Slots(Pier pier, PierSide side)
     {
         var spans = new List<(float Min, float Max, float Length)>();
+        var edge = PierEdge.Of(pier, side);
         foreach (var berth in _marina.GetBerthsByPier(pier.Id))
         {
-            if (PierGeometry.SideOf(pier, berth.Center) != side) continue;
-            var along = Vector2.Dot(berth.Center - pier.Start, pier.Direction);
-            var extent = MathF.Abs(Vector2.Dot(berth.Right, pier.Direction)) * berth.Width * 0.5f +
-                MathF.Abs(Vector2.Dot(berth.Forward, pier.Direction)) * berth.Length * 0.5f;
-            if (extent > 0.01f) spans.Add((along - extent, along + extent, berth.Length));
+            if (PierEdge.SideOf(pier, berth.Center) != side) continue;
+            var (from, to) = edge.Span(berth);
+            if (to - from > 0.02f) spans.Add((from, to, berth.Length));
         }
 
         spans.Sort((a, b) => a.Min.CompareTo(b.Min));
@@ -105,14 +104,13 @@ internal sealed class DividerPlanner
     /// <summary>The divider standing on a boundary, or null. Any type counts: a boundary holds one divider.</summary>
     public Divider? At(Pier pier, PierSide side, DividerSlot slot)
     {
-        var outward = pier.Right * (side == PierSide.Right ? 1f : -1f);
+        var edge = PierEdge.Of(pier, side);
         foreach (var divider in _marina.GetDividersByPier(pier.Id))
         {
             // It runs away from the pier on this side, starting near its edge, level with the boundary.
-            if (Vector2.Dot(divider.Direction, outward) < 0.9f) continue;
-            var along = Vector2.Dot(divider.Start - pier.Start, pier.Direction);
-            var lateral = Vector2.Dot(divider.Start - pier.Center, outward);
-            if (MathF.Abs(along - slot.Along) <= SlotTolerance && lateral > 0f && lateral < pier.Width * 0.5f + slot.BerthLength * 0.5f) return divider;
+            if (Vector2.Dot(divider.Direction, edge.Outward) < 0.9f) continue;
+            var beyond = edge.Beyond(divider.Start);
+            if (MathF.Abs(edge.Along(divider.Start) - slot.Along) <= SlotTolerance && beyond > pier.Width * -0.5f && beyond < slot.BerthLength * 0.5f) return divider;
         }
 
         return null;

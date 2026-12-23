@@ -12,8 +12,9 @@ public static class DesignerChoices
     /// <summary>What a land area can be made of.</summary>
     public static IReadOnlyList<LandKind> LandKinds { get; } = [LandKind.Quay, LandKind.Grass, LandKind.Breakwater];
 
-    /// <summary>Which sides of a new pier take boats.</summary>
-    public static IReadOnlyList<PierSides> BerthingSides { get; } = [PierSides.Both, PierSides.Left, PierSides.Right];
+    /// <summary>Which sides of a pier take boats.</summary>
+    public static IReadOnlyList<PierSides> BerthingSides { get; } =
+        [PierSides.Both, PierSides.All, PierSides.Left, PierSides.LeftAndHead, PierSides.Right, PierSides.RightAndHead, PierSides.Head];
 
     /// <summary>What covers the mainland behind the coast.</summary>
     public static IReadOnlyList<HinterlandScenery> Sceneries { get; } =

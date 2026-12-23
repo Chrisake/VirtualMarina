@@ -153,14 +153,14 @@ public sealed class PierBuilder
 
     /// <summary>
     /// Appends <paramref name="count"/> berths on one side, continuing after any berths previously added on that side.
-    /// Ids follow <c>{PierId}-L01</c> / <c>{PierId}-R01</c>; bows point at the pier.
+    /// Ids follow <c>{PierId}-L01</c> / <c>{PierId}-R01</c> / <c>{PierId}-H01</c>; bows point at the pier.
     /// </summary>
     /// <param name="side">Side of the pier.</param>
     /// <param name="count">Number of berths.</param>
     /// <param name="berthWidth">Width of each berth (along the pier), in meters.</param>
     /// <param name="berthLength">Length of each berth (away from the pier), in meters.</param>
     /// <param name="customize">Optional callback to set status, boat, label, flags... on each generated berth (index, berth) → berth.</param>
-    /// <param name="startOffset">Distance from the pier's start to the first berth (only for the first call on this side).</param>
+    /// <param name="startOffset">Distance from the pier's start to the first berth (only for the first call on this side). At the head, from its left corner.</param>
     /// <param name="gap">Space between consecutive berths.</param>
     /// <param name="dividers">
     /// When set, explicit dividers of this type are generated at every berth boundary and the berths'
@@ -208,7 +208,7 @@ public sealed class PierBuilder
     /// <summary>Adds a single berth on one side of the pier at an explicit distance from the pier's start.</summary>
     /// <param name="id">Unique berth id.</param>
     /// <param name="side">Side of the pier.</param>
-    /// <param name="offsetAlong">Distance from the pier's start to the berth's near edge.</param>
+    /// <param name="offsetAlong">Distance from the pier's start to the berth's near edge; at the head, from its left corner.</param>
     /// <param name="berthWidth">Width along the pier, in meters.</param>
     /// <param name="berthLength">Length away from the pier, in meters.</param>
     /// <param name="customize">Optional callback to adjust the generated berth.</param>
@@ -317,29 +317,32 @@ public static class BerthGenerator
 {
     internal static string SidePrefix(Pier pier, PierSide side) =>
         // A pier that berths boats on one side only has no left and right to distinguish.
-        pier.BerthingSides is PierSides.Left or PierSides.Right
-            ? $"{pier.Id}-"
-            : $"{pier.Id}-{(side == PierSide.Left ? "L" : "R")}";
+        pier.NamesSide(side) ? $"{pier.Id}-{SideLetter(side)}" : $"{pier.Id}-";
 
     /// <summary>
     /// Id prefix of generated dividers: <c>{PierId}-L-D</c> / <c>{PierId}-R-D</c> on a pier with berths on both sides, and
-    /// <c>{PierId}-D</c> on a single-sided one (which has no left and right to tell apart).
+    /// <c>{PierId}-D</c> on a single-sided one (which has no left and right to tell apart). At the head <c>{PierId}-H-D</c>.
     /// </summary>
     internal static string DividerPrefix(Pier pier, PierSide side) =>
-        pier.BerthingSides is PierSides.Left or PierSides.Right
-            ? $"{pier.Id}-D"
-            : $"{pier.Id}-{(side == PierSide.Left ? "L" : "R")}-D";
+        pier.NamesSide(side) ? $"{pier.Id}-{SideLetter(side)}-D" : $"{pier.Id}-D";
+
+    private static string SideLetter(PierSide side) => side switch
+    {
+        PierSide.Left => "L",
+        PierSide.Head => "H",
+        _ => "R",
+    };
 
     /// <summary>
     /// Generates berths perpendicular to a pier, bows pointing at the pier.
-    /// Ids follow the pattern <c>{PierId}-L01</c> / <c>{PierId}-R01</c>.
+    /// Ids follow the pattern <c>{PierId}-L01</c> / <c>{PierId}-R01</c> / <c>{PierId}-H01</c>.
     /// </summary>
     /// <param name="pier">The pier.</param>
     /// <param name="side">Side of the pier.</param>
     /// <param name="count">Number of berths.</param>
     /// <param name="berthWidth">Width of each berth along the pier, in meters.</param>
     /// <param name="berthLength">Length of each berth away from the pier, in meters.</param>
-    /// <param name="startOffset">Distance from the pier's start to the edge of the first berth.</param>
+    /// <param name="startOffset">Distance from the pier's start to the edge of the first berth; at the head, from its left corner.</param>
     /// <param name="gap">Extra spacing between consecutive berths.</param>
     /// <param name="firstNumber">Number used for the first generated berth id.</param>
     /// <example><code>marina.AddBerths(BerthGenerator.AlongPier(marina.GetPier("E")!, PierSide.Left, count: 10, berthWidth: 5, berthLength: 12));</code></example>
@@ -368,7 +371,7 @@ public static class BerthGenerator
     /// <param name="pier">The pier.</param>
     /// <param name="id">Berth id. The berth's <see cref="Berth.Label"/> is left null, so it shows this id until you give it one.</param>
     /// <param name="side">Side of the pier.</param>
-    /// <param name="offsetAlong">Distance from the pier's start to the berth's near edge.</param>
+    /// <param name="offsetAlong">Distance from the pier's start to the berth's near edge; at the head, from its left corner.</param>
     /// <param name="berthWidth">Width along the pier, in meters.</param>
     /// <param name="berthLength">Length away from the pier, in meters.</param>
     /// <exception cref="InvalidOperationException">The pier has no berths on <paramref name="side"/> (see <see cref="Pier.BerthingSides"/>).</exception>
@@ -380,10 +383,9 @@ public static class BerthGenerator
 
         ThrowIfNoBerths(pier, side);
 
-        var outward = Outward(pier, side);
-        var along = offsetAlong + berthWidth * 0.5f;
-        var center = pier.Start + pier.Direction * along + outward * (pier.Width * 0.5f + berthLength * 0.5f);
-        return new Berth(id, pier.Id, center, MarinaMath.DirectionToHeading(-outward), berthLength, berthWidth);
+        var edge = PierEdge.Of(pier, side);
+        var center = edge.At(offsetAlong + berthWidth * 0.5f, berthLength * 0.5f);
+        return new Berth(id, pier.Id, center, MarinaMath.DirectionToHeading(-edge.Outward), berthLength, berthWidth);
     }
 
     /// <summary>
@@ -396,7 +398,7 @@ public static class BerthGenerator
     /// <param name="berthWidth">Width of each berth along the pier.</param>
     /// <param name="berthLength">Length of each berth away from the pier.</param>
     /// <param name="type">Divider type.</param>
-    /// <param name="startOffset">Distance from the pier's start to the first berth.</param>
+    /// <param name="startOffset">Distance from the pier's start to the first berth; at the head, from its left corner.</param>
     /// <param name="gap">Space between berths; each berth then gets its own pair of dividers.</param>
     /// <exception cref="InvalidOperationException">The pier has no berths on <paramref name="side"/> (see <see cref="Pier.BerthingSides"/>).</exception>
     public static IReadOnlyList<Divider> DividersAlongPier(
@@ -407,8 +409,8 @@ public static class BerthGenerator
         ArgumentOutOfRangeException.ThrowIfNegative(count);
         ThrowIfNoBerths(pier, side);
 
-        var outward = Outward(pier, side);
-        var heading = MarinaMath.DirectionToHeading(outward);
+        var pierEdge = PierEdge.Of(pier, side);
+        var heading = MarinaMath.DirectionToHeading(pierEdge.Outward);
         var length = DividerDefaults.Length(type, berthLength);
         var prefix = DividerPrefix(pier, side);
         var result = new List<Divider>();
@@ -422,8 +424,7 @@ public static class BerthGenerator
                 : new[] { startOffset + i * (berthWidth + gap) - (i == count ? gap : 0f) };
             foreach (var edge in edges)
             {
-                var start = pier.Start + pier.Direction * edge + outward * (pier.Width * 0.5f);
-                result.Add(new Divider($"{prefix}{result.Count + 1:00}", start, heading, length, type)
+                result.Add(new Divider($"{prefix}{result.Count + 1:00}", pierEdge.At(edge), heading, length, type)
                 {
                     PierId = pier.Id,
                     Width = DividerDefaults.Width(type),
@@ -443,7 +444,7 @@ public static class BerthGenerator
     /// <param name="pier">The pier.</param>
     /// <param name="id">Divider id.</param>
     /// <param name="side">Side of the pier.</param>
-    /// <param name="offsetAlong">Distance from the pier's start.</param>
+    /// <param name="offsetAlong">Distance from the pier's start; at the head, from its left corner.</param>
     /// <param name="berthLength">Length of the berths it separates.</param>
     /// <param name="type">Divider type.</param>
     /// <exception cref="InvalidOperationException">The pier has no berths on <paramref name="side"/> (see <see cref="Pier.BerthingSides"/>).</exception>
@@ -453,9 +454,9 @@ public static class BerthGenerator
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ThrowIfNoBerths(pier, side);
 
-        var outward = Outward(pier, side);
+        var edge = PierEdge.Of(pier, side);
         var length = DividerDefaults.Length(type, berthLength);
-        return new Divider(id, pier.Start + pier.Direction * offsetAlong + outward * (pier.Width * 0.5f), MarinaMath.DirectionToHeading(outward), length, type)
+        return new Divider(id, edge.At(offsetAlong), MarinaMath.DirectionToHeading(edge.Outward), length, type)
         {
             PierId = pier.Id,
             Width = DividerDefaults.Width(type),
@@ -465,13 +466,8 @@ public static class BerthGenerator
 
     private static void ThrowIfNoBerths(Pier pier, PierSide side)
     {
-        if (!pier.HasBerthsOn(side))
-        {
-            throw new InvalidOperationException(Strings.Format(Strings.ErrorPierSingleSided, pier.Id, Strings.Side(pier.BerthingSides == PierSides.Left ? PierSide.Left : PierSide.Right), Strings.Side(side)));
-        }
+        if (!pier.HasBerthsOn(side)) throw new InvalidOperationException(Strings.NoBerthsOn(pier, side));
     }
-
-    private static Vector2 Outward(Pier pier, PierSide side) => pier.SideNormal(side);
 }
 
 /// <summary>
@@ -484,7 +480,7 @@ internal sealed class GeneratedIds
     private const float SameStart = 0.1f;
 
     private readonly Dictionary<string, int> _nextNumber = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, HashSet<(DividerType Type, int X, int Y)>> _dividerStarts = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Dictionary<(DividerType Type, int X, int Y), List<Vector2>>> _dividerStarts = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Every berth id added so far, however it was added.</summary>
     public HashSet<string> Berths { get; } = new(StringComparer.OrdinalIgnoreCase);
@@ -509,12 +505,13 @@ internal sealed class GeneratedIds
     public void RegisterDivider(Divider divider)
     {
         Dividers.Add(divider.Id);
-        if (divider.PierId is { } pierId) Starts(pierId).Add(Key(divider));
+        if (divider.PierId is { } pierId) Remember(Starts(pierId), divider);
     }
 
     /// <summary>
     /// Claims the boundary a generated divider stands on, along its own pier: false when one of the same type already stands
-    /// there (from an earlier row, or added by hand).
+    /// there (from an earlier row, or added by hand). One standing at right angles to it is another boundary: the last of a
+    /// side and the first of the head start from the same corner of the pier.
     /// </summary>
     public bool TryClaimDividerStart(string pierId, Divider divider)
     {
@@ -526,12 +523,19 @@ internal sealed class GeneratedIds
         {
             for (var dy = -1; dy <= 1; dy++)
             {
-                if (starts.Contains((type, x + dx, y + dy))) return false;
+                if (starts.TryGetValue((type, x + dx, y + dy), out var directions) && directions.Exists(direction => MathF.Abs(Vector2.Dot(direction, divider.Direction)) > 0.35f)) return false;
             }
         }
 
-        starts.Add((type, x, y));
+        Remember(starts, divider);
         return true;
+    }
+
+    private static void Remember(Dictionary<(DividerType Type, int X, int Y), List<Vector2>> starts, Divider divider)
+    {
+        var key = Key(divider);
+        if (!starts.TryGetValue(key, out var directions)) starts[key] = directions = [];
+        directions.Add(divider.Direction);
     }
 
     /// <summary>The first number of <paramref name="count"/> from <paramref name="first"/> whose id is taken, or null.</summary>
@@ -548,7 +552,7 @@ internal sealed class GeneratedIds
     private static (DividerType Type, int X, int Y) Key(Divider divider) =>
         (divider.Type, (int)MathF.Round(divider.Start.X / SameStart), (int)MathF.Round(divider.Start.Y / SameStart));
 
-    private HashSet<(DividerType Type, int X, int Y)> Starts(string pierId)
+    private Dictionary<(DividerType Type, int X, int Y), List<Vector2>> Starts(string pierId)
     {
         if (!_dividerStarts.TryGetValue(pierId, out var starts)) _dividerStarts[pierId] = starts = [];
         return starts;

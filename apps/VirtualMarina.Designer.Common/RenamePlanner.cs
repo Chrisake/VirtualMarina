@@ -1,5 +1,6 @@
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Design;
+using VirtualMarina.Core.Domain;
 using VirtualMarina.Designer.Resources;
 
 namespace VirtualMarina.Designer;
@@ -14,13 +15,15 @@ namespace VirtualMarina.Designer;
 /// <param name="CurrentName">The berth's name or the pier's display name.</param>
 /// <param name="BerthPattern">The pattern the pier's berths follow now, or null when they follow none.</param>
 /// <param name="BerthCount">How many berths the pier has, for the whole-row question.</param>
+/// <param name="Sides">Where the pier takes boats now; null for a berth ashore.</param>
 public sealed record RenameRequest(
     DesignRenameScope Scope,
     string? BerthId,
     string? PierId,
     string CurrentName,
     string? BerthPattern,
-    int BerthCount)
+    int BerthCount,
+    PierSides? Sides = null)
 {
     /// <summary>True when one berth is being renamed.</summary>
     public bool IsBerth => Scope == DesignRenameScope.Element && BerthId is not null;
@@ -49,7 +52,8 @@ public sealed record RenameRequest(
             pierId,
             e.CurrentName,
             e.BerthPattern,
-            pierId is null ? 0 : marina.GetBerthsByPier(pierId).Count);
+            pierId is null ? 0 : marina.GetBerthsByPier(pierId).Count,
+            e.Pier?.BerthingSides);
     }
 }
 
@@ -57,7 +61,8 @@ public sealed record RenameRequest(
 /// <param name="Name">The new name (the pattern, for a whole row).</param>
 /// <param name="PierId">The pier's new id; empty keeps it.</param>
 /// <param name="Pattern">The pier's new berth pattern; empty keeps it.</param>
-public sealed record RenameAnswer(string Name, string PierId, string Pattern);
+/// <param name="Sides">Where the pier is to take boats; null keeps it.</param>
+public sealed record RenameAnswer(string Name, string PierId, string Pattern, PierSides? Sides = null);
 
 /// <summary>Why a rename answer cannot be applied as it stands.</summary>
 /// <param name="Title">The title of the message.</param>
@@ -89,10 +94,10 @@ public static class RenamePlanner
         ArgumentNullException.ThrowIfNull(request);
         return request.IsWholeRow
             ? new RenameAnswer(request.BerthPattern ?? string.Empty, request.PierId ?? string.Empty, request.BerthPattern ?? string.Empty)
-            : new RenameAnswer(request.CurrentName, request.PierId ?? string.Empty, request.BerthPattern ?? string.Empty);
+            : new RenameAnswer(request.CurrentName, request.PierId ?? string.Empty, request.BerthPattern ?? string.Empty, request.Sides);
     }
 
-    /// <summary>The dialog to show: one field for a berth or a row, name, id and pattern for a pier.</summary>
+    /// <summary>The dialog to show: one field for a berth or a row, name, id, berthing sides and pattern for a pier.</summary>
     /// <param name="request">What is being renamed.</param>
     /// <param name="answer">What the fields hold: <see cref="Initial"/>, or what was typed before a refusal.</param>
     public static DesignerPrompt Prompt(RenameRequest request, RenameAnswer answer)
@@ -117,6 +122,14 @@ public static class RenamePlanner
             new(Strings.RenamePierIdQuestion, answer.PierId),
         ];
         if (request.AsksPattern) fields.Add(new DesignerPromptField(Strings.RenamePatternQuestion, answer.Pattern, Strings.RenamePatternHint));
+        if (request.Sides is { } sides)
+        {
+            fields.Add(new DesignerPromptField(Strings.RenamePierSidesQuestion, (answer.Sides ?? sides).ToString(), Strings.PierBerthsTip)
+            {
+                Choices = DesignerChoices.BerthingSides.Select(choice => new DesignerPromptChoice(choice.ToString(), DesignerChoices.Describe(choice))).ToArray(),
+            });
+        }
+
         return new DesignerPrompt(Strings.RenamePierTitle, fields);
     }
 
@@ -134,7 +147,9 @@ public static class RenamePlanner
 
         var pierId = fields.Count > 1 ? fields[1].Trim() : string.Empty;
         var pattern = request.AsksPattern && fields.Count > 2 ? fields[2].Trim() : string.Empty;
-        return new RenameAnswer(name, pierId, pattern);
+        var sidesAt = request.AsksPattern ? 3 : 2;
+        var sides = request.Sides is not null && fields.Count > sidesAt && Enum.TryParse<PierSides>(fields[sidesAt], out var chosen) ? chosen : (PierSides?)null;
+        return new RenameAnswer(name, pierId, pattern, sides);
     }
 
     /// <summary>Why the answer cannot be applied, or null when it can.</summary>
@@ -228,21 +243,24 @@ public static class RenamePlanner
         var moving = IdMoves(request, answer);
         var nameChanged = !string.Equals(answer.Name, request.CurrentName, StringComparison.Ordinal);
         var patternChanged = request.AsksPattern && answer.Pattern.Length > 0 && !string.Equals(answer.Pattern, request.BerthPattern, StringComparison.Ordinal);
-        if (!moving && !nameChanged && !patternChanged) return;
+        var sides = answer.Sides is { } wanted && wanted != request.Sides ? wanted : (PierSides?)null;
+        if (!moving && !nameChanged && !patternChanged && sides is null) return;
 
         // The same order as the designer's own rename: the id moves first (its berths come along), then the display
-        // name goes on under the new id, then the berths are named again.
+        // name goes on under the new id, then the berths are named again. Other sides alone leave every name as it is.
         using (var step = designer.BeginAction(Strings.Format(Strings.RenameStep, request.CurrentName)))
         {
+            if (sides is { } open) designer.SetPierBerthingSides(pierId, open);
             var current = moving ? designer.ChangePierId(pierId, answer.PierId).Id : pierId;
             if (nameChanged) designer.RenamePier(current, answer.Name);
             if (patternChanged) designer.RenumberBerths(current, answer.Pattern);
-            else if (!moving) designer.RenumberBerths(current);
+            else if (nameChanged && !moving) designer.RenumberBerths(current);
             step.Complete();
 
             if (moving) messages.Add(Strings.Format(Strings.LogPierIdChanged, pierId, current));
             if (patternChanged) messages.Add(Strings.Format(Strings.LogBerthPattern, current, answer.Pattern));
             if (nameChanged) messages.Add(Strings.Format(Strings.LogRenamed, request.CurrentName, answer.Name));
+            if (sides is { } now) messages.Add(Strings.Format(Strings.LogPierSides, current, DesignerChoices.Describe(now)));
         }
     }
 

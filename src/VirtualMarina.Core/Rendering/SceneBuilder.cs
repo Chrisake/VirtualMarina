@@ -104,9 +104,18 @@ internal static class SceneBuilder
 {
     private static readonly Vector4 White = Vector4.One;
     private static readonly float[] Sides = { -1f, 1f };
+    private static readonly PierSide[] PierSideOrder = { PierSide.Left, PierSide.Right, PierSide.Head };
 
-    /// <summary>Sides (−1 left, +1 right) where boats berth and mooring points are drawn.</summary>
-    private static IEnumerable<float> BerthSides(Pier pier) => Sides.Where(side => pier.HasBerthsOn(side < 0f ? PierSide.Left : PierSide.Right));
+    /// <summary>The edges of a pier where boats berth and mooring points are drawn.</summary>
+    private static IEnumerable<PierEdge> BerthEdges(Pier pier) => PierSideOrder.Where(pier.HasBerthsOn).Select(side => PierEdge.Of(pier, side));
+
+    /// <summary>A bar lying along the whole of one edge of a pier, <paramref name="outward"/> meters out from it (negative: in over the deck).</summary>
+    private static RenderObject EdgeBar(Pier pier, PierEdge edge, float outward, float thickness, float height, float y, Vector4 color)
+    {
+        var center = edge.At(edge.Length * 0.5f, outward);
+        var size = edge.Side == PierSide.Head ? new Vector3(edge.Length, height, thickness) : new Vector3(thickness, height, edge.Length);
+        return Box(pier, center, 0f, size, y, color);
+    }
 
     private static readonly Vector4 BoomLine = new(0.25f, 0.25f, 0.27f, 1f);
 
@@ -527,12 +536,11 @@ internal static class SceneBuilder
         output.Add(Box(pier, pier.Center, 0f, new Vector3(pier.Width, slab, pier.Length), top - slab * 0.5f, p.ConcreteDeck));
 
         // Only the sides boats come alongside get a kerb: a pier against the quay has nothing to edge its back.
-        var singleSided = pier.BerthingSides is PierSides.Left or PierSides.Right;
-        foreach (var side in BerthSides(pier))
+        var singleSided = pier.IsSingleSided;
+        foreach (var edge in BerthEdges(pier))
         {
             var height = singleSided ? 0.34f : 0.16f;
-            var curbOffset = pier.Right * side * (pier.Width * 0.5f - 0.14f);
-            output.Add(Box(pier, pier.Center + curbOffset, 0f, new Vector3(0.28f, height, pier.Length), top + height * 0.5f, p.ConcreteCurb));
+            output.Add(EdgeBar(pier, edge, -0.14f, 0.28f, height, top + height * 0.5f, p.ConcreteCurb));
         }
 
         var count = Math.Max(2, (int)MathF.Floor(pier.Length / pier.PilingSpacing) + 1);
@@ -552,6 +560,8 @@ internal static class SceneBuilder
                 }
             }
         }
+
+        AddHeadBollards(output, pier, 0.55f, new Vector3(0.32f, 0.38f, 0.32f), p);
     }
 
     /// <summary>Plank deck with walers on dark pontoon floats.</summary>
@@ -568,11 +578,7 @@ internal static class SceneBuilder
             output.Add(Box(pier, pier.Start + pier.Direction * along, 0f, new Vector3(pier.Width, 0.012f, 0.05f), top + 0.004f, p.WoodSeam));
         }
 
-        foreach (var side in BerthSides(pier))
-        {
-            var waler = pier.Right * side * (pier.Width * 0.5f + 0.09f);
-            output.Add(Box(pier, pier.Center + waler, 0f, new Vector3(0.18f, 0.3f, pier.Length), top - 0.17f, p.WoodWaler));
-        }
+        foreach (var edge in BerthEdges(pier)) output.Add(EdgeBar(pier, edge, 0.09f, 0.18f, 0.3f, top - 0.17f, p.WoodWaler));
 
         AddPontoonFloats(output, pier, top - deck, p);
     }
@@ -586,11 +592,7 @@ internal static class SceneBuilder
         output.Add(Box(pier, pier.Center, 0f, new Vector3(pier.Width, height - 0.04f, pier.Length), bottom + (height - 0.04f) * 0.5f, p.PontoonBody));
         output.Add(Box(pier, pier.Center, 0f, new Vector3(pier.Width - 0.16f, 0.04f, pier.Length - 0.16f), top - 0.02f, p.PontoonTop));
 
-        foreach (var side in BerthSides(pier))
-        {
-            var fender = pier.Right * side * (pier.Width * 0.5f + 0.06f);
-            output.Add(Box(pier, pier.Center + fender, 0f, new Vector3(0.12f, 0.22f, pier.Length), top - 0.16f, p.Rubber));
-        }
+        foreach (var edge in BerthEdges(pier)) output.Add(EdgeBar(pier, edge, 0.06f, 0.12f, 0.22f, top - 0.16f, p.Rubber));
 
         const float sectionLength = 12f;
         for (var along = sectionLength; along < pier.Length - 0.5f; along += sectionLength)
@@ -602,12 +604,25 @@ internal static class SceneBuilder
         for (var i = 0; i < cleats; i++)
         {
             var along = 0.6f + (pier.Length - 1.2f) * i / (cleats - 1);
-            foreach (var side in BerthSides(pier))
+            foreach (var edge in BerthEdges(pier).Where(edge => edge.Side != PierSide.Head))
             {
-                output.Add(Cylinder(pier.Start + pier.Direction * along + pier.Right * side * (pier.Width * 0.5f - 0.3f), top, new Vector3(0.22f, 0.22f, 0.22f), p.Bollard));
+                output.Add(Cylinder(edge.At(along, -0.3f), top, new Vector3(0.22f, 0.22f, 0.22f), p.Bollard));
             }
         }
 
+        AddHeadBollards(output, pier, 0.3f, new Vector3(0.22f, 0.22f, 0.22f), p);
+    }
+
+    /// <summary>
+    /// The bollards or cleats across the head of a pier that takes boats there, spaced like the ones down its sides and clear of
+    /// the corners, where those already stand.
+    /// </summary>
+    private static void AddHeadBollards(List<RenderObject> output, Pier pier, float inset, Vector3 size, Palette p)
+    {
+        if (!pier.HasBerthsOn(PierSide.Head)) return;
+        var edge = PierEdge.Of(pier, PierSide.Head);
+        var count = Math.Max(1, (int)MathF.Floor(edge.Length / pier.PilingSpacing));
+        for (var i = 0; i < count; i++) output.Add(Cylinder(edge.At(edge.Length * (i + 0.5f) / count, -inset), pier.DeckHeight, size, p.Bollard));
     }
 
     /// <summary>
@@ -617,10 +632,11 @@ internal static class SceneBuilder
     /// </summary>
     private static void AddServicePedestals(List<RenderObject> output, Pier pier, IEnumerable<Berth> berths, Palette p)
     {
-        foreach (var side in BerthSides(pier))
+        foreach (var edge in BerthEdges(pier))
         {
-            var offset = pier.Right * side * MathF.Max(0.12f, pier.Width * 0.5f - 0.3f);
-            var row = BerthSpansAlong(pier, berths, side);
+            // Just inside the edge of the deck, and never past the middle of a very narrow one.
+            var inset = edge.Side == PierSide.Head ? 0.3f : pier.Width * 0.5f - MathF.Max(0.12f, pier.Width * 0.5f - 0.3f);
+            var row = BerthSpansAlong(pier, berths, edge.Side);
             for (var i = 0; i < row.Count; i += 2)
             {
                 // One pedestal serves the pair, so it offers whatever the two of them together ask for.
@@ -631,7 +647,7 @@ internal static class SceneBuilder
 
                 // Between the two berths of a pair, or halfway along a berth left on its own at the end of the row.
                 var along = paired ? (row[i].Max + row[i + 1].Min) * 0.5f : (row[i].Min + row[i].Max) * 0.5f;
-                var at = pier.Start + pier.Direction * Math.Clamp(along, 0.25f, MathF.Max(0.25f, pier.Length - 0.25f)) + offset;
+                var at = edge.At(Math.Clamp(along, 0.25f, MathF.Max(0.25f, edge.Length - 0.25f)), -inset);
                 AddPedestal(output, pier, at, services, p);
             }
         }
@@ -655,23 +671,25 @@ internal static class SceneBuilder
     internal static PierServices ServicesOf(Berth berth, Pier pier) => berth.Services ?? pier.Services;
 
     /// <summary>
-    /// The stretch each berth on one side of a pier covers along it (distance from the pier's start to its near and far edges), in
-    /// order along the pier.
+    /// The stretch each berth on one side of a pier covers along that side (see <see cref="PierEdge"/> for where it is measured
+    /// from), in order.
     /// </summary>
-    internal static IReadOnlyList<(Berth Berth, float Min, float Max)> BerthSpansAlong(Pier pier, IEnumerable<Berth> berths, float side)
+    internal static IReadOnlyList<(Berth Berth, float Min, float Max)> BerthSpansAlong(Pier pier, IEnumerable<Berth> berths, PierSide side)
     {
         ArgumentNullException.ThrowIfNull(pier);
         ArgumentNullException.ThrowIfNull(berths);
         var row = new List<(Berth Berth, float Min, float Max)>();
+        var edge = PierEdge.Of(pier, side);
         foreach (var berth in berths)
         {
             if (!berth.IsVisible || !string.Equals(berth.PierId, pier.Id, StringComparison.OrdinalIgnoreCase)) continue;
-            if (Vector2.Dot(berth.Center - pier.Center, pier.Right) * side <= 0f) continue;
+            if (PierEdge.SideOf(pier, berth.Center) != side) continue;
 
-            var along = Vector2.Dot(berth.Center - pier.Start, pier.Direction);
-            var extent = MathF.Abs(Vector2.Dot(berth.Right, pier.Direction)) * berth.Width * 0.5f +
-                         MathF.Abs(Vector2.Dot(berth.Forward, pier.Direction)) * berth.Length * 0.5f;
-            row.Add((berth, along - extent, along + extent));
+            // One in line with the pier, off an end that takes no boats, is on neither side of it.
+            if (side != PierSide.Head && Vector2.Dot(berth.Center - pier.Center, pier.Right) == 0f) continue;
+
+            var (min, max) = edge.Span(berth);
+            row.Add((berth, min, max));
         }
 
         row.Sort((a, b) => a.Min.CompareTo(b.Min));

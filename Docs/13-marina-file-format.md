@@ -103,7 +103,7 @@ Keeping the photo in a separate file next to the design (or packing both into on
   "designer": {
     "berthWidth": 5, "berthLength": 12, "dividerType": "FingerPier", "dividerInterval": 2, "berthGap": 0.5, "berthServices": "PowerAndWater",
     "pierNamePattern": "Pier {pier}",
-    "berthNaming": { "pattern": "{pier}-{side}{number}", "startNumber": 1, "increment": 1, "numberDigits": 2, "leftSide": "L", "rightSide": "R" }
+    "berthNaming": { "pattern": "{pier}-{side}{number}", "startNumber": 1, "increment": 1, "numberDigits": 2, "leftSide": "L", "rightSide": "R", "headSide": "H" }
   },
   "referenceImage": { "data": "iVBORw0KGgoAAAANSUhEUgAA…", "contentType": "image/png", "pixelWidth": 2400, "pixelHeight": 1600,
     "center": [20, -10], "metersPerPixel": 0.125, "opacity": 0.6, "visible": true, "aboveScene": true },
@@ -184,6 +184,7 @@ The vessels are decoration: they are not berths, they cannot be clicked, and the
 | A value is `null` where it should not be | A `null` entry in a list is dropped; a `null` or blank id reads as a missing id (the element's default id); other `null`s read as missing |
 | A drawn line repeats a point (a double-click, a hand edit) | Points repeated next to each other, and a last point repeating the first of an outline, are dropped on load. Validation refuses them, so without this such a file would not open |
 | A property is unknown (written by a newer version) | It is kept and written back out unchanged — an older application does not silently drop it |
+| `berthingSides` names the head (`All`, `LeftAndHead`, `RightAndHead`, `Head`) and the application is older than that | It reads `Both`; the berths at the head are loaded where they are |
 | An enum name is unknown (`"services": "PowerAndWaterAndFuel"`) | It falls back to that enum's default instead of refusing the file |
 | A newer **minor** version (`2.7` here) | Loads; `IsFromNewerVersion` tells you settings may have been ignored |
 | A newer **major** version (`3.0` here) | Refused with a clear message, unless you pass `allowNewerVersion: true` |

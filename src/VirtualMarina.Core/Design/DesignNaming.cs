@@ -68,7 +68,7 @@ internal sealed class DesignNaming
     {
         foreach (var berth in _marina.GetBerthsByPier(pier.Id))
         {
-            if (scheme.Infer(pier, PierGeometry.SideOf(pier, berth.Center), berth.Id) is { } found) return found;
+            if (scheme.Infer(pier, PierEdge.SideOf(pier, berth.Center), berth.Id) is { } found) return found;
         }
 
         return null;
@@ -99,7 +99,7 @@ internal sealed class DesignNaming
             if (!wholePier && namedFrom is not null && !berth.Id.StartsWith(namedFrom, StringComparison.OrdinalIgnoreCase)) continue;
             if (NumberIn(berth.Id) is not { } number) continue;
 
-            var name = scheme.Format(pier, PierGeometry.SideOf(pier, berth.Center), number);
+            var name = scheme.Format(pier, PierEdge.SideOf(pier, berth.Center), number);
             if (!string.Equals(name, berth.Id, StringComparison.Ordinal)) renames.Add((berth.Id, name));
         }
 
@@ -119,34 +119,26 @@ internal sealed class DesignNaming
     }
 
     /// <summary>
-    /// What naming a pier's berths by a scheme from scratch would call each of them — down one side and then the other when
-    /// the pattern tells the sides apart, straight through when it does not — and which of the names clash.
+    /// What naming a pier's berths by a scheme from scratch would call each of them — down one side, then the other, then across
+    /// the head, counting each on its own when the pattern tells them apart and straight through when it does not — and which of the names clash.
     /// </summary>
     public BerthNamePlan PlanFromScratch(Pier pier, string pattern, BerthNamingScheme scheme)
     {
         var ordered = _marina.GetBerthsByPier(pier.Id)
-            .Select(berth => (Berth: berth, Side: PierGeometry.SideOf(pier, berth.Center), Along: Vector2.Dot(berth.Center - pier.Start, pier.Direction)))
-            .OrderBy(entry => entry.Side == PierSide.Left ? 0 : 1)
-            .ThenBy(entry => entry.Along)
+            .Select(berth => (Berth: berth, Edge: PierEdge.Of(pier, berth)))
+            .OrderBy(entry => entry.Edge.Side)
+            .ThenBy(entry => entry.Edge.Along(entry.Berth.Center))
             .ToArray();
 
-        // One run of numbers when the pattern gives both sides the same name, two when it tells them apart.
-        var perSide = !string.Equals(
-            scheme.Format(pier, PierSide.Left, scheme.StartNumber),
-            scheme.Format(pier, PierSide.Right, scheme.StartNumber),
-            StringComparison.Ordinal);
-
+        // Sides the pattern gives the same names share one run of numbers; one it tells apart has a run of its own.
+        var runs = new Dictionary<string, int>(StringComparer.Ordinal);
         var renames = new List<(string From, string To)>(ordered.Length);
-        var left = 0;
-        var right = 0;
-        var running = 0;
-        foreach (var entry in ordered)
+        foreach (var (berth, edge) in ordered)
         {
-            int index;
-            if (!perSide) index = running++;
-            else if (entry.Side == PierSide.Left) index = left++;
-            else index = right++;
-            renames.Add((entry.Berth.Id, scheme.Format(pier, entry.Side, scheme.StartNumber + index * scheme.Increment)));
+            var run = scheme.Format(pier, edge.Side, scheme.StartNumber);
+            runs.TryGetValue(run, out var index);
+            runs[run] = index + 1;
+            renames.Add((berth.Id, scheme.Format(pier, edge.Side, scheme.StartNumber + index * scheme.Increment)));
         }
 
         // A name is a clash when two of these berths want it, or when a berth that is not one of them already has it.
@@ -207,17 +199,4 @@ internal sealed class BerthNames
         do unique = $"{first}-{(suffix++).ToString(numberFormat, CultureInfo.InvariantCulture)}"; while (!_used.Add(unique));
         return unique;
     }
-}
-
-/// <summary>Which side of a pier a point lies on, worked out one way everywhere.</summary>
-internal static class PierGeometry
-{
-    /// <summary>How far a point lies to the right of the pier's center line (negative: to the left), in meters.</summary>
-    public static float Lateral(Pier pier, Vector2 point) => Vector2.Dot(point - pier.Center, pier.Right);
-
-    /// <summary>The side of the pier <paramref name="point"/> lies on; a point on the center line counts as the right.</summary>
-    public static PierSide SideOf(Pier pier, Vector2 point) => Lateral(pier, point) < 0f ? PierSide.Left : PierSide.Right;
-
-    /// <summary>How far along the pier from its start a point lies, clamped to the pier.</summary>
-    public static float Along(Pier pier, Vector2 point) => Math.Clamp(Vector2.Dot(point - pier.Start, pier.Direction), 0f, pier.Length);
 }

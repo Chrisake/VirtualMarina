@@ -100,22 +100,55 @@ internal sealed class DesignPicker
         return best;
     }
 
-    /// <summary>The pier and side a row of berths would go on for a point on the water, and how far along the pier.</summary>
+    /// <summary>
+    /// The pier and side a row of berths would go on for a point on the water, and how far along that side. A pier that takes no
+    /// boats at its head is still found by a point off it, so the tools can say so, but only when no other pier claims the point.
+    /// </summary>
     public (Pier Pier, PierSide Side, float Along)? BerthTarget(Vector2 point, float berthWidth, float berthLength)
     {
         (Pier Pier, PierSide Side, float Along)? best = null;
-        var bestLateral = float.MaxValue;
+        (Pier Pier, PierSide Side, float Along)? refused = null;
+        var bestDistance = float.MaxValue;
+        var refusedDistance = float.MaxValue;
         foreach (var pier in _marina.GetPiers())
         {
-            var along = Vector2.Dot(point - pier.Start, pier.Direction);
-            if (along < -berthWidth || along > pier.Length + berthWidth) continue;
-            var lateral = PierGeometry.Lateral(pier, point);
-            if (MathF.Abs(lateral) > pier.Width * 0.5f + berthLength + 2f || MathF.Abs(lateral) >= bestLateral) continue;
-            bestLateral = MathF.Abs(lateral);
-            best = (pier, PierGeometry.SideOf(pier, point), Math.Clamp(along, 0f, pier.Length));
+            if (SideAt(pier, point, berthWidth, out var distance) is not { } side || distance > pier.Width * 0.5f + berthLength + 2f) continue;
+            var target = (pier, side, PierEdge.Of(pier, side).ClampedAlong(point));
+            if (side == PierSide.Head && !pier.HasBerthsOn(side))
+            {
+                if (distance < refusedDistance) (refused, refusedDistance) = (target, distance);
+            }
+            else if (distance < bestDistance)
+            {
+                (best, bestDistance) = (target, distance);
+            }
         }
 
-        return best;
+        return best ?? refused;
+    }
+
+    /// <summary>The side of a pier a point is beside, or null when it is level with none of them.</summary>
+    /// <param name="pier">The pier.</param>
+    /// <param name="point">The point.</param>
+    /// <param name="berthWidth">How far past the ends of the pier still counts as beside it.</param>
+    /// <param name="distance">How near the pier it is, on one scale for every side: half the width of the pier at the edge of the deck.</param>
+    private static PierSide? SideAt(Pier pier, Vector2 point, float berthWidth, out float distance)
+    {
+        var lateral = Vector2.Dot(point - pier.Center, pier.Right);
+        var beyond = Vector2.Dot(point - pier.End, pier.Direction);
+        var inside = pier.Width * 0.5f - MathF.Abs(lateral);
+
+        // Off the head, or on the deck nearer to a head that takes boats than to the sides.
+        var overDeck = pier.HasBerthsOn(PierSide.Head) && -beyond < MathF.Min(inside, pier.Length * 0.5f);
+        if (inside >= 0f && (beyond > 0f || overDeck))
+        {
+            distance = pier.Width * 0.5f + beyond;
+            return PierSide.Head;
+        }
+
+        distance = MathF.Abs(lateral);
+        if (beyond > berthWidth || beyond < -pier.Length - berthWidth) return null;
+        return lateral < 0f ? PierSide.Left : PierSide.Right;
     }
 
     /// <summary>

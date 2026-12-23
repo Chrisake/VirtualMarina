@@ -36,7 +36,14 @@ internal static class Strings
         Text.DisplayCulture.TwoLetterISOLanguageName is "fr" or "pt" ? count is 0 or 1 : count == 1;
 
     /// <summary>The side of a pier, as the messages about its berths word it.</summary>
-    internal static string Side(Domain.PierSide side) => side == Domain.PierSide.Left ? SideLeft : SideRight;
+    private static string Side(Domain.PierSide side) => side == Domain.PierSide.Left ? SideLeft : SideRight;
+
+    /// <summary>Why a pier cannot have berths on one of its sides.</summary>
+    internal static string NoBerthsOn(Domain.Pier pier, Domain.PierSide side) =>
+        side == Domain.PierSide.Head ? Format(ErrorPierNoBerthsAtHead, pier.Id)
+            : pier.BerthingSides is Domain.PierSides.Left or Domain.PierSides.Right
+                ? Format(ErrorPierSingleSided, pier.Id, Side(pier.BerthingSides == Domain.PierSides.Left ? Domain.PierSide.Left : Domain.PierSide.Right), Side(side))
+                : Format(ErrorPierNoBerthsOnSide, pier.Id, Side(side));
 
     /// <summary>The neutral language plus every culture a Strings.&lt;culture&gt;.resx (or a host satellite assembly) supplies.</summary>
     internal static IReadOnlyList<CultureInfo> AvailableCultures() => Text.AvailableCultures();
@@ -248,6 +255,18 @@ internal static class Strings
     /// <summary>"Boats on the right only"</summary>
     internal static string PierSidesRight => Get("PierSidesRight");
 
+    /// <summary>"Boats at the head only"</summary>
+    internal static string PierSidesHead => Get("PierSidesHead");
+
+    /// <summary>"Boats on the left and at the head"</summary>
+    internal static string PierSidesLeftAndHead => Get("PierSidesLeftAndHead");
+
+    /// <summary>"Boats on the right and at the head"</summary>
+    internal static string PierSidesRightAndHead => Get("PierSidesRightAndHead");
+
+    /// <summary>"Boats on both sides and at the head"</summary>
+    internal static string PierSidesAll => Get("PierSidesAll");
+
     // ---- Land surfaces -------------------------------------------------------------------------------
 
     /// <summary>"Quay or pier head"</summary>
@@ -387,6 +406,9 @@ internal static class Strings
     /// <summary>"{0} BERTHS"</summary>
     internal static string OverlayBerthCount => Get("OverlayBerthCount");
 
+    /// <summary>"NO BERTHS AT THE HEAD OF THIS PIER"</summary>
+    internal static string OverlayNoBerthsAtHead => Get("OverlayNoBerthsAtHead");
+
     /// <summary>"{0} X {1} M AT {2}"</summary>
     internal static string OverlayLandBerth => Get("OverlayLandBerth");
 
@@ -510,6 +532,9 @@ internal static class Strings
 
     /// <summary>"Rename pier {0} to {1}"</summary>
     internal static string UndoRenamePier => Get("UndoRenamePier");
+
+    /// <summary>"Change the berthing sides of pier {0}"</summary>
+    internal static string UndoPierSides => Get("UndoPierSides");
 
     /// <summary>"berth {0}"</summary>
     internal static string ElementBerth => Get("ElementBerth");
@@ -731,7 +756,7 @@ internal static class Strings
     /// <summary>"Pier '{0}' has an unknown type '{1}'."</summary>
     internal static string ErrorPierUnknownType => Get("ErrorPierUnknownType");
 
-    /// <summary>"Pier '{0}' berthing sides must be Left, Right or Both."</summary>
+    /// <summary>"Pier '{0}' berthing sides must be Left, Right, Both or Head, or a mix of them."</summary>
     internal static string ErrorPierSides => Get("ErrorPierSides");
 
     /// <summary>"Pier '{0}' has unknown services '{1}'."</summary>
@@ -901,6 +926,12 @@ internal static class Strings
     /// <summary>"Pier '{0}' has no berths on the {1} side."</summary>
     internal static string ErrorPierNoBerthsOnSide => Get("ErrorPierNoBerthsOnSide");
 
+    /// <summary>"Pier '{0}' takes no berths at its head."</summary>
+    internal static string ErrorPierNoBerthsAtHead => Get("ErrorPierNoBerthsAtHead");
+
+    /// <summary>"Pier '{0}' still has berths where it would no longer take boats: {1}. Move or erase them first."</summary>
+    internal static string ErrorPierSidesInUse => Get("ErrorPierSidesInUse");
+
     /// <summary>"Pier '{0}' is single-sided ({1}); it has no berths on the {2} side."</summary>
     internal static string ErrorPierSingleSided => Get("ErrorPierSingleSided");
 
@@ -1007,6 +1038,9 @@ internal static class Strings
 
     /// <summary>"pedestals"</summary>
     internal static string PropertyPedestals => Get("PropertyPedestals");
+
+    /// <summary>"berthing sides"</summary>
+    internal static string PropertyBerthingSides => Get("PropertyBerthingSides");
 
     /// <summary>"properties"</summary>
     internal static string PropertyDetails => Get("PropertyDetails");

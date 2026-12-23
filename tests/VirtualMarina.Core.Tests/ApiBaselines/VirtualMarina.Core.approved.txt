@@ -774,6 +774,7 @@ sealed record VirtualMarina.Core.Design.BerthNamingScheme : IEquatable<VirtualMa
     static readonly VirtualMarina.Core.Design.BerthNamingScheme Default
     string Format(VirtualMarina.Core.Domain.LandArea landArea, int number)
     string Format(VirtualMarina.Core.Domain.Pier pier, VirtualMarina.Core.Domain.PierSide side, int number)
+    string HeadSide { get; init; }
     string LeftSide { get; init; }
     string Pattern { get; init; }
     string RightSide { get; init; }
@@ -985,6 +986,7 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     VirtualMarina.Core.Domain.LandKind LandKind { get; set; }
     VirtualMarina.Core.Domain.Pier ChangePierId(string pierId, string newPierId)
     VirtualMarina.Core.Domain.Pier RenamePier(string pierId, string name)
+    VirtualMarina.Core.Domain.Pier SetPierBerthingSides(string pierId, VirtualMarina.Core.Domain.PierSides sides)
     VirtualMarina.Core.Domain.Pier? CreatePier(Vector2 start, Vector2 end)
     VirtualMarina.Core.Domain.PierServices BerthServices { get; set; }
     VirtualMarina.Core.Domain.PierSides PierBerthingSides { get; set; }
@@ -1487,13 +1489,18 @@ enum VirtualMarina.Core.Domain.PierServices : IComparable, IConvertible, IFormat
     Water = 2
 
 enum VirtualMarina.Core.Domain.PierSide : IComparable, IConvertible, IFormattable, ISpanFormattable
+    Head = 2
     Left = 0
     Right = 1
 
 enum VirtualMarina.Core.Domain.PierSides : IComparable, IConvertible, IFormattable, ISpanFormattable
+    All = 7
     Both = 3
+    Head = 4
     Left = 1
+    LeftAndHead = 5
     Right = 2
+    RightAndHead = 6
 
 enum VirtualMarina.Core.Domain.PierType : IComparable, IConvertible, IFormattable, ISpanFormattable
     Concrete = 2

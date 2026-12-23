@@ -1124,7 +1124,7 @@ What renaming a pier's berths to a pattern would do, worked out before anything 
 
 How the designer names the berths it draws: the pattern, the first number and how far it counts on. Set it on `MarinaDesigner.BerthNaming`.
 
-The pattern is plain text with tokens in braces, written into every new berth's name (which is also its id, so a pattern with no number in it only ever names one berth — the rest fall back to a numbered form): `{pier}`Id of the pier the berth belongs to, or of the land area for a berth ashore `{pierName}`The pier's display name `{side}``BerthNamingScheme.LeftSide` or `BerthNamingScheme.RightSide`; empty for a berth ashore `{number}`The running number, padded to `BerthNamingScheme.NumberDigits` digits Numbering starts at `BerthNamingScheme.StartNumber` and goes up by `BerthNamingScheme.Increment`. Names already taken are skipped, so a second row on the same side carries on after the first instead of clashing with it.
+The pattern is plain text with tokens in braces, written into every new berth's name (which is also its id, so a pattern with no number in it only ever names one berth — the rest fall back to a numbered form): `{pier}`Id of the pier the berth belongs to, or of the land area for a berth ashore `{pierName}`The pier's display name `{side}``BerthNamingScheme.LeftSide`, `BerthNamingScheme.RightSide` or `BerthNamingScheme.HeadSide`; empty for a berth ashore, and on the only side a pier takes boats on `{number}`The running number, padded to `BerthNamingScheme.NumberDigits` digits Numbering starts at `BerthNamingScheme.StartNumber` and goes up by `BerthNamingScheme.Increment`. Names already taken are skipped, so a second row on the same side carries on after the first instead of clashing with it.
 
 | Member | Description |
 |---|---|
@@ -1140,6 +1140,7 @@ The pattern is plain text with tokens in braces, written into every new berth's 
 | `int NumberDigits { get; init; }` | Digits the number is padded to with leading zeros; 1 writes it as it is. Default 2, so 1 becomes `01`. |
 | `string LeftSide { get; init; }` | What `{side}` becomes on the left-hand side of a pier. Default `L`. |
 | `string RightSide { get; init; }` | What `{side}` becomes on the right-hand side of a pier. Default `R`. |
+| `string HeadSide { get; init; }` | What `{side}` becomes at the head of a pier. Default `H`. |
 | `string Format(Pier pier, PierSide side, int number)` | The name this scheme gives berth number `number` on one side of a pier. |
 | `string Format(LandArea landArea, int number)` | The name this scheme gives berth number `number` on a land area. |
 | `IEnumerable<string> Validate()` | Problems that would stop the scheme from naming anything, empty when it is sound. |
@@ -1491,7 +1492,7 @@ Turn it on with `MarinaDesigner.IsActive` and pick a `MarinaDesigner.Tool`. Whil
 | `float TreeDensity { get; set; }` | Trees per 1000 m² scattered on new lawns (`LandKind.Grass`) and by `DesignTool.PlantTrees`, 0–100 (default 8; 0 = no trees). Positions are random when drawn and then stored with the land area, so they stay put. |
 | `PierType PierType { get; set; }` | Construction of piers drawn by `DesignTool.DrawPier`. Default `PierType.FloatingWooden`. |
 | `float PierWidth { get; set; }` | Deck width of new piers, 0.5–30 m (default 2.5). |
-| `PierSides PierBerthingSides { get; set; }` | Berthing sides of new piers (`Pier.BerthingSides`). Default `PierSides.Both`. |
+| `PierSides PierBerthingSides { get; set; }` | Berthing sides of new piers (`Pier.BerthingSides`). Default `PierSides.Both`, which leaves the head out. |
 | `float BerthWidth { get; set; }` | Width of new berths (along the pier), 1–50 m (default 5). |
 | `float BerthLength { get; set; }` | Length of new berths (away from the pier), 1–150 m (default 12). |
 | `float BerthDepth { get; set; }` | Water depth of new berths, stored as `Berth.MaxDraft`, 0.1–50 m (default 3). |
@@ -1530,7 +1531,7 @@ Turn it on with `MarinaDesigner.IsActive` and pick a `MarinaDesigner.Tool`. Whil
 | `void ClearReferenceImage()` | Removes the reference image and the scale line. |
 | `bool ClearScaleLine()` | Forgets the measuring line, once the image has been scaled by it and the line is only in the way. Returns false when there was none. |
 | `bool CompleteDraft()` | Finishes the drawing in progress: closes a land outline (3+ points), ends a pier at the pointer, or adds the anchored berth. Returns true when an element was created. |
-| `IReadOnlyList<Berth> CreateBerths(string pierId, PierSide side, float fromAlong, float toAlong)` | Adds a row of berths of the current `MarinaDesigner.BerthWidth`, `MarinaDesigner.BerthLength` and `MarinaDesigner.BerthDepth` on one side of a pier, covering the stretch between two distances from the pier's start (equal distances add one berth), `MarinaDesigner.BerthGap` apart. With `MarinaDesigner.AlignBerthsToExisting` the row lines up with existing berths on that side; otherwise it starts exactly at `fromAlong`. Places already taken are skipped, and `MarinaDesigner.BerthServices` switches the pier's pedestals on. The berths are numbered from `fromAlong` toward `toAlong`, so a row drawn toward the pier's start counts up that way. Returns the berths added, in that order (empty when none fit or a handler cancels). |
+| `IReadOnlyList<Berth> CreateBerths(string pierId, PierSide side, float fromAlong, float toAlong)` | Adds a row of berths of the current `MarinaDesigner.BerthWidth`, `MarinaDesigner.BerthLength` and `MarinaDesigner.BerthDepth` on one side of a pier, covering the stretch between two distances from the pier's start (equal distances add one berth), `MarinaDesigner.BerthGap` apart. With `MarinaDesigner.AlignBerthsToExisting` the row lines up with existing berths on that side; otherwise it starts exactly at `fromAlong`. Places already taken are skipped, and `MarinaDesigner.BerthServices` switches the pier's pedestals on. The berths are numbered from `fromAlong` toward `toAlong`, so a row drawn toward the pier's start counts up that way. At the head (`PierSide.Head`) only berths that fit whole within the pier's width are added. Returns the berths added, in that order (empty when none fit or a handler cancels). |
 | `LandArea? CreateLandArea(IReadOnlyList<Vector2> outline)` | Adds a land area with the given outline and the current `MarinaDesigner.LandKind` and `MarinaDesigner.LandHeight`, raising `MarinaDesigner.ElementCreating` and `MarinaDesigner.ElementCreated`. Returns null when a handler cancels. |
 | `Berth? CreateLandBerth(string landAreaId, Vector2 position, float? headingDegrees = null)` | Adds a land berth (`Berth.OnLand`) of the current `MarinaDesigner.BerthWidth` and `MarinaDesigner.BerthLength` to a land area, where a boat is stored or worked on ashore. Raises `MarinaDesigner.ElementCreating` and `MarinaDesigner.ElementCreated`; returns null when a handler cancels. |
 | `Pier? CreatePier(Vector2 start, Vector2 end)` | Adds a pier from `start` (shore end) to `end` with the current `MarinaDesigner.PierType`, `MarinaDesigner.PierWidth` and `MarinaDesigner.PierBerthingSides`. Returns null when a handler cancels. |
@@ -1561,6 +1562,7 @@ Turn it on with `MarinaDesigner.IsActive` and pick a `MarinaDesigner.Tool`. Whil
 | `IReadOnlyList<string> SelectBerthsInArea(Vector2 from, Vector2 to, bool add = false)` | Selects every berth whose middle lies inside a north-up box in plan coordinates. Kept for code that wants a box in plan coordinates; `DesignTool.SelectArea` itself takes the berths its box touches on screen. |
 | `IReadOnlyList<string> SelectBerthsInArea(Vector2 from, Vector2 to, float headingDegrees, bool add = false)` | Selects every berth whose middle lies inside a box whose sides run along `headingDegrees`. `DesignTool.SelectArea` is more generous: it takes every berth its box touches on screen. |
 | `IReadOnlyList<Berth> SetBerthServices(string berthId, bool wholeSide = false)` | Gives berths the pedestals in `MarinaDesigner.BerthServices`, and records one step for `MarinaDesigner.Undo`. This is what `DesignTool.EditServices` does when a berth is clicked. |
+| `Pier SetPierBerthingSides(string pierId, PierSides sides)` | Changes which sides of a pier take boats (`Pier.BerthingSides`), its head included, and records the change for `MarinaDesigner.Undo`. No berth is moved or renamed. Returns the pier as it now stands. |
 | `void SetReferenceImage(ReferenceImage image, float? metersPerPixel = null, Vector2? center = null)` | Shows an image to trace (north at the top). Without `metersPerPixel` it is sized to cover the current layout (at least 300 m wide) until calibrated; without `center` it is centered on the camera target. |
 | `bool TryRedo()` | Redo the way Ctrl+Shift+Z or Ctrl+Y in the views does it, for a host's own Redo command: makes the last undone change again, and when that is refused, or asked for while an action from `MarinaDesigner.BeginAction` is open, raises `MarinaDesigner.ActionFailed` instead of throwing. Returns true when a change was made again. |
 | `bool TryUndo()` | Undo the way Ctrl+Z in the views does it, for a host's own Undo command (menu item, toolbar button, shortcut): while a drawing is in progress the last point placed is taken back (see `MarinaDesigner.RemoveLastPoint`); otherwise the last change is undone. An undo that is refused, or asked for while an action from `MarinaDesigner.BeginAction` is open, does not throw: nothing changes and `MarinaDesigner.ActionFailed` says why. Returns true when something was taken back. |
@@ -1714,7 +1716,7 @@ Computes berth and divider geometry relative to a pier. Useful to ERP code that 
 
 | Member | Description |
 |---|---|
-| `static IReadOnlyList<Berth> AlongPier(Pier pier, PierSide side, int count, float berthWidth, float berthLength, float startOffset = 2f, float gap = 0f, int firstNumber = 1)` | Generates berths perpendicular to a pier, bows pointing at the pier. Ids follow the pattern `{PierId}-L01` / `{PierId}-R01`. |
+| `static IReadOnlyList<Berth> AlongPier(Pier pier, PierSide side, int count, float berthWidth, float berthLength, float startOffset = 2f, float gap = 0f, int firstNumber = 1)` | Generates berths perpendicular to a pier, bows pointing at the pier. Ids follow the pattern `{PierId}-L01` / `{PierId}-R01` / `{PierId}-H01`. |
 | `static Berth AtPier(Pier pier, string id, PierSide side, float offsetAlong, float berthWidth, float berthLength)` | A single berth perpendicular to the pier, bow toward it. |
 | `static Divider DividerAtPier(Pier pier, string id, PierSide side, float offsetAlong, float berthLength, DividerType type)` | One divider standing at `offsetAlong` meters from the pier's start, running away from the pier on `side`: the boundary between two berths. Finger piers are 75% of the berth length, everything else runs the full length. |
 | `static IReadOnlyList<Divider> DividersAlongPier(Pier pier, PierSide side, int count, float berthWidth, float berthLength, DividerType type, float startOffset = 2f, float gap = 0f)` | Dividers at the `count` + 1 boundaries of berths laid out like `BerthGenerator.AlongPier`. Finger piers are 75% of the berth length; piles and booms run the full length. |
@@ -2158,7 +2160,7 @@ Use the constructor when you know the shore end, or `Pier.FromCenter` when you s
 | `PierType Type { get; init; }` | Construction type; controls rendering and the default deck height. |
 | `float DeckHeight { get; init; }` | Height of the deck surface above the water, in meters. Defaults depend on `Pier.Type`. |
 | `float PilingSpacing { get; init; }` | Distance between columns (`PierType.Concrete`) or cleats (`PierType.FloatingConcrete`) along the pier. |
-| `PierSides BerthingSides { get; init; }` | Sides where boats berth. Default `PierSides.Both`. A single-sided pier (e.g. one running along the edge of a `LandArea`) only takes berths on its open side, and its mooring points (bollards, cleats and fenders) are drawn on that side only. |
+| `PierSides BerthingSides { get; init; }` | Sides where boats berth. Default `PierSides.Both`: the left and the right, but not the head, which a pier wide enough for it takes berths at with `PierSides.All`. A single-sided pier (e.g. one running along the edge of a `LandArea`) only takes berths on its open side, and its mooring points (bollards, cleats and fenders) are drawn on that side only. |
 | `PierServices Services { get; init; }` | Power and water pedestals drawn along the pier. Default `PierServices.None`. They are placed on the berthing sides only, and only next to the berths that exist, so a pier without berths shows none. |
 | `IReadOnlyDictionary<string, string> Metadata { get; init; }` | Read-only string attributes the host application attaches to this pier, e.g. its own key or a contract reference. Saved to and loaded from a marina file, and never read by the visualizer. |
 | `Vector2 Direction { get; }` | Unit plan-view vector along the pier (from start to end). |
@@ -2172,7 +2174,7 @@ Use the constructor when you know the shore end, or `Pier.FromCenter` when you s
 | `static float GetDefaultDeckHeight(PierType type)` | Deck height used when `Pier.DeckHeight` isn't set: 0.5 m wooden, 0.55 m floating concrete, 1.1 m fixed concrete. |
 | `static string GetDisplayName(PierType type)` | Human-readable name of a pier type, e.g. "Floating (wooden)". |
 | `bool HasBerthsOn(PierSide side)` | True when boats can berth on `side` (see `Pier.BerthingSides`). |
-| `Vector2 SideNormal(PierSide side)` | Unit plan-view vector from the pier's center line out across `side`: where the berths of that side lie. `PierSide.Left` gives `Pier.LocalX` (+X for heading 0°), `PierSide.Right` gives `Pier.Right` (−X for heading 0°). |
+| `Vector2 SideNormal(PierSide side)` | Unit plan-view vector from the pier's center line out across `side`: where the berths of that side lie. `PierSide.Left` gives `Pier.LocalX` (+X for heading 0°), `PierSide.Right` gives `Pier.Right` (−X for heading 0°), `PierSide.Head` gives `Pier.Direction` (+Z for heading 0°). |
 | `Pier WithCenter(Vector2 center)` | Returns a copy moved so its center is at `center`. |
 
 <a id="pierbuilder"></a>
@@ -2187,7 +2189,7 @@ Adds berths and dividers to a single pier inside `MarinaLayoutBuilder`.
 | `Pier Pier { get; }` | The pier being configured. |
 | `PierBuilder AddBerth(string id, PierSide side, float offsetAlong, float berthWidth, float berthLength, Func<Berth, Berth>? customize = null)` | Adds a single berth on one side of the pier at an explicit distance from the pier's start. |
 | `PierBuilder AddBerth(Berth berth)` | Adds a berth defined by absolute position (its `Berth.PierId` is set to this pier). |
-| `PierBuilder AddBerths(PierSide side, int count, float berthWidth, float berthLength, Func<int, Berth, Berth>? customize = null, float startOffset = 2f, float gap = 0f, DividerType? dividers = null)` | Appends `count` berths on one side, continuing after any berths previously added on that side. Ids follow `{PierId}-L01` / `{PierId}-R01`; bows point at the pier. |
+| `PierBuilder AddBerths(PierSide side, int count, float berthWidth, float berthLength, Func<int, Berth, Berth>? customize = null, float startOffset = 2f, float gap = 0f, DividerType? dividers = null)` | Appends `count` berths on one side, continuing after any berths previously added on that side. Ids follow `{PierId}-L01` / `{PierId}-R01` / `{PierId}-H01`; bows point at the pier. |
 | `PierBuilder AddDivider(Divider divider)` | Adds a divider defined by absolute position (its `Divider.PierId` is set to this pier). |
 
 <a id="pierservices"></a>
@@ -2217,6 +2219,7 @@ Which side of a pier berths and dividers are generated on, as seen from the pier
 |---|---|
 | `Left` = 0 | The left-hand side looking from start to end, where `Pier.LocalX` points: +X (east) for a pier with heading 0° (running south), −X (west) for heading 180°. Generated ids use "L": `{PierId}-L01`. |
 | `Right` = 1 | The right-hand side looking from start to end, where `Pier.Right` points: −X (west) for a pier with heading 0° (running south), +X (east) for heading 180°. Generated ids use "R": `{PierId}-R01`. |
+| `Head` = 2 | The head: the seaward end, across the pier's width, where `Pier.Direction` points. Distances along it run from the corner of the left side to the corner of the right. Generated ids use "H": `{PierId}-H01`. |
 
 <a id="piersides"></a>
 ### PierSides
@@ -2229,7 +2232,11 @@ The sides of a pier where boats berth (`Pier.BerthingSides`).
 |---|---|
 | `Left` = 1 | Only the `PierSide.Left` side (left looking from start to end). |
 | `Right` = 2 | Only the `PierSide.Right` side (right looking from start to end). |
-| `Both` = 3 | Both sides (default). |
+| `Both` = 3 | Both long sides, left and right, and not the head (default). |
+| `Head` = 4 | Only the `PierSide.Head`: the seaward end, across the pier's width. |
+| `LeftAndHead` = 5 | The left side and the head. |
+| `RightAndHead` = 6 | The right side and the head. |
+| `All` = 7 | Both sides and the head. |
 
 <a id="piertype"></a>
 ### PierType

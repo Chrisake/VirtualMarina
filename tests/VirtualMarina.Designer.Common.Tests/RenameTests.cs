@@ -27,6 +27,37 @@ public class RenameTests
         new(DesignRenameScope.Element, null, pierId, marina.GetPier(pierId)!.Name, pattern, marina.GetBerthsByPier(pierId).Count);
 
     [Fact]
+    public async Task A_pier_can_be_opened_to_boats_at_its_head_leaving_every_name_alone()
+    {
+        var (session, dialogs, marina) = TwoPiers();
+        using var _ = session;
+        var names = marina.GetBerths().Select(berth => berth.Id).ToArray();
+        var request = PierRequest(marina, "A") with { Sides = PierSides.Both };
+        dialogs.Answers.Enqueue(["Pier A", "A", "{pier}-{number}", nameof(PierSides.All)]);
+
+        Assert.True(await session.RenameAsync(request));
+
+        Assert.Equal(PierSides.All, marina.GetPier("A")!.BerthingSides);
+        Assert.Equal(names, marina.GetBerths().Select(berth => berth.Id));
+        Assert.Equal(DesignerChoices.BerthingSides.Count, Assert.Single(dialogs.Prompts).Fields[3].Choices!.Count);
+        Assert.True(marina.Designer.Undo());
+        Assert.Equal(PierSides.Both, marina.GetPier("A")!.BerthingSides);
+    }
+
+    [Fact]
+    public async Task A_side_with_berths_on_it_cannot_be_closed()
+    {
+        var (session, dialogs, marina) = TwoPiers();
+        using var _ = session;
+        dialogs.Answers.Enqueue(["Quay", "A", "{pier}-{number}", nameof(PierSides.Right)]);
+
+        Assert.False(await session.RenameAsync(PierRequest(marina, "A") with { Sides = PierSides.Both }));
+
+        Assert.Equal("Pier A", marina.GetPier("A")!.Name);
+        Assert.Contains("A-L01", session.Log.Latest!.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task A_berth_takes_its_new_name_as_one_undoable_step()
     {
         var (session, dialogs, marina) = TwoPiers();

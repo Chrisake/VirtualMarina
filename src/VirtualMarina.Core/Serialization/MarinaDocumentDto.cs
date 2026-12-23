@@ -870,6 +870,8 @@ internal sealed class BerthNamingDto : ExtensibleDto
 
     public string? RightSide { get; set; }
 
+    public string? HeadSide { get; set; }
+
     public static BerthNamingDto From(BerthNamingScheme scheme) => new()
     {
         Pattern = scheme.Pattern,
@@ -882,6 +884,7 @@ internal sealed class BerthNamingDto : ExtensibleDto
         NumberDigits = scheme.NumberDigits,
         LeftSide = scheme.LeftSide,
         RightSide = scheme.RightSide,
+        HeadSide = scheme.HeadSide,
     };
 
     public BerthNamingScheme ToDomain()
@@ -899,6 +902,7 @@ internal sealed class BerthNamingDto : ExtensibleDto
             NumberDigits = Math.Clamp(NumberDigits ?? defaults.NumberDigits, 1, 9),
             LeftSide = LeftSide ?? BerthNamingScheme.Default.LeftSide,
             RightSide = RightSide ?? BerthNamingScheme.Default.RightSide,
+            HeadSide = HeadSide ?? BerthNamingScheme.Default.HeadSide,
         };
 
         return scheme.Validate().Any() ? BerthNamingScheme.Default : scheme;
