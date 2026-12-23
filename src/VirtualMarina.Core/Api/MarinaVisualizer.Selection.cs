@@ -289,8 +289,14 @@ public sealed partial class MarinaVisualizer
     /// <summary>Escape closes the popup first, then clears the selection.</summary>
     internal void HandleEscape()
     {
-        if (_popup is not null) ClosePopup();
-        else ClearSelection();
+        if (_popup is not null)
+        {
+            ClosePopup();
+            return;
+        }
+
+        ClearSelection();
+        Designer.ClearElementSelection();
     }
 
     // ---- Core -----------------------------------------------------------------------------------

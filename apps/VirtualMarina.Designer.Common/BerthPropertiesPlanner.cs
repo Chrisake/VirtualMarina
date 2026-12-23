@@ -1,8 +1,8 @@
-using System.Globalization;
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Design;
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Designer.Resources;
+using static VirtualMarina.Designer.PropertyFields;
 
 namespace VirtualMarina.Designer;
 
@@ -40,9 +40,7 @@ public static class BerthPropertiesPlanner
     {
         ArgumentNullException.ThrowIfNull(marina);
         ArgumentNullException.ThrowIfNull(berth);
-        var fields = Fields(marina, berth);
-        if (typed is not null) fields = fields.Select((field, index) => index < typed.Count ? field with { Value = typed[index] } : field).ToList();
-        return new DesignerPrompt(Strings.Format(Strings.BerthPropertiesTitle, berth.Id), fields);
+        return new DesignerPrompt(Strings.Format(Strings.BerthPropertiesTitle, berth.Id), Holding(Fields(marina, berth), typed));
     }
 
     /// <summary>Reads the dialog back: the berth it asks for, or why it cannot be had.</summary>
@@ -55,7 +53,7 @@ public static class BerthPropertiesPlanner
         ArgumentNullException.ThrowIfNull(marina);
         ArgumentNullException.ThrowIfNull(berth);
         ArgumentNullException.ThrowIfNull(values);
-        var form = new Form(Fields(marina, berth), values);
+        var form = new PropertyForm<Field>(Fields(marina, berth), values);
 
         var id = form.Text(Field.Id);
         if (id.Length == 0) return (null, Strings.BerthIdEmpty);
@@ -134,40 +132,5 @@ public static class BerthPropertiesPlanner
             Choices = [new DesignerPromptChoice(Yes, Strings.DialogYes), new DesignerPromptChoice(No, Strings.DialogNo)],
         });
         return fields;
-    }
-
-    private static DesignerPromptField Half(string label, string value, string? hint = null) => new(label, value, hint) { IsHalf = true };
-
-    /// <summary>A number to the centimetre, with the user's own decimal mark.</summary>
-    private static string Show(float value) => value.ToString("0.##", CultureInfo.CurrentCulture);
-
-    /// <summary>The values typed, read field by field, keeping the first thing wrong with them.</summary>
-    private sealed class Form(IReadOnlyList<DesignerPromptField> shown, IReadOnlyList<string> values)
-    {
-        public string? Problem { get; private set; }
-
-        public string Text(Field field) => (int)field < values.Count ? values[(int)field].Trim() : shown[(int)field].Value;
-
-        /// <summary>The number in a field. One left as it was shown stays exactly what it was, rounding and limits aside.</summary>
-        public float Number(Field field, float current, DesignerSettingRange? limits = null)
-        {
-            var text = Text(field);
-            if (string.Equals(text, shown[(int)field].Value, StringComparison.Ordinal)) return current;
-
-            // Either decimal mark will do, whatever the computer's own is.
-            if (!float.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var number) || !float.IsFinite(number))
-            {
-                Problem ??= Strings.Format(Strings.BerthNumberInvalid, shown[(int)field].Label);
-                return current;
-            }
-
-            if (limits is { } range && !range.Contains(number))
-            {
-                Problem ??= Strings.Format(Strings.BerthNumberRange, shown[(int)field].Label, Show(range.Minimum), Show(range.Maximum));
-                return current;
-            }
-
-            return number;
-        }
     }
 }

@@ -129,7 +129,7 @@ internal static class BerthMovePlanner
     }
 
     /// <summary>True when the berth is level with its edge of the pier, not past either end: the rule rows are drawn by.</summary>
-    private static bool IsBeside(PierEdge edge, Berth berth)
+    internal static bool IsBeside(PierEdge edge, Berth berth)
     {
         // Out past the other end of the pier is not at its head; down a side a berth may cross to the other one.
         if (edge.Side == PierSide.Head && edge.Beyond(berth.Center) < 0f) return false;
@@ -138,7 +138,7 @@ internal static class BerthMovePlanner
     }
 
     /// <summary>True when the rectangles share more than an edge.</summary>
-    private static bool Overlap(OrientedRect a, OrientedRect b)
+    internal static bool Overlap(OrientedRect a, OrientedRect b)
     {
         // Most are nowhere near each other, which is cheaper to tell than whether they meet.
         if (Vector2.Distance(a.Center, b.Center) > (a.Size.Length() + b.Size.Length()) * 0.5f) return false;

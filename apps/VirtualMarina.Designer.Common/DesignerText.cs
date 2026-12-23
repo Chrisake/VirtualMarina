@@ -43,6 +43,16 @@ public static class DesignerText
         _ => Strings.TitleNavigate,
     };
 
+    /// <summary>What is selected: a pier, a land area, or how many berths.</summary>
+    /// <param name="marina">The marina.</param>
+    public static string SelectionText(MarinaVisualizer marina)
+    {
+        ArgumentNullException.ThrowIfNull(marina);
+        if (marina.Designer.SelectedPier is { } pier) return Strings.Format(Strings.SelectedPier, pier.Name, PropertyFields.Show(pier.Length));
+        if (marina.Designer.SelectedLandArea is { } land) return Strings.Format(Strings.SelectedLandArea, land.DisplayName, land.Points.Count);
+        return Strings.Format(Strings.SelectCount, marina.SelectedBerths.Count);
+    }
+
     /// <summary>The first three names the scheme would give berths on the water, so a pattern's effect shows while it is typed.</summary>
     /// <param name="marina">The marina; its first pier is used when it has one.</param>
     /// <param name="naming">The scheme.</param>

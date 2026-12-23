@@ -73,11 +73,19 @@ berths cannot be closed until they are moved or erased.
 
 ## Moving berths
 
-Select one or more berths with **Select**, then pick **Move** (M, or **Edit ▸ Move Berths**) and drag one of them. Berths
+Select one or more berths with **Select**, then pick **Move** (M, or **Edit ▸ Move Berths or Pier**) and drag one of them. Berths
 on a pier move along it (at its head, across it) and snap to the edge of the next berth; Shift moves them freely. The outline turns red where they
 cannot go — over another berth, past the end of the pier, off their land area — and letting go there moves nothing. Esc
 cancels a drag, and Undo puts all of them back together. After a drag the application returns to **Select**, so berths
 are not moved again by mistake. Dividers stay where they are, and a notice names the ones left behind.
+
+## Changing piers and land areas
+
+A click with **Select** on a pier or a land area selects it. A selected land area shows its corners: drag one to move it, or
+drag an edge to put a new corner there (a ghost shows where). Right-click a corner, or click it and press Delete, to take it
+out. **Move** also works on a pier: drag it to move it with its berths, or drag either end to make it longer or shorter;
+berths at its head go with the end.
+**Edit ▸ Properties…** changes the rest.
 
 ## Naming piers and berths
 
@@ -198,7 +206,7 @@ has **Open design…** and **Save design…** buttons on its Designer tab as a w
 | Menu | What it holds |
 |---|---|
 | **File** | New, Open…, Save, Save As…, Reference Image…, Exit (desktop only) |
-| **Edit** | Undo, Redo, Cancel Drawing, Move Berths, Rename, Properties… (of the selected berth, or the marina's name) |
+| **Edit** | Undo, Redo, Cancel Drawing, Move Berths or Pier, Rename, Properties… (of the selected berth, pier or land area, or the marina's name) |
 | **View** | Top View (north up), Fit Marina, Fit Image, Activity Log |
 | **Marina** | Appearance (the Look panel), Cameras, Berth Labels |
 | **Help** | Shortcuts… (F1), About |
@@ -208,7 +216,9 @@ berth, to be changed: its ID and name (the label on the water, the ID when empty
 heading, centre, and on a pier its pedestals and its own finger piers. The pier or land area it belongs to is shown but
 not changed. OK makes all of it one step for Undo; an ID already taken or a number out of range is refused and asked
 again with what was typed. A new length moves the open end of a berth on a pier and leaves the end at the pier where it
-is. With no berth selected, or several, it asks for the marina's name. Status, boat and the hidden, disabled and
+is. A selected pier shows its ID, name, length, width, direction, deck height, start, construction, berthing sides and
+pedestals; a selected land area its name, surface and height. With nothing selected, or several berths, it asks for the
+marina's name. Status, boat and the hidden, disabled and
 read-only flags are not there: they belong to the application running the marina, and a design is saved without them.
 
 Undo and Redo, on the toolbar and in the Edit menu, say in their tooltip what they would take back or put back
@@ -229,12 +239,12 @@ letters for itself, so Ctrl+Z there undoes the typing, not the last design step.
 | Click | Use the current tool |
 | Right click | Finish a land area, or clear the trees under the pointer |
 | Arrows or W A S D / Shift+arrows | Pan / orbit (click the view first) |
-| Arrows or W A S D with the Move tool | Move the selected berths 10 cm, with Shift 1 m |
+| Arrows or W A S D with the Move tool | Move the selected berths or pier 10 cm, with Shift 1 m |
 | Page Up, Page Down / + − / Home | Tilt / zoom / frame the whole marina |
 | Esc | Cancel the shape being drawn, then go back to Navigate |
 | Enter | Finish the shape being drawn |
 | Backspace | Take back the last corner |
-| Delete | Remove what the eraser points at, or the berths selected with Select |
+| Delete | Remove what the eraser points at, the berths selected with Select, or the corner picked on a selected land area |
 | Ctrl+Z | Undo the last change (held down, step after step); while drawing, take back the last point |
 | Ctrl+Y, Ctrl+Shift+Z | Redo |
 | Shift while drawing | Snap a pier, or a bow direction, to 15° steps |
@@ -379,6 +389,7 @@ For contributors: everything the two editions have in common lives in `apps/Virt
 | `DesignerCommands` | The command table: each command's id, its menu text and its keys on the desktop and in the browser, which keys a text field keeps, which repeat when held, and the tool letters |
 | `ShortcutHelp` | The Help ▸ Shortcuts text for a platform, written from the command table |
 | `RenamePlanner` | The rename dialogs: builds the question for a berth, a pier or a whole row, reads and checks the answer (a name taken, a pattern that clashes) and applies it through the designer as one undo step. The session asks again for as long as the check fails |
+| `PierPropertiesPlanner`, `LandPropertiesPlanner` | The same for a pier and a land area, applied with `MarinaDesigner.EditPier` and `EditLandArea` |
 | `BerthPropertiesPlanner` | The berth properties dialog: its fields, reading them back into a berth, and what is wrong with them. `MarinaDesigner.EditBerth` applies the result as one undo step |
 | `LauncherLiveness` | Decides when the desktop launcher should stop, from the pages connected to it |
 | `Resources/Strings.resx` | Every piece of text both editions display ([localization](15-localization.md)) |

@@ -8,7 +8,8 @@ namespace VirtualMarina.Core.Design;
 
 /// <summary>
 /// <see cref="DesignTool.MoveBerths"/>: drag one of the selected berths to move them all. The berths stay where they are
-/// until the button is let go; until then only their outlines move.
+/// until the button is let go; until then only their outlines move. A selected pier is moved, or made longer or shorter, the same
+/// way (<see cref="PierMover"/>).
 /// </summary>
 internal sealed class MoveBerthsTool : BerthSelectionTool
 {
@@ -27,19 +28,29 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
     private Vector2 _from;
     private Vector2? _to;
     private object? _lastNudge;
+    private string? _nudged;
     private string? _nudgeRefused;
+    private readonly PierMover _pier;
 
     public MoveBerthsTool(MarinaDesigner designer)
         : base(designer)
     {
+        _pier = new PierMover(designer);
     }
 
-    public override string Hint => Marina.SelectedBerths.Count == 0 ? Strings.HintMoveBerthsNone : Strings.HintMoveBerths;
+    public override string Hint =>
+        Designer.SelectedPier is not null ? Strings.HintMovePier
+        : Marina.SelectedBerths.Count == 0 ? Strings.HintMoveBerthsNone
+        : Strings.HintMoveBerths;
 
-    public override bool IsDragging => _grabbed is not null;
+    public override bool IsDragging => _grabbed is not null || _pier.IsDragging;
 
-    /// <summary>Only a drag that starts on a selected berth moves anything; any other is the camera's.</summary>
-    public override bool CapturesDragAt(float x, float y) => SelectedUnder(x, y) is not null;
+    /// <summary>Only a drag that starts on a selected berth, or the selected pier, moves anything; any other is the camera's.</summary>
+    public override bool CapturesDragAt(float x, float y) => SelectedUnder(x, y) is not null || _pier.IsOver(x, y);
+
+    public override void OnHover(float x, float y) => _pier.Hover(x, y);
+
+    public override void ClearHover() => _pier.ClearHover();
 
     /// <summary>The tooltip of the berth selected would lie over the berths beside it.</summary>
     public override void OnPickedUp() => Marina.ClosePopup();
@@ -53,6 +64,7 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
     public override void BeginDrag(float x, float y)
     {
         CancelDrag();
+        if (_pier.Begin(x, y)) return;
         if (SelectedUnder(x, y) is not { } berth || Picker.PlanPointAt(x, y, PadHeight(berth)) is not { } point) return;
         _grabbed = berth.Id;
         _ids = Marina.SelectedBerths.Select(selected => selected.Id).ToArray();
@@ -61,6 +73,7 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
 
     public override void Drag(float x, float y)
     {
+        if (_pier.IsDragging) _pier.Drag(x, y);
         if (_grabbed is null || Marina.GetBerth(_grabbed) is not { } berth) return;
         if (Picker.PlanPointAt(x, y, PadHeight(berth)) is { } point) _to = point;
         Designer.InvalidateOverlay();
@@ -68,13 +81,19 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
 
     public override void EndDrag()
     {
+        if (_pier.IsDragging)
+        {
+            if (_pier.End()) Designer.Tool = DesignTool.SelectArea;
+            return;
+        }
+
         var offset = Offset();
         var ids = _ids;
         CancelDrag();
         if (offset is not { } by || by.Length() < SmallestMove) return;
 
         // Put down once it has done its work, so the next drag does not move them again by mistake.
-        if (TryMove(ids, by, Free, out _)) Designer.Tool = DesignTool.SelectArea;
+        if (Designer.TryChange(() => Designer.MoveBerths(ids, by, Free), Strings.ToolMoveBerths, out _)) Designer.Tool = DesignTool.SelectArea;
     }
 
     /// <summary>A drag that was cut short was not finished by the user, so nothing moves.</summary>
@@ -82,6 +101,7 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
 
     public override bool CancelDrag()
     {
+        if (_pier.Cancel()) return true;
         if (_grabbed is null) return false;
         _grabbed = null;
         _ids = [];
@@ -94,15 +114,25 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
 
     /// <summary>
     /// Moves the selected berths a step the way the arrow points on screen: along the pier for berths on one, so an arrow
-    /// pointing across it does nothing. Presses that follow each other are one step to undo.
+    /// pointing across it does nothing. A selected pier moves along its own line or square to it. Presses that follow each
+    /// other are one step to undo.
     /// </summary>
     public override bool OnArrow(MarinaKey key, InputModifiers modifiers)
     {
         var berths = Marina.SelectedBerths;
-        if (berths.Count == 0) return false;
+        if (berths.Count == 0 && Designer.SelectedPier is null) return false;
         if (IsDragging) return true;
 
         var direction = OnScreen(key);
+        var step = (modifiers & InputModifiers.Shift) != 0 ? LongStep : Step;
+        if (Designer.SelectedPier is { } moving)
+        {
+            var (along, across) = (Vector2.Dot(direction, moving.Direction), Vector2.Dot(direction, moving.LocalX));
+            var way = MathF.Abs(along) >= MathF.Abs(across) ? moving.Direction * MathF.Sign(along) : moving.LocalX * MathF.Sign(across);
+            Nudge(moving.Id, () => Designer.MovePier(moving.Id, way * step));
+            return true;
+        }
+
         if (berths.Select(EdgeOf).FirstOrDefault(edge => edge is not null) is { } edge)
         {
             var along = Vector2.Dot(direction, edge.Direction);
@@ -110,34 +140,42 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
             direction = edge.Direction * MathF.Sign(along);
         }
 
-        var step = (modifiers & InputModifiers.Shift) != 0 ? LongStep : Step;
-        var previous = _lastNudge is { } last && ReferenceEquals(last, Designer.LastStep) ? last : null;
+        var ids = berths.Select(berth => berth.Id).ToArray();
+        Nudge(string.Join("\n", ids), () => Designer.MoveBerths(ids, direction * step));
+        return true;
+    }
+
+    /// <summary>Makes a small move, as one step with the one before it when that moved the same things.</summary>
+    private void Nudge(string what, Action move)
+    {
+        var previous = _nudged == what && _lastNudge is { } last && ReferenceEquals(last, Designer.LastStep) ? last : null;
         using (Designer.BeginUpdate())
         {
-            if (!TryMove(berths.Select(berth => berth.Id).ToArray(), direction * step, false, out var refusal, _nudgeRefused))
+            if (!Designer.TryChange(move, Strings.ToolMoveBerths, out var refusal, _nudgeRefused))
             {
                 // Said once, however long the key is held against what is in the way.
                 _nudgeRefused = refusal;
-                return true;
+                return;
             }
 
+            _nudged = what;
             _nudgeRefused = null;
             if (previous is not null) Designer.JoinSteps(previous);
             _lastNudge = Designer.LastStep;
         }
-
-        return true;
     }
 
     public override void Reset()
     {
         base.Reset();
         _lastNudge = null;
+        _nudged = null;
         _nudgeRefused = null;
     }
 
     public override void AppendOverlay(DesignOverlay overlay)
     {
+        _pier.AppendOverlay(overlay);
         if (Offset() is not { } offset) return;
         var berths = Berths();
         var color = BerthMovePlanner.Problem(Marina, berths, offset, Free) is null ? OverlayColors.BerthPreview : OverlayColors.Invalid;
@@ -211,21 +249,5 @@ internal sealed class MoveBerthsTool : BerthSelectionTool
             MarinaKey.Right => right,
             _ => -right,
         };
-    }
-
-    /// <summary>Moves the berths, or says why not: the input loop has nobody to throw to. A refusal already given is not repeated.</summary>
-    private bool TryMove(string[] ids, Vector2 offset, bool leavePier, out string? refusal, string? alreadySaid = null)
-    {
-        refusal = null;
-        try
-        {
-            return Designer.MoveBerths(ids, offset, leavePier).Count > 0;
-        }
-        catch (Exception ex) when (ex is InvalidOperationException or KeyNotFoundException or ArgumentException or MarinaLayoutException)
-        {
-            refusal = ex.Message;
-            if (refusal != alreadySaid) Designer.ReportFailure(Strings.ToolMoveBerths, ex);
-            return false;
-        }
     }
 }

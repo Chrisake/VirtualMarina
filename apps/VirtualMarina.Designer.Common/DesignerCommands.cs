@@ -39,7 +39,7 @@ public enum DesignerCommandId
     /// <summary>Edit ▸ Move Berths: picks the tool that moves the selected berths.</summary>
     MoveBerths,
 
-    /// <summary>Edit ▸ Properties: of the one berth selected, or else the marina's.</summary>
+    /// <summary>Edit ▸ Properties: of the one berth, pier or land area selected, or else the marina's.</summary>
     MarinaProperties,
 
     /// <summary>View ▸ Top View.</summary>

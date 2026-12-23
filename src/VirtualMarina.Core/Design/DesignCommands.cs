@@ -198,6 +198,39 @@ internal readonly record struct BerthDetails(
     };
 }
 
+/// <summary>Where a pier lies.</summary>
+internal readonly record struct PierPlace(Vector2 Start, float HeadingDegrees, float Length)
+{
+    public static PierPlace Of(Pier pier) => new(pier.Start, pier.HeadingDegrees, pier.Length);
+}
+
+/// <summary>What a design says about a pier, apart from its id and where it lies.</summary>
+internal readonly record struct PierDetails(
+    string Name, float Width, PierType Type, float? DeckHeight, float PilingSpacing, PierSides BerthingSides, PierServices Services)
+{
+    public static PierDetails Of(Pier pier) => new(
+        pier.Name, pier.Width, pier.Type, pier.CustomDeckHeight, pier.PilingSpacing, pier.BerthingSides, pier.Services);
+
+    public Pier ApplyTo(Pier pier) => pier with
+    {
+        Name = Name,
+        Width = Width,
+        Type = Type,
+        CustomDeckHeight = DeckHeight,
+        PilingSpacing = PilingSpacing,
+        BerthingSides = BerthingSides,
+        Services = Services,
+    };
+}
+
+/// <summary>What a design says about a land area, apart from its id, outline and trees.</summary>
+internal readonly record struct LandDetails(string? Name, float Height, LandKind Kind)
+{
+    public static LandDetails Of(LandArea land) => new(land.Name, land.Height, land.Kind);
+
+    public LandArea ApplyTo(LandArea land) => land with { Name = Name, Height = Height, Kind = Kind };
+}
+
 /// <summary>The properties the designer changes, and the commands that record a change to one of them.</summary>
 internal static class DesignProperties
 {
@@ -208,6 +241,54 @@ internal static class DesignProperties
         (land, trees) => land with { Trees = trees },
         (marina, land) => marina.UpdateLandArea(land),
         new SequenceComparer<LandTree>());
+
+    public static readonly PropertyAccess<LandArea, IReadOnlyList<Vector2>> LandOutline = new(
+        static () => Strings.PropertyOutline,
+        (marina, id) => marina.GetLandArea(id),
+        land => land.Points,
+        (land, points) => land with { Points = points },
+        (marina, land) => marina.UpdateLandArea(land),
+        new SequenceComparer<Vector2>());
+
+    public static readonly PropertyAccess<LandArea, LandDetails> LandDetails = new(
+        static () => Strings.PropertyDetails,
+        (marina, id) => marina.GetLandArea(id),
+        Design.LandDetails.Of,
+        (land, details) => details.ApplyTo(land),
+        (marina, land) => marina.UpdateLandArea(land),
+        EqualityComparer<LandDetails>.Default);
+
+    public static readonly PropertyAccess<Pier, PierPlace> PierPlace = new(
+        static () => Strings.PropertyPosition,
+        (marina, id) => marina.GetPier(id),
+        Design.PierPlace.Of,
+        (pier, place) => pier with { Start = place.Start, HeadingDegrees = place.HeadingDegrees, Length = place.Length },
+        (marina, pier) => marina.UpdatePier(pier),
+        EqualityComparer<PierPlace>.Default);
+
+    public static readonly PropertyAccess<Pier, PierDetails> PierDetails = new(
+        static () => Strings.PropertyDetails,
+        (marina, id) => marina.GetPier(id),
+        Design.PierDetails.Of,
+        (pier, details) => details.ApplyTo(pier),
+        (marina, pier) => marina.UpdatePier(pier),
+        EqualityComparer<PierDetails>.Default);
+
+    public static readonly PropertyAccess<Berth, (Vector2 Center, float Heading)> BerthPlace = new(
+        static () => Strings.PropertyPosition,
+        (marina, id) => marina.GetBerth(id),
+        berth => (berth.Center, berth.HeadingDegrees),
+        (berth, place) => berth with { Center = place.Center, HeadingDegrees = place.Heading },
+        (marina, berth) => marina.UpdateBerth(berth),
+        EqualityComparer<(Vector2 Center, float Heading)>.Default);
+
+    public static readonly PropertyAccess<Divider, (Vector2 Start, float Heading)> DividerPlace = new(
+        static () => Strings.PropertyPosition,
+        (marina, id) => marina.GetDivider(id),
+        divider => (divider.Start, divider.HeadingDegrees),
+        (divider, place) => divider with { Start = place.Start, HeadingDegrees = place.Heading },
+        (marina, divider) => marina.UpdateDivider(divider),
+        EqualityComparer<(Vector2 Start, float Heading)>.Default);
 
     public static readonly PropertyAccess<Pier, string> PierName = new(
         static () => Strings.PropertyName,

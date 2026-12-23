@@ -15,7 +15,7 @@ namespace VirtualMarina.Core.Input;
 /// Keys pressed with Ctrl or Alt are left to the host's own shortcuts, all but Undo and Redo (see <see cref="MarinaKeyMap"/>).
 /// While <see cref="Design.MarinaDesigner.IsActive"/> is true, clicks, double-clicks, pointer movement and Enter/Backspace/Delete/Escape/Undo/Redo
 /// go to the designer instead (camera dragging, the wheel and navigation keys work as usual, except that the arrows move the
-/// selected berths while <see cref="Design.DesignTool.MoveBerths"/> is in hand).
+/// selected berths or pier while <see cref="Design.DesignTool.MoveBerths"/> is in hand).
 /// </remarks>
 public sealed class MarinaInputController
 {
@@ -304,8 +304,8 @@ public sealed class MarinaInputController
     /// <summary>True when Home would move the camera: it is not already at, or heading for, the overview.</summary>
     private bool HomeMovesCamera() => _marina.Camera.WouldMoveTo(_marina.ResetPose());
 
-    /// <summary>What Escape outside the designer works through: the popup, then the selection.</summary>
-    private bool HasSomethingToDismiss() => _marina.ActivePopup is not null || _marina.SelectedBerth is not null;
+    /// <summary>What Escape works through once the designer has no use for it: the popup, then the selection.</summary>
+    private bool HasSomethingToDismiss() => _marina.ActivePopup is not null || _marina.SelectedBerth is not null || _marina.Designer.HasSelectedElement;
 
     private CameraDragAction ResolveDragAction(PointerButton button, InputModifiers modifiers)
     {

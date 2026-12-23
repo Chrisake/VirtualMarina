@@ -838,6 +838,12 @@ sealed class VirtualMarina.Core.Design.DesignElementCreatingEventArgs : EventArg
     VirtualMarina.Core.Domain.Shoreline? Shoreline { get; set; }
     bool Cancel { get; set; }
 
+sealed class VirtualMarina.Core.Design.DesignElementEditedEventArgs : EventArgs
+    .ctor(object element, object previous, string description)
+    object Element { get; }
+    object Previous { get; }
+    string Description { get; }
+
 sealed class VirtualMarina.Core.Design.DesignElementErasedEventArgs : EventArgs
     .ctor(object element, IReadOnlyList<VirtualMarina.Core.Domain.Berth> removedBerths, IReadOnlyList<VirtualMarina.Core.Domain.Divider> removedDividers)
     IReadOnlyList<VirtualMarina.Core.Domain.Berth> RemovedBerths { get; }
@@ -980,14 +986,20 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     VirtualMarina.Core.Domain.Berth? CreateLandBerth(string landAreaId, Vector2 position, float? headingDegrees = null)
     VirtualMarina.Core.Domain.DividerType DividerType { get; set; }
     VirtualMarina.Core.Domain.HinterlandScenery Scenery { get; set; }
+    VirtualMarina.Core.Domain.LandArea EditLandArea(string landAreaId, VirtualMarina.Core.Domain.LandArea changed)
     VirtualMarina.Core.Domain.LandArea? CreateLandArea(IReadOnlyList<Vector2> outline)
     VirtualMarina.Core.Domain.LandArea? PlantTrees(string landAreaId, float? treesPer1000SquareMeters = null)
     VirtualMarina.Core.Domain.LandArea? RemoveTrees(string landAreaId)
+    VirtualMarina.Core.Domain.LandArea? SelectedLandArea { get; }
     VirtualMarina.Core.Domain.LandKind LandKind { get; set; }
     VirtualMarina.Core.Domain.Pier ChangePierId(string pierId, string newPierId)
+    VirtualMarina.Core.Domain.Pier EditPier(string pierId, VirtualMarina.Core.Domain.Pier changed)
+    VirtualMarina.Core.Domain.Pier MovePier(string pierId, Vector2 offset)
     VirtualMarina.Core.Domain.Pier RenamePier(string pierId, string name)
+    VirtualMarina.Core.Domain.Pier ResizePier(string pierId, float length, bool fromStart = false)
     VirtualMarina.Core.Domain.Pier SetPierBerthingSides(string pierId, VirtualMarina.Core.Domain.PierSides sides)
     VirtualMarina.Core.Domain.Pier? CreatePier(Vector2 start, Vector2 end)
+    VirtualMarina.Core.Domain.Pier? SelectedPier { get; }
     VirtualMarina.Core.Domain.PierServices BerthServices { get; set; }
     VirtualMarina.Core.Domain.PierSides PierBerthingSides { get; set; }
     VirtualMarina.Core.Domain.PierType PierType { get; set; }
@@ -999,6 +1011,7 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     bool CanRedo { get; }
     bool CanUndo { get; }
     bool CancelDraft()
+    bool ClearElementSelection()
     bool ClearScaleLine()
     bool CompleteDraft()
     bool DeleteShoreline()
@@ -1014,6 +1027,8 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     bool ReferenceImageAboveScene { get; set; }
     bool ReferenceImageVisible { get; set; }
     bool RemoveLastPoint()
+    bool SelectLandArea(string landAreaId)
+    bool SelectPier(string pierId)
     bool TryRedo()
     bool TryUndo()
     bool Undo()
@@ -1026,6 +1041,7 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     event EventHandler<VirtualMarina.Core.Design.DesignDraftChangedEventArgs>? DraftChanged
     event EventHandler<VirtualMarina.Core.Design.DesignElementCreatedEventArgs>? ElementCreated
     event EventHandler<VirtualMarina.Core.Design.DesignElementCreatingEventArgs>? ElementCreating
+    event EventHandler<VirtualMarina.Core.Design.DesignElementEditedEventArgs>? ElementEdited
     event EventHandler<VirtualMarina.Core.Design.DesignElementErasedEventArgs>? ElementErased
     event EventHandler<VirtualMarina.Core.Design.DesignElementRenamingEventArgs>? ElementRenaming
     event EventHandler<VirtualMarina.Core.Design.DesignToolChangedEventArgs>? ToolChanged

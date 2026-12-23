@@ -341,14 +341,23 @@ internal static class Strings
     /// <summary>"Click a berth or a pier to give it another name."</summary>
     internal static string HintRename => Get("HintRename");
 
-    /// <summary>"Drag a box over the water to select the berths inside it; hold Shift or Ctrl to add to the on..."</summary>
+    /// <summary>"Drag a box to select the berths it touches, or click a berth, pier or land area; hold S..."</summary>
     internal static string HintSelectArea => Get("HintSelectArea");
+
+    /// <summary>"Drag a corner to move it, or an edge to put a new corner there. Click a corner and pres..."</summary>
+    internal static string HintSelectedLandArea => Get("HintSelectedLandArea");
+
+    /// <summary>"The pier is selected: edit its properties, or press M to move it, lengthen it or shorte..."</summary>
+    internal static string HintSelectedPier => Get("HintSelectedPier");
 
     /// <summary>"Drag one of the selected berths to move them along the pier; hold Shift to move them freely, Alt to stop them snapping. The arrow keys move them 10 cm, with Shift 1 m."</summary>
     internal static string HintMoveBerths => Get("HintMoveBerths");
 
-    /// <summary>"Click the berth to move (Shift or Ctrl adds more), then drag it."</summary>
+    /// <summary>"Click the berth to move (Shift or Ctrl adds more), or the pier, then drag it."</summary>
     internal static string HintMoveBerthsNone => Get("HintMoveBerthsNone");
+
+    /// <summary>"Drag the pier to move it with its berths, or either of its ends to make it longer or sh..."</summary>
+    internal static string HintMovePier => Get("HintMovePier");
 
     /// <summary>"Click a berth to give it the pedestals chosen above; Alt or Ctrl changes that whole side of t..."</summary>
     internal static string HintEditServices => Get("HintEditServices");
@@ -496,6 +505,27 @@ internal static class Strings
 
     /// <summary>"Edit berth {0}"</summary>
     internal static string UndoEditBerth => Get("UndoEditBerth");
+
+    /// <summary>"Edit pier {0}"</summary>
+    internal static string UndoEditPier => Get("UndoEditPier");
+
+    /// <summary>"Move pier {0}"</summary>
+    internal static string UndoMovePier => Get("UndoMovePier");
+
+    /// <summary>"Change length of pier {0}"</summary>
+    internal static string UndoResizePier => Get("UndoResizePier");
+
+    /// <summary>"Edit land area {0}"</summary>
+    internal static string UndoEditLandArea => Get("UndoEditLandArea");
+
+    /// <summary>"Move corner of {0}"</summary>
+    internal static string UndoMoveCorner => Get("UndoMoveCorner");
+
+    /// <summary>"Add corner to {0}"</summary>
+    internal static string UndoAddCorner => Get("UndoAddCorner");
+
+    /// <summary>"Remove corner of {0}"</summary>
+    internal static string UndoRemoveCorner => Get("UndoRemoveCorner");
 
     /// <summary>"Move berth {1}" (see <see cref="Plural"/>)</summary>
     internal static string UndoMoveBerthsOne => Get("UndoMoveBerths_One");
@@ -1021,6 +1051,15 @@ internal static class Strings
     /// <summary>"Berth {0} would leave its land area."</summary>
     internal static string ErrorMoveOffLand => Get("ErrorMoveOffLand");
 
+    /// <summary>"Berth {0} would be past the end of the pier."</summary>
+    internal static string ErrorPierLeavesBerth => Get("ErrorPierLeavesBerth");
+
+    /// <summary>"Pier {0} would lie on {1}."</summary>
+    internal static string ErrorPierOnto => Get("ErrorPierOnto");
+
+    /// <summary>"Berth {0} shares a boat with {1} on another pier, so it cannot move without it."</summary>
+    internal static string ErrorPierMultiBerth => Get("ErrorPierMultiBerth");
+
     /// <summary>"Berth {0} shares a boat with {1}; select them all to move them."</summary>
     internal static string ErrorMoveMultiBerth => Get("ErrorMoveMultiBerth");
 
@@ -1044,6 +1083,9 @@ internal static class Strings
 
     /// <summary>"properties"</summary>
     internal static string PropertyDetails => Get("PropertyDetails");
+
+    /// <summary>"outline"</summary>
+    internal static string PropertyOutline => Get("PropertyOutline");
 
     /// <summary>"position"</summary>
     internal static string PropertyPosition => Get("PropertyPosition");

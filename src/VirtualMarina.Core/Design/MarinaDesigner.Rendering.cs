@@ -69,7 +69,9 @@ public sealed partial class MarinaDesigner
             }
         }
 
-        if (_active) _handler.AppendOverlay(overlay);
+        if (!_active) return;
+        AppendSelection(overlay);
+        _handler.AppendOverlay(overlay);
     }
 
     /// <summary>Measurements float above the highest land area (and the land being drawn), so a surface never hides them.</summary>

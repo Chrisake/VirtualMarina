@@ -242,7 +242,7 @@ internal sealed class InspectorPanel : SidePanel
             _coastScenery.SelectedItem = Choice.Of(_coastScenery, designer.Scenery);
             _coastRemove.Enabled = Marina.Shoreline is not null;
             _coastState.Text = DesignerText.CoastState(Marina);
-            _selectCount.Text = _moveCount.Text = Strings.Format(Strings.SelectCount, Marina.SelectedBerths.Count);
+            _selectCount.Text = _moveCount.Text = DesignerText.SelectionText(Marina);
 
             _landKind.SelectedItem = Choice.Of(_landKind, designer.LandKind);
             SetNumber(_landHeight, designer.LandHeight);

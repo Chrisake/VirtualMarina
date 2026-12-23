@@ -358,13 +358,22 @@
     <value>Click a berth or a pier to give it another name.</value>
   </data>
   <data name="HintSelectArea">
-    <value>Drag a box to select the berths it touches, or click one; hold Shift or Ctrl to add to the ones already selected, or to take one out with a click.</value>
+    <value>Drag a box to select the berths it touches, or click a berth, pier or land area; hold Shift or Ctrl to add to the berths already selected, or to take one out with a click.</value>
+  </data>
+  <data name="HintSelectedLandArea">
+    <value>Drag a corner to move it, or an edge to put a new corner there. Click a corner and press Delete, or right-click it, to take it out. Alt stops the snapping.</value>
+  </data>
+  <data name="HintSelectedPier">
+    <value>The pier is selected: edit its properties, or press M to move it, lengthen it or shorten it.</value>
   </data>
   <data name="HintMoveBerths">
     <value>Drag one of the selected berths to move them along the pier; hold Shift to move them freely, Alt to stop them snapping. The arrow keys move them 10 cm, with Shift 1 m.</value>
   </data>
   <data name="HintMoveBerthsNone">
-    <value>Click the berth to move (Shift or Ctrl adds more), then drag it.</value>
+    <value>Click the berth to move (Shift or Ctrl adds more), or the pier, then drag it.</value>
+  </data>
+  <data name="HintMovePier">
+    <value>Drag the pier to move it with its berths, or either of its ends to make it longer or shorter; hold Shift to keep it in line, Alt to stop it snapping. The arrow keys move it 10 cm, with Shift 1 m.</value>
   </data>
   <data name="HintEditServices">
     <value>Click a berth to give it the pedestals chosen above; Alt or Ctrl changes that whole side of the pier.</value>
@@ -474,6 +483,27 @@
   <data name="UndoEditBerth">
     <value>Edit berth {0}</value>
     <comment>{0} = the berth id.</comment>
+  </data>
+  <data name="UndoEditPier">
+    <value>Edit pier {0}</value>
+  </data>
+  <data name="UndoMovePier">
+    <value>Move pier {0}</value>
+  </data>
+  <data name="UndoResizePier">
+    <value>Change length of pier {0}</value>
+  </data>
+  <data name="UndoEditLandArea">
+    <value>Edit land area {0}</value>
+  </data>
+  <data name="UndoMoveCorner">
+    <value>Move corner of {0}</value>
+  </data>
+  <data name="UndoAddCorner">
+    <value>Add corner to {0}</value>
+  </data>
+  <data name="UndoRemoveCorner">
+    <value>Remove corner of {0}</value>
   </data>
   <data name="UndoMoveBerths_One">
     <value>Move berth {1}</value>
@@ -1215,6 +1245,15 @@
     <value>Berth {0} would leave its land area.</value>
     <comment>{0} = the berth id.</comment>
   </data>
+  <data name="ErrorPierLeavesBerth">
+    <value>Berth {0} would be past the end of the pier.</value>
+  </data>
+  <data name="ErrorPierOnto">
+    <value>Pier {0} would lie on {1}.</value>
+  </data>
+  <data name="ErrorPierMultiBerth">
+    <value>Berth {0} shares a boat with {1} on another pier, so it cannot move without it.</value>
+  </data>
   <data name="ErrorMoveMultiBerth">
     <value>Berth {0} shares a boat with {1}; select them all to move them.</value>
     <comment>{0} = the berth id, {1} = the ids of the others.</comment>
@@ -1240,6 +1279,9 @@
   </data>
   <data name="PropertyDetails">
     <value>properties</value>
+  </data>
+  <data name="PropertyOutline">
+    <value>outline</value>
   </data>
   <data name="PropertyPosition">
     <value>position</value>

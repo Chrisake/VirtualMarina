@@ -81,6 +81,7 @@ public sealed class DesignerSession : IDisposable
         designer.ElementCreated += OnElementCreated;
         designer.ElementErased += OnElementErased;
         designer.BerthsMoved += OnBerthsMoved;
+        designer.ElementEdited += OnElementEdited;
         designer.TreesPlanted += OnTreesPlanted;
         designer.ActionUndone += OnActionUndone;
         designer.ActionRedone += OnActionRedone;
@@ -243,11 +244,14 @@ public sealed class DesignerSession : IDisposable
     }
 
     /// <summary>
-    /// Edit ▸ Properties: the selected berth's when exactly one is selected, otherwise the marina's.
+    /// Edit ▸ Properties: the selected berth's when exactly one is selected, the selected pier's or land area's, otherwise the marina's.
     /// </summary>
     /// <returns>True when something changed.</returns>
     public Task<bool> EditPropertiesAsync() =>
-        Marina.SelectedBerths is [var berth] ? EditBerthPropertiesAsync(berth.Id) : EditMarinaPropertiesAsync();
+        Marina.SelectedBerths is [var berth] ? EditBerthPropertiesAsync(berth.Id)
+        : Designer.SelectedPier is { } pier ? EditPierPropertiesAsync(pier.Id)
+        : Designer.SelectedLandArea is { } land ? EditLandPropertiesAsync(land.Id)
+        : EditMarinaPropertiesAsync();
 
     /// <summary>
     /// Shows everything the design says about a berth to be changed, and asks again while something typed cannot be
@@ -289,6 +293,79 @@ public sealed class DesignerSession : IDisposable
                 Report(Strings.Format(Strings.ActionFailed, berth.Id, ex.Message));
                 return false;
             }
+        }
+    }
+
+    /// <summary>
+    /// Shows everything the design says about a pier to be changed, and asks again while it cannot be made so. The changes are
+    /// one step for Undo.
+    /// </summary>
+    /// <param name="pierId">The pier.</param>
+    /// <returns>True when it changed.</returns>
+    public async Task<bool> EditPierPropertiesAsync(string pierId)
+    {
+        ArgumentNullException.ThrowIfNull(pierId);
+        if (Marina.GetPier(pierId) is not { } pier) return false;
+        return await EditElementAsync(
+            pier,
+            typed => PierPropertiesPlanner.Prompt(pier, typed),
+            typed => PierPropertiesPlanner.Read(Designer, pier, typed),
+            changed =>
+            {
+                Designer.EditPier(pier.Id, changed);
+                if (!string.Equals(changed.Id, pier.Id, StringComparison.Ordinal)) Log.Add(Strings.Format(Strings.LogRenamed, pier.Id, changed.Id));
+            });
+    }
+
+    /// <summary>
+    /// Shows a land area's name, surface and height to be changed, and asks again while they cannot be used. The changes are
+    /// one step for Undo.
+    /// </summary>
+    /// <param name="landAreaId">The land area.</param>
+    /// <returns>True when it changed.</returns>
+    public async Task<bool> EditLandPropertiesAsync(string landAreaId)
+    {
+        ArgumentNullException.ThrowIfNull(landAreaId);
+        if (Marina.GetLandArea(landAreaId) is not { } land) return false;
+        return await EditElementAsync(
+            land,
+            typed => LandPropertiesPlanner.Prompt(land, typed),
+            typed => LandPropertiesPlanner.Read(land, typed),
+            changed => Designer.EditLandArea(land.Id, changed));
+    }
+
+    /// <summary>
+    /// Asks for an element's properties until they can be had or the user gives up. The designer's own event marks the design
+    /// changed and logs it.
+    /// </summary>
+    private async Task<bool> EditElementAsync<T>(
+        T element, Func<IReadOnlyList<string>?, DesignerPrompt> ask, Func<IReadOnlyList<string>, (T? Changed, string? Problem)> read, Action<T> apply)
+        where T : class
+    {
+        using var busy = Busy();
+        IReadOnlyList<string>? typed = null;
+        while (true)
+        {
+            var prompt = ask(typed);
+            typed = await _dialogs.PromptAsync(prompt);
+            if (typed is null) return false;
+
+            var (changed, problem) = read(typed);
+            if (changed is not null)
+            {
+                if (changed.Equals(element)) return false;
+                try
+                {
+                    apply(changed);
+                    return true;
+                }
+                catch (Exception ex) when (ex is InvalidOperationException or ArgumentException or KeyNotFoundException or MarinaLayoutException)
+                {
+                    problem = ex.Message;
+                }
+            }
+
+            await _dialogs.AlertAsync(prompt.Title, problem!, DesignerMessageKind.Warning);
         }
     }
 
@@ -527,6 +604,14 @@ public sealed class DesignerSession : IDisposable
         if (e.DividersLeft.Count > 0) Report(Strings.Format(Strings.MoveDividersStayed, string.Join(", ", e.DividersLeft.Select(divider => divider.Id))));
     }
 
+    private void OnElementEdited(object? sender, DesignElementEditedEventArgs e)
+    {
+        MarkDirty();
+
+        // As for the berths: a held arrow key says it once.
+        if (Log.Latest?.Message != e.Description) Log.Add(e.Description);
+    }
+
     private void OnTreesPlanted(object? sender, DesignTreesPlantedEventArgs e)
     {
         MarkDirty();
@@ -565,6 +650,7 @@ public sealed class DesignerSession : IDisposable
         designer.ElementCreated -= OnElementCreated;
         designer.ElementErased -= OnElementErased;
         designer.BerthsMoved -= OnBerthsMoved;
+        designer.ElementEdited -= OnElementEdited;
         designer.TreesPlanted -= OnTreesPlanted;
         designer.ActionUndone -= OnActionUndone;
         designer.ActionRedone -= OnActionRedone;

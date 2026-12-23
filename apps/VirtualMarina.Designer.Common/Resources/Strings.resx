@@ -338,6 +338,12 @@
     <value>Berth {0}</value>
     <comment>{0} = the berth id.</comment>
   </data>
+  <data name="PierPropertiesTitle">
+    <value>Pier {0}</value>
+  </data>
+  <data name="LandPropertiesTitle">
+    <value>Land area {0}</value>
+  </data>
   <data name="BerthFieldId">
     <value>ID</value>
   </data>
@@ -391,6 +397,30 @@
   <data name="BerthFieldFingers">
     <value>Finger piers of its own</value>
   </data>
+  <data name="PierFieldIdHint">
+    <value>Berths named after it follow.</value>
+  </data>
+  <data name="PierFieldLengthHint">
+    <value>Berths down its sides stay where they are.</value>
+  </data>
+  <data name="PierFieldHeading">
+    <value>Direction from the start (°)</value>
+  </data>
+  <data name="PierFieldDeck">
+    <value>Deck height (m)</value>
+  </data>
+  <data name="PierFieldDeckHint">
+    <value>Above the water.</value>
+  </data>
+  <data name="PierFieldStartX">
+    <value>Start X (m)</value>
+  </data>
+  <data name="PierFieldStartZ">
+    <value>Start Z (m)</value>
+  </data>
+  <data name="LandFieldArea">
+    <value>Area (m²)</value>
+  </data>
   <data name="BerthNumberInvalid">
     <value>{0}: type a number.</value>
     <comment>{0} = the field.</comment>
@@ -401,6 +431,9 @@
   </data>
   <data name="BerthIdEmpty">
     <value>The berth needs an ID.</value>
+  </data>
+  <data name="PierIdEmpty">
+    <value>The pier needs an ID.</value>
   </data>
   <data name="LogBerthEdited">
     <value>Changed the properties of berth {0}</value>
@@ -771,23 +804,29 @@ Runtime      {4}
     <value>Select</value>
   </data>
   <data name="TitleMove">
-    <value>Move berths</value>
+    <value>Move</value>
   </data>
   <data name="CardSelect">
     <value>Select</value>
   </data>
   <data name="SelectHint">
-    <value>Drag a box: every berth it touches lights up and is selected. A click selects one berth. Hold Shift or Ctrl to add to the ones already selected, or to take one out with a click.</value>
+    <value>Drag a box: every berth it touches lights up and is selected. A click selects one berth, a pier or a land area. Hold Shift or Ctrl to add to the berths already selected, or to take one out with a click. On a selected land area, drag a corner to move it or an edge to add one; right-click a corner, or click it and press Delete, to remove it. Edit ▸ Properties changes the rest.</value>
   </data>
   <data name="SelectCount">
     <value>{0} berth(s) selected</value>
     <comment>{0} = how many.</comment>
   </data>
+  <data name="SelectedPier">
+    <value>Selected: {0}, {1} m long</value>
+  </data>
+  <data name="SelectedLandArea">
+    <value>Selected: {0}, {1} corners</value>
+  </data>
   <data name="CardMove">
     <value>Move</value>
   </data>
   <data name="MoveHint">
-    <value>Click a berth to select it, then drag it. Berths on a pier move along it and snap to the edge of the next one; hold Shift to move them freely, Alt to stop them snapping. Red means they cannot go there.</value>
+    <value>Click a berth or a pier to select it, then drag it. Berths on a pier move along it and snap to the edge of the next one; hold Shift to move them freely, Alt to stop them snapping. A pier takes its berths along; drag either of its ends to make it longer or shorter. Red means it cannot go there.</value>
   </data>
   <data name="MoveKeysHint">
     <value>The arrow keys move them 10 cm at a time, with Shift 1 m. Esc cancels a drag, and Undo puts them back.</value>
@@ -913,10 +952,10 @@ Change the pattern and try again.</value>
     <value>Move</value>
   </data>
   <data name="ToolSelectTip">
-    <value>Drag a box to select the berths it touches, or click one</value>
+    <value>Drag a box to select the berths it touches, or click a berth, pier or land area</value>
   </data>
   <data name="ToolMoveTip">
-    <value>Move the selected berths by dragging one of them</value>
+    <value>Move the selected berths, or move, lengthen or shorten the selected pier, by dragging</value>
   </data>
   <data name="ToolRenameTip">
     <value>Rename a berth or a pier</value>
@@ -925,7 +964,7 @@ Change the pattern and try again.</value>
     <value>&amp;Rename</value>
   </data>
   <data name="MenuMoveBerths">
-    <value>&amp;Move Berths</value>
+    <value>&amp;Move Berths or Pier</value>
   </data>
   <data name="RenameTakenTitle">
     <value>Name already used</value>
@@ -1386,8 +1425,13 @@ Change the pattern and try again.</value>
   Shift                snap a pier or a bow direction to 15° steps
   Alt                  ignore the snapping to corners and edges
 
+On a selected land area (Select tool)
+  Drag a corner        move it
+  Drag an edge         add a corner there
+  Right click, Delete  remove the corner
+
 With the Move tool
-  Arrows, W A S D      move the selected berths 10 cm, with Shift 1 m
+  Arrows, W A S D      move the selected berths or pier 10 cm, with Shift 1 m
   Shift, dragging      move them freely, not only along the pier
   Alt, dragging        ignore the snapping to the next berth</value>
     <comment>Keep the columns lined up when translating.</comment>

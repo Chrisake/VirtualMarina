@@ -63,7 +63,10 @@ public enum DesignTool
     /// <summary>
     /// Drag a box to select every berth it touches; the ones it is about to take light up. A click selects one berth, and
     /// a click on open water none. Hold Shift or Ctrl to add to the selection already made instead of replacing it;
-    /// clicking a selected berth that way takes it out.
+    /// clicking a selected berth that way takes it out. A click on a pier or land area selects that instead
+    /// (<see cref="MarinaDesigner.SelectedPier"/>, <see cref="MarinaDesigner.SelectedLandArea"/>). The corners of the selected land
+    /// area are shown: drag one to move it, drag an edge to put a new corner there, and right-click a corner, or click it and
+    /// press Delete, to take it out.
     /// </summary>
     SelectArea = 11,
 
@@ -88,7 +91,9 @@ public enum DesignTool
     /// the berths that stay; hold Shift to move them freely, Alt to stop them snapping. Where they cannot go is shown in red,
     /// and letting go there moves nothing. The arrow keys move them 10 cm at a time, with Shift 1 m. A click selects a berth,
     /// as with <see cref="SelectArea"/>, and a drag anywhere else moves the camera. Once berths have been dragged the tool
-    /// goes back to <see cref="SelectArea"/>, so the next drag does not move them again.
+    /// goes back to <see cref="SelectArea"/>, so the next drag does not move them again. A click on a pier selects the pier: drag
+    /// its deck to move it with its berths and dividers (Shift keeps to its own line or square to it), or either of its ends to
+    /// make it longer or shorter.
     /// </summary>
     MoveBerths = 14,
 }
@@ -504,6 +509,27 @@ public sealed class DesignBerthsMovedEventArgs : EventArgs
 
     /// <summary>Dividers that ran along one of the berths before and no longer do. They were not moved.</summary>
     public IReadOnlyList<Divider> DividersLeft { get; }
+}
+
+/// <summary>Data for <see cref="MarinaDesigner.ElementEdited"/>.</summary>
+public sealed class DesignElementEditedEventArgs : EventArgs
+{
+    /// <summary>Creates the event data.</summary>
+    public DesignElementEditedEventArgs(object element, object previous, string description)
+    {
+        Element = element;
+        Previous = previous;
+        Description = description;
+    }
+
+    /// <summary>The <see cref="Pier"/> or <see cref="LandArea"/> as it now stands.</summary>
+    public object Element { get; }
+
+    /// <summary>The same as it was before.</summary>
+    public object Previous { get; }
+
+    /// <summary>What was done, as the history calls it, e.g. "Move pier A".</summary>
+    public string Description { get; }
 }
 
 /// <summary>Data for <see cref="MarinaDesigner.ActionFailed"/>: something asked for in the view could not be done.</summary>

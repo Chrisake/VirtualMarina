@@ -346,6 +346,7 @@ public sealed partial class MarinaVisualizer
         {
             // Keeps its place among the piers.
             _piers.Rekey([(existing.Id, renamed.Id, renamed)]);
+            Designer.FollowPierId(existing.Id, renamed.Id);
 
             // Everything that pointed at the old id now points at the new one.
             foreach (var berth in BerthsOfPier(existing.Id).ToArray()) _berths[berth.Id] = berth with { PierId = renamed.Id };
@@ -826,6 +827,7 @@ public sealed partial class MarinaVisualizer
         _selectedSnapshot = null;
         _hoveredBerthId = null;
         _popupRefreshPending = false;
+        Designer.ClearElementSelection();
         Designer.ClearHistory(); // The old elements are gone; undoing into them would resurrect stale ids.
     }
 }

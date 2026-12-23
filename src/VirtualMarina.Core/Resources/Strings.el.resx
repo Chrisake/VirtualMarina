@@ -334,13 +334,22 @@
     <value>Κάντε κλικ σε μια θέση ή προβλήτα για να της δώσετε άλλο όνομα.</value>
   </data>
   <data name="HintSelectArea">
-    <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε μία· κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες, ή για να αφαιρέσετε μία με κλικ.</value>
+    <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε θέση, προβλήτα ή χερσαία περιοχή· κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες θέσεις, ή για να αφαιρέσετε μία με κλικ.</value>
+  </data>
+  <data name="HintSelectedLandArea">
+    <value>Σύρετε έναν κόμβο για να τον μετακινήσετε, ή μια ακμή για να μπει εκεί νέος κόμβος. Κλικ σε κόμβο και Delete, ή δεξί κλικ, τον διαγράφει. Με Alt δεν κουμπώνει.</value>
+  </data>
+  <data name="HintSelectedPier">
+    <value>Η προβλήτα είναι επιλεγμένη: αλλάξτε τις ιδιότητές της, ή πατήστε M για να τη μετακινήσετε, να την επεκτείνετε ή να τη μικρύνετε.</value>
   </data>
   <data name="HintMoveBerths">
     <value>Σύρετε μία από τις επιλεγμένες θέσεις για να τις μετακινήσετε κατά μήκος της προβλήτας· κρατήστε Shift για ελεύθερη μετακίνηση, Alt για να μην κουμπώνουν. Τα βελάκια τις μετακινούν 10 cm, με Shift 1 m.</value>
   </data>
   <data name="HintMoveBerthsNone">
-    <value>Κάντε κλικ στη θέση που θα μετακινήσετε (με Shift ή Ctrl προσθέτετε κι άλλες) και μετά σύρετέ την.</value>
+    <value>Κάντε κλικ στη θέση που θα μετακινήσετε (με Shift ή Ctrl προσθέτετε κι άλλες), ή στην προβλήτα, και μετά σύρετέ την.</value>
+  </data>
+  <data name="HintMovePier">
+    <value>Σύρετε την προβλήτα για να τη μετακινήσετε μαζί με τις θέσεις της, ή ένα από τα άκρα της για να την επεκτείνετε ή να τη μικρύνετε· κρατήστε Shift για ευθεία μετακίνηση, Alt για να μην κουμπώνει. Τα βελάκια τη μετακινούν 10 cm, με Shift 1 m.</value>
   </data>
   <data name="HintEditServices">
     <value>Κάντε κλικ σε μια θέση για να της δώσετε τα πίλαρ που επιλέξατε παραπάνω· με Alt ή Ctrl αλλάζει όλη αυτή η πλευρά της προβλήτας.</value>
@@ -434,6 +443,27 @@
   </data>
   <data name="UndoEditBerth">
     <value>Αλλαγή θέσης {0}</value>
+  </data>
+  <data name="UndoEditPier">
+    <value>Αλλαγή προβλήτας {0}</value>
+  </data>
+  <data name="UndoMovePier">
+    <value>Μετακίνηση προβλήτας {0}</value>
+  </data>
+  <data name="UndoResizePier">
+    <value>Αλλαγή μήκους προβλήτας {0}</value>
+  </data>
+  <data name="UndoEditLandArea">
+    <value>Αλλαγή χερσαίας περιοχής {0}</value>
+  </data>
+  <data name="UndoMoveCorner">
+    <value>Μετακίνηση κόμβου: {0}</value>
+  </data>
+  <data name="UndoAddCorner">
+    <value>Νέος κόμβος: {0}</value>
+  </data>
+  <data name="UndoRemoveCorner">
+    <value>Διαγραφή κόμβου: {0}</value>
   </data>
   <data name="UndoMoveBerths_One">
     <value>Μετακίνηση θέσης {1}</value>
@@ -993,6 +1023,15 @@
   <data name="ErrorMoveOffLand">
     <value>Η θέση {0} θα έβγαινε από τη χερσαία περιοχή της.</value>
   </data>
+  <data name="ErrorPierLeavesBerth">
+    <value>Η θέση {0} θα έμενε πέρα από το άκρο της προβλήτας.</value>
+  </data>
+  <data name="ErrorPierOnto">
+    <value>Η προβλήτα {0} θα έπεφτε πάνω σε: {1}.</value>
+  </data>
+  <data name="ErrorPierMultiBerth">
+    <value>Η θέση {0} μοιράζεται σκάφος με τη θέση {1} άλλης προβλήτας, οπότε δεν μπορεί να μετακινηθεί χωρίς αυτήν.</value>
+  </data>
   <data name="ErrorMoveMultiBerth">
     <value>Η θέση {0} έχει κοινό σκάφος με: {1}· επιλέξτε τες όλες για να μετακινηθούν.</value>
   </data>
@@ -1016,6 +1055,9 @@
   </data>
   <data name="PropertyDetails">
     <value>ιδιότητες</value>
+  </data>
+  <data name="PropertyOutline">
+    <value>περίγραμμα</value>
   </data>
   <data name="PropertyPosition">
     <value>θέση στον χώρο</value>

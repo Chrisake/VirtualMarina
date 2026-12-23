@@ -165,10 +165,29 @@ internal sealed class DesignPicker
     /// <param name="snapped">True when the point snapped.</param>
     public Vector2 Snap(float x, float y, Vector2 point, IReadOnlyList<Vector2> draft, float draftHeight, float pixels, out bool snapped)
     {
-        var search = new SnapSearch(this, x, y, point, pixels);
+        var search = new SnapSearch(this, x, y, point, pixels, null);
 
         TryLayoutPoints(ref search);
         foreach (var drafted in draft) search.Try(drafted, draftHeight);
+        if (!search.Found) TryLayoutEdges(ref search);
+
+        snapped = search.Found;
+        return search.Result;
+    }
+
+    /// <summary>
+    /// Snaps part of a pier or land area already there as <see cref="Snap"/> does a drawing: to the layout around it, but not to
+    /// itself or its own berths.
+    /// </summary>
+    /// <param name="screen">Where the part is, or the pointer holding it, in view pixels.</param>
+    /// <param name="point">The part on the plan, returned when nothing is near.</param>
+    /// <param name="pixels">The snapping radius on screen.</param>
+    /// <param name="except">The id of the pier or land area.</param>
+    /// <param name="snapped">True when the point snapped.</param>
+    public Vector2 SnapPart(Vector2 screen, Vector2 point, float pixels, string except, out bool snapped)
+    {
+        var search = new SnapSearch(this, screen.X, screen.Y, point, pixels, except);
+        TryLayoutPoints(ref search);
         if (!search.Found) TryLayoutEdges(ref search);
 
         snapped = search.Found;
@@ -180,12 +199,13 @@ internal sealed class DesignPicker
     {
         foreach (var land in _marina.GetLandAreas())
         {
-            if (!search.MayReach(land.Height, Bounds(land))) continue;
+            if (search.LeavesOut(land.Id) || !search.MayReach(land.Height, Bounds(land))) continue;
             foreach (var corner in land.Points) search.Try(corner, land.Height);
         }
 
         foreach (var pier in _marina.GetPiers())
         {
+            if (search.LeavesOut(pier.Id)) continue;
             search.Try(pier.Start, pier.DeckHeight);
             search.Try(pier.End, pier.DeckHeight);
         }
@@ -195,7 +215,15 @@ internal sealed class DesignPicker
             foreach (var corner in coast.Points) search.Try(corner, coast.Height);
         }
 
-        foreach (var berth in _marina.GetBerths()) TryBerthCorners(ref search, berth);
+        TryBerths(ref search);
+    }
+
+    private void TryBerths(ref SnapSearch search)
+    {
+        foreach (var berth in _marina.GetBerths())
+        {
+            if (!search.LeavesOut(berth.PierId) && !search.LeavesOut(berth.LandAreaId)) TryBerthCorners(ref search, berth);
+        }
     }
 
     /// <summary>What <see cref="Snap"/> falls back on when no point is near: anywhere along a land edge or the coast.</summary>
@@ -203,7 +231,7 @@ internal sealed class DesignPicker
     {
         foreach (var land in _marina.GetLandAreas())
         {
-            if (!search.MayReach(land.Height, Bounds(land))) continue;
+            if (search.LeavesOut(land.Id) || !search.MayReach(land.Height, Bounds(land))) continue;
             TryEdges(ref search, land.Points, land.Height, closed: true);
         }
 
@@ -312,10 +340,12 @@ internal sealed class DesignPicker
         private readonly Vector2 _screen;
         private readonly float _pixels;
         private readonly List<(float Height, Vector2? Center, float Radius)> _planes;
+        private readonly string? _except;
         private float _best;
 
-        public SnapSearch(DesignPicker picker, float x, float y, Vector2 point, float pixels)
+        public SnapSearch(DesignPicker picker, float x, float y, Vector2 point, float pixels, string? except)
         {
+            _except = except;
             _picker = picker;
             _ray = picker.RayAt(x, y);
             _x = x;
@@ -331,6 +361,9 @@ internal sealed class DesignPicker
         public Vector2 Result { get; private set; }
 
         public bool Found { get; private set; }
+
+        /// <summary>True for the pier or land area being changed, and what is on it: it is no guide to itself.</summary>
+        public bool LeavesOut(string? id) => _except is not null && string.Equals(id, _except, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>Where the pointer meets the plane at this height, or null when it does not.</summary>
         public Vector2? PlaneCenter(float height) => Plane(height).Center;

@@ -60,8 +60,8 @@ While `IsActive` is true, clicks go to the designer instead of selecting berths.
 | `Erase` | Click a berth, pier or land area to remove it (piers and land areas take their berths with them, berths take their own dividers). Alt+click on a berth clears every berth off its pier, leaving the pier | Delete removes the element under the pointer |
 | `Rename` | Click a berth or a pier to give it another name; the designer asks the host for it through `ElementRenaming` | |
 | `EditServices` | Click a berth to give it the pedestals in `BerthServices`; Alt or Ctrl changes every berth down that side of the pier. The berths about to change are highlighted | |
-| `SelectArea` | Drag a box to select every berth it touches on screen, however the view is turned or tilted; the berths about to be selected light up. A click selects one berth, and a click on open water clears the selection. Shift or Ctrl adds to the selection, and with a click also takes a selected berth out | Delete removes the selected berths (`EraseSelectedBerths`) |
-| `MoveBerths` | Drag one of the selected berths to move them all: along their pier, with their edges snapping to the berths that stay. Shift moves them freely, Alt stops the snapping. A click selects a berth as with `SelectArea`; a drag anywhere else moves the camera. After a drag the tool goes back to `SelectArea` | The arrows move them 10 cm, with Shift 1 m; Esc cancels the drag |
+| `SelectArea` | Drag a box to select every berth it touches on screen, however the view is turned or tilted; the berths about to be selected light up. A click selects one berth, a pier or a land area, and a click on open water clears the selection. Shift or Ctrl adds berths to the selection, and with a click also takes a selected berth out. The [corners of a selected land area](#selected-piers-and-land-areas) can be dragged | Delete removes the selected berths (`EraseSelectedBerths`), or the corner picked |
+| `MoveBerths` | Drag one of the selected berths to move them all: along their pier, with their edges snapping to the berths that stay. Shift moves them freely, Alt stops the snapping. A selected pier is moved with its berths, or made longer or shorter by either end. A click selects a berth or a pier; a drag anywhere else moves the camera. After a drag the tool goes back to `SelectArea` | The arrows move them 10 cm, with Shift 1 m; Esc cancels the drag |
 | `DrawShoreline` | Click along the coast of the mainland (two points make a straight one), then click the side that is land | Enter settles the line, Backspace takes it back to the points, Esc cancels |
 | `MoveReferenceImage` | Drag the image with the left button | |
 | `MeasureScale` | Click both ends of the image's scale bar | |
@@ -107,6 +107,30 @@ What was already so before the move, such as two berths drawn overlapping, does 
 no longer stand beside a berth that moved, so the host can say so. While berths are selected with this tool the arrow
 keys (and W/A/S/D, which are the same keys to the view) move them instead of the camera, along the pier for berths on one;
 presses that follow each other are undone together.
+
+### Selected piers and land areas
+
+One pier or one land area can be selected at a time, never together with berths: with a click of `SelectArea` (or, for a
+pier, `MoveBerths`), or with `SelectPier(id)` and `SelectLandArea(id)`. `SelectedPier` and `SelectedLandArea` say which,
+`ClearElementSelection()` lets go, and `StateChanged` is raised when it changes. Delete never erases them whole; that is what
+the eraser is for.
+
+**The corners of a land area** show while it is selected with `SelectArea`:
+
+- drag a corner to move it;
+- drag an edge to put a new corner there — a ghost of it shows when the pointer is near the edge;
+- right-click a corner, or click it and press Delete, to take it out.
+
+Corners snap as when drawing, unless Alt is held. An outline that crosses itself, has fewer than three corners, leaves a berth
+ashore outside it or takes in one afloat is shown in red and refused. Trees left outside are removed, and Undo brings them back.
+
+**A pier** is moved with `MoveBerths`: drag its deck, and its berths and dividers go along (Shift keeps it in line with itself
+or square to that), or drag either end to change its length, which leaves the berths down its sides where they are and
+takes those at its head along. The arrows move it 10 cm,
+with Shift 1 m. It is refused when a berth would be left past the end, or the pier or a berth of it would run into another.
+
+From code, `MovePier`, `ResizePier`, `EditPier` and `EditLandArea` do the same and throw `InvalidOperationException` instead.
+Each is one step for `Undo` and raises `ElementEdited`.
 
 **Snapping.** Land corners and pier ends snap, within `SnapDistancePixels` (default 12) on screen, to existing land corners, pier ends, points of the coast, berth corners and the drawing's own points; failing those, to the nearest point of a land edge or the coast. Each candidate is judged where it is actually drawn — a quay's corner at the quay's height — not where it would be on the water. Holding Alt turns snapping off. The point under the pointer (`PointerPosition`) is picked on the plane the drawing is shown on — the new land's height for an outline, the deck for a pier, the land for a berth ashore — so a drawing seen at an angle stays under the pointer rather than drifting to where the ray meets the water.
 
@@ -270,6 +294,9 @@ The API behind all of it:
 | `PlanBerthNames(pierId, pattern)` / `ApplyBerthNames(plan)` | Name a whole pier from scratch, checking for clashes first |
 | `MoveBerths(berthIds, offset, leavePier)` | Move berths by the same distance as one step ([moving berths](#moving-berths)) |
 | `EditBerth(berthId, changed)` | Change one berth's id, label, position, heading, size, draft, finger piers and pedestals as one step |
+| `MovePier(pierId, offset)` / `ResizePier(pierId, length, fromStart)` | Move a pier with its berths, or change its length ([selected piers](#selected-piers-and-land-areas)) |
+| `EditPier(pierId, changed)` | Change a pier's id, name, place, size, construction, berthing sides and pedestals as one step; its berths go along |
+| `EditLandArea(landAreaId, changed)` | Change a land area's name, surface, height and outline as one step |
 | `RenumberBerths(pierId)` / `RenumberBerths(pierId, pattern)` | Rebuild the names, keeping the number each berth has |
 
 All of them are undoable. `DesignTool.Rename` raises `ElementRenaming` for the new name, so the application decides
@@ -457,6 +484,7 @@ The camera limits and the water surface grow to cover the image.
 | `ElementCreated` | The element was added | `Tool`, `LandArea`, `Pier`, `Berths`, `Dividers`, `Shoreline` |
 | `ElementErased` | Something was removed with the eraser (or `Erase`, `EraseBerthsOfPier`, `EraseSelectedBerths`), or dividers with `PlaceDividers` (or `RemoveDividers`); once per berth for a selection | `Element`, `RemovedBerths`, `RemovedDividers` |
 | `BerthsMoved` | Berths were moved with the `MoveBerths` tool, the arrows or `MoveBerths(...)` | `Berths` (where they now stand), `Offset`, `DividersLeft` |
+| `ElementEdited` | A pier or land area was moved, reshaped or given other properties, with a tool or from code | `Element`, `Previous`, `Description` |
 | `ElementRenaming` | A berth or pier was clicked with `DesignTool.Rename` | `Scope`, `Berth`, `Pier`, `CurrentName`, `BerthPattern`, settable `NewName`, `NewPierId`, `NewBerthPattern`, `Cancel` |
 | `TreesPlanted` | Trees were scattered or removed | `LandArea`, `PreviousCount` |
 | `ActionUndone` | `Undo()` reverted a change | `Description`, `RemainingSteps` |

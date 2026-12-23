@@ -184,7 +184,7 @@ internal sealed class PlantTreesTool : DesignToolHandler
     }
 }
 
-/// <summary>A tool that works on the selected berths, and selects them with a click.</summary>
+/// <summary>A tool that works on the selected berths, pier or land area, and selects them with a click.</summary>
 internal abstract class BerthSelectionTool : DesignToolHandler
 {
     /// <summary>Held to add to the selection instead of replacing it.</summary>
@@ -195,16 +195,36 @@ internal abstract class BerthSelectionTool : DesignToolHandler
     {
     }
 
-    /// <summary>A click selects the berth under it, or none on open water; with Shift or Ctrl it adds the berth or takes it out.</summary>
+    /// <summary>True when a click on a land area selects it, false when it counts as open water.</summary>
+    protected virtual bool SelectsLand => false;
+
+    /// <summary>
+    /// A click selects the berth, pier or land area under it, or nothing on open water; with Shift or Ctrl it adds a berth or
+    /// takes it out.
+    /// </summary>
     public override void OnClick(float x, float y, InputModifiers modifiers)
     {
-        var berth = Marina.HitTest(x, y) is { } hit ? Marina.GetBerth(hit.BerthId) : null;
+        var element = Picker.ElementUnder(x, y);
         if ((modifiers & Adding) == 0)
         {
-            if (berth is null) Marina.ClearSelection();
-            else if (Marina.IsSelectable(berth)) Marina.SetSelection(berth.Id);
+            switch (element)
+            {
+                case Berth only:
+                    if (Marina.IsSelectable(only)) Marina.SetSelection(only.Id);
+                    break;
+                case Pier pier:
+                    Designer.SelectPier(pier.Id);
+                    break;
+                case LandArea land when SelectsLand:
+                    Designer.SelectLandArea(land.Id);
+                    break;
+                default:
+                    Marina.ClearSelection();
+                    Designer.ClearElementSelection();
+                    break;
+            }
         }
-        else if (berth is not null && !Marina.RemoveFromSelection(berth.Id))
+        else if (element is Berth berth && !Marina.RemoveFromSelection(berth.Id))
         {
             Marina.AddToSelection(berth.Id);
         }
@@ -215,7 +235,8 @@ internal abstract class BerthSelectionTool : DesignToolHandler
 }
 
 /// <summary>
-/// <see cref="DesignTool.SelectArea"/>: drag a box to select the berths it touches, or click one; Delete then erases them.
+/// <see cref="DesignTool.SelectArea"/>: drag a box to select the berths it touches, or click one; Delete then erases them. A click
+/// also selects a pier or a land area, whose corners can then be dragged (<see cref="LandCornerEditor"/>).
 /// </summary>
 /// <remarks>
 /// The box is kept in view pixels, upright on the screen. What it covers is worked out on the plane each berth is drawn on,
@@ -226,25 +247,66 @@ internal sealed class SelectAreaTool : BerthSelectionTool
     private Vector2? _from;
     private Vector2? _to;
     private InputModifiers _pressModifiers;
+    private readonly LandCornerEditor _corners;
 
     public SelectAreaTool(MarinaDesigner designer)
         : base(designer)
     {
+        _corners = new LandCornerEditor(designer);
     }
 
-    public override string Hint => Strings.HintSelectArea;
+    public override string Hint =>
+        Designer.SelectedLandArea is not null ? Strings.HintSelectedLandArea
+        : Designer.SelectedPier is not null ? Strings.HintSelectedPier
+        : Strings.HintSelectArea;
 
     public override bool CapturesDrag => true;
 
-    public override bool IsDragging => _from is not null;
+    public override bool IsDragging => _from is not null || _corners.IsDragging;
 
-    public override bool WantsDelete => Marina.SelectedBerths.Count > 0;
+    public override bool WantsDelete => Marina.SelectedBerths.Count > 0 || _corners.HasCorner;
+
+    protected override bool SelectsLand => true;
 
     /// <summary>The corners of the box being dragged, where they meet the water, or null.</summary>
     public IReadOnlyList<Vector2>? Quad => QuadAt(0f);
 
+    public override void OnHover(float x, float y) => _corners.Hover(x, y);
+
+    public override void ClearHover() => _corners.ClearHover();
+
+    public override void OnClick(float x, float y, InputModifiers modifiers)
+    {
+        // A click on the outline is for the outline, unless a berth lies there.
+        if (_corners.Click() && Marina.HitTest(x, y) is null) return;
+        base.OnClick(x, y, modifiers);
+    }
+
+    public override void OnRightClick(float x, float y)
+    {
+        if (!_corners.RightClick()) base.OnRightClick(x, y);
+    }
+
+    /// <summary>With Shift or Ctrl held the corners stop offering themselves, since a drag then selects berths.</summary>
+    public override bool ShowsModifiers(InputModifiers changed) =>
+        Designer.SelectedLandArea is not null && (changed & (Adding | InputModifiers.Alt)) != 0;
+
+    /// <summary>A corner whose drag was cut short stays where it was; a box selects what it covered.</summary>
+    public override void LoseDrag()
+    {
+        if (!_corners.Cancel()) EndDrag();
+    }
+
+    public override void Reset()
+    {
+        base.Reset();
+        _corners.Reset();
+    }
+
     public override void BeginDrag(float x, float y)
     {
+        if (_corners.Begin(x, y)) return;
+
         // Above the horizon there is nothing to start a box on.
         _from = Picker.PlanPointAt(x, y, 0f) is null ? null : new Vector2(x, y);
         _to = null;
@@ -253,6 +315,7 @@ internal sealed class SelectAreaTool : BerthSelectionTool
 
     public override void Drag(float x, float y)
     {
+        if (_corners.IsDragging) _corners.Drag(x, y);
         if (_from is null) return;
         if (Picker.PlanPointAt(x, y, 0f) is not null) _to = new Vector2(x, y);
         Designer.InvalidateOverlay();
@@ -260,11 +323,18 @@ internal sealed class SelectAreaTool : BerthSelectionTool
 
     public override void EndDrag()
     {
+        if (_corners.IsDragging)
+        {
+            _corners.End();
+            return;
+        }
+
         if (_to is not null)
         {
             // Held at the press or at the release both count, as for a click.
             var adding = ((_pressModifiers | Designer.Modifiers) & Adding) != 0;
             var touched = Touched().Select(berth => berth.Id);
+            if (!adding) Designer.ClearElementSelection();
             Marina.SetSelection((adding ? Marina.SelectedBerths.Select(berth => berth.Id).Concat(touched) : touched).ToArray());
         }
 
@@ -273,6 +343,7 @@ internal sealed class SelectAreaTool : BerthSelectionTool
 
     public override bool CancelDrag()
     {
+        if (_corners.Cancel()) return true;
         if (_from is null) return false;
         _from = null;
         _to = null;
@@ -280,11 +351,16 @@ internal sealed class SelectAreaTool : BerthSelectionTool
         return true;
     }
 
-    /// <summary>Delete erases the berths the box selected, as one step.</summary>
-    public override bool Delete() => Designer.EraseSelectedBerths() > 0;
+    /// <summary>
+    /// Delete erases the selected berths as one step, or takes a corner out of the selected land area. It never erases a whole
+    /// pier or land area, which a press too many after a corner would otherwise do.
+    /// </summary>
+    public override bool Delete() => Designer.EraseSelectedBerths() > 0 || _corners.Delete();
 
     public override void AppendOverlay(DesignOverlay overlay)
     {
+        _corners.AppendOverlay(overlay);
+
         // Drawn clear of the land, on the corners of that height, so it shows exactly where the pointer drew it.
         var y = overlay.TextFloor - 0.4f;
         if (QuadAt(y) is not { } corners) return;

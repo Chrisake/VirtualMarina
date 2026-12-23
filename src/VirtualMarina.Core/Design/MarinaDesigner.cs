@@ -103,6 +103,13 @@ public sealed partial class MarinaDesigner
         {
             Picker.Invalidate();
             Planner.Invalidate();
+            DropMissingSelection();
+        };
+
+        // Either berths are selected, or one pier or land area.
+        marina.SelectionChanged += (_, _) =>
+        {
+            if (Marina.SelectedBerths.Count > 0) ClearElementSelection();
         };
     }
 
@@ -177,7 +184,7 @@ public sealed partial class MarinaDesigner
 
     /// <summary>
     /// Designer mode. Turning it on closes the popup, clears the selection and hover, and routes clicks to <see cref="Tool"/>.
-    /// Turning it off abandons any drawing, and any drag, in progress.
+    /// Turning it off abandons any drawing, and any drag, in progress, and lets go of the pier or land area selected.
     /// </summary>
     public bool IsActive
     {
@@ -190,6 +197,7 @@ public sealed partial class MarinaDesigner
                 if (!value) CancelDraft();
                 _handler.Reset();
                 _active = value;
+                ClearElementSelection();
                 if (value)
                 {
                     Marina.ClosePopup();

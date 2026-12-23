@@ -308,6 +308,12 @@
   <data name="BerthPropertiesTitle">
     <value>Θέση {0}</value>
   </data>
+  <data name="PierPropertiesTitle">
+    <value>Προβλήτα {0}</value>
+  </data>
+  <data name="LandPropertiesTitle">
+    <value>Χερσαία περιοχή {0}</value>
+  </data>
   <data name="BerthFieldId">
     <value>ID</value>
   </data>
@@ -359,6 +365,30 @@
   <data name="BerthFieldFingers">
     <value>Δικοί της βραχίονες πρόσδεσης</value>
   </data>
+  <data name="PierFieldIdHint">
+    <value>Ακολουθούν και οι θέσεις που ονομάζονται από αυτό.</value>
+  </data>
+  <data name="PierFieldLengthHint">
+    <value>Οι θέσεις στις πλευρές της μένουν εκεί που είναι.</value>
+  </data>
+  <data name="PierFieldHeading">
+    <value>Κατεύθυνση από την αρχή (°)</value>
+  </data>
+  <data name="PierFieldDeck">
+    <value>Ύψος καταστρώματος (m)</value>
+  </data>
+  <data name="PierFieldDeckHint">
+    <value>Πάνω από το νερό.</value>
+  </data>
+  <data name="PierFieldStartX">
+    <value>Αρχή X (m)</value>
+  </data>
+  <data name="PierFieldStartZ">
+    <value>Αρχή Z (m)</value>
+  </data>
+  <data name="LandFieldArea">
+    <value>Εμβαδόν (m²)</value>
+  </data>
   <data name="BerthNumberInvalid">
     <value>{0}: πληκτρολογήστε έναν αριθμό.</value>
   </data>
@@ -367,6 +397,9 @@
   </data>
   <data name="BerthIdEmpty">
     <value>Η θέση χρειάζεται ID.</value>
+  </data>
+  <data name="PierIdEmpty">
+    <value>Η προβλήτα χρειάζεται ID.</value>
   </data>
   <data name="LogBerthEdited">
     <value>Άλλαξαν οι ιδιότητες της θέσης {0}</value>
@@ -718,22 +751,28 @@
     <value>Επιλογή</value>
   </data>
   <data name="TitleMove">
-    <value>Μετακίνηση θέσεων</value>
+    <value>Μετακίνηση</value>
   </data>
   <data name="CardSelect">
     <value>Επιλογή</value>
   </data>
   <data name="SelectHint">
-    <value>Σύρετε ένα πλαίσιο: κάθε θέση που ακουμπά φωτίζεται και επιλέγεται. Με κλικ επιλέγεται μία θέση. Κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες, ή για να αφαιρέσετε μία με κλικ.</value>
+    <value>Σύρετε ένα πλαίσιο: κάθε θέση που ακουμπά φωτίζεται και επιλέγεται. Με κλικ επιλέγεται μία θέση, προβλήτα ή χερσαία περιοχή. Κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες θέσεις, ή για να αφαιρέσετε μία με κλικ. Σε επιλεγμένη χερσαία περιοχή, σύρετε έναν κόμβο για να τον μετακινήσετε ή μια ακμή για να προσθέσετε κόμβο· με δεξί κλικ σε κόμβο, ή κλικ και Delete, τον διαγράφετε. Τα υπόλοιπα αλλάζουν από Επεξεργασία ▸ Ιδιότητες.</value>
   </data>
   <data name="SelectCount">
     <value>Επιλεγμένες θέσεις: {0}</value>
+  </data>
+  <data name="SelectedPier">
+    <value>Επιλεγμένη: {0}, μήκος {1} m</value>
+  </data>
+  <data name="SelectedLandArea">
+    <value>Επιλεγμένη: {0}, {1} κόμβοι</value>
   </data>
   <data name="CardMove">
     <value>Μετακίνηση</value>
   </data>
   <data name="MoveHint">
-    <value>Κάντε κλικ σε μια θέση για να την επιλέξετε και μετά σύρετέ την. Οι θέσεις σε προβλήτα κινούνται κατά μήκος της και κουμπώνουν στην άκρη της διπλανής· κρατήστε Shift για ελεύθερη μετακίνηση, Alt για να μην κουμπώνουν. Κόκκινο σημαίνει ότι δεν μπορούν να πάνε εκεί.</value>
+    <value>Κάντε κλικ σε μια θέση ή προβλήτα για να την επιλέξετε και μετά σύρετέ την. Οι θέσεις σε προβλήτα κινούνται κατά μήκος της και κουμπώνουν στην άκρη της διπλανής· κρατήστε Shift για ελεύθερη μετακίνηση, Alt για να μην κουμπώνουν. Η προβλήτα παίρνει μαζί τις θέσεις της· σύρετε ένα από τα άκρα της για να την επεκτείνετε ή να τη μικρύνετε. Κόκκινο σημαίνει ότι δεν μπορεί να γίνει.</value>
   </data>
   <data name="MoveKeysHint">
     <value>Τα βελάκια τις μετακινούν 10 cm τη φορά, με Shift 1 m. Το Esc ακυρώνει το σύρσιμο και η Αναίρεση τις επαναφέρει.</value>
@@ -852,10 +891,10 @@
     <value>Μετακίνηση</value>
   </data>
   <data name="ToolSelectTip">
-    <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε μία</value>
+    <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε θέση, προβλήτα ή χερσαία περιοχή</value>
   </data>
   <data name="ToolMoveTip">
-    <value>Μετακινήστε τις επιλεγμένες θέσεις σύροντας μία από αυτές</value>
+    <value>Μετακινήστε με σύρσιμο τις επιλεγμένες θέσεις, ή μετακινήστε, επεκτείνετε ή μικρύνετε την επιλεγμένη προβλήτα</value>
   </data>
   <data name="ToolRenameTip">
     <value>Μετονομάστε μια θέση ή μια προβλήτα</value>
@@ -864,7 +903,7 @@
     <value>&amp;Μετονομασία</value>
   </data>
   <data name="MenuMoveBerths">
-    <value>Μετα&amp;κίνηση θέσεων</value>
+    <value>Μετα&amp;κίνηση θέσεων ή προβλήτας</value>
   </data>
   <data name="RenameTakenTitle">
     <value>Το όνομα χρησιμοποιείται ήδη</value>
@@ -1290,8 +1329,13 @@
   Shift                κούμπωμα προβλήτας ή πλώρης σε βήματα 15°
   Alt                  χωρίς κούμπωμα σε γωνίες και ακμές
 
+Σε επιλεγμένη χερσαία περιοχή (εργαλείο Επιλογή)
+  Σύρσιμο κόμβου       μετακίνησή του
+  Σύρσιμο ακμής        νέος κόμβος εκεί
+  Δεξί κλικ, Delete    διαγραφή του κόμβου
+
 Με το εργαλείο Μετακίνηση
-  Βελάκια, W A S D     μετακίνηση των επιλεγμένων θέσεων κατά 10 cm, με Shift 1 m
+  Βελάκια, W A S D     μετακίνηση των επιλεγμένων θέσεων ή της προβλήτας κατά 10 cm, με Shift 1 m
   Shift με σύρσιμο     ελεύθερη μετακίνηση, όχι μόνο κατά μήκος της προβλήτας
   Alt με σύρσιμο       χωρίς κούμπωμα στη διπλανή θέση</value>
   </data>

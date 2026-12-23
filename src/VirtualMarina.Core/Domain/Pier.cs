@@ -28,7 +28,6 @@ public enum PierType
 /// </remarks>
 public sealed record Pier
 {
-    private readonly float? _deckHeight;
     private readonly ValueDictionary _metadata = ValueDictionary.Empty;
 
     /// <summary>Creates a pier from its shore-end point, heading, length and width.</summary>
@@ -87,12 +86,15 @@ public sealed record Pier
     /// <summary>Height of the deck surface above the water, in meters. Defaults depend on <see cref="Type"/>.</summary>
     public float DeckHeight
     {
-        get => _deckHeight ?? GetDefaultDeckHeight(Type);
-        init => _deckHeight = value;
+        get => CustomDeckHeight ?? GetDefaultDeckHeight(Type);
+        init => CustomDeckHeight = value;
     }
 
     /// <summary>True when <see cref="DeckHeight"/> was set rather than taken from the type.</summary>
-    internal bool HasCustomDeckHeight => _deckHeight.HasValue;
+    internal bool HasCustomDeckHeight => CustomDeckHeight.HasValue;
+
+    /// <summary><see cref="DeckHeight"/> as it was set, or null when it is taken from the type.</summary>
+    internal float? CustomDeckHeight { get; init; }
 
     /// <summary>Distance between columns (<see cref="PierType.Concrete"/>) or cleats (<see cref="PierType.FloatingConcrete"/>) along the pier.</summary>
     public float PilingSpacing { get; init; } = 6f;
