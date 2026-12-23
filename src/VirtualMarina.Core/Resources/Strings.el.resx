@@ -319,7 +319,7 @@
     <value>Κάντε κλικ σε μια θέση ή προβλήτα για να της δώσετε άλλο όνομα.</value>
   </data>
   <data name="HintSelectArea">
-    <value>Σύρετε ένα πλαίσιο πάνω από το νερό για να επιλέξετε τις θέσεις μέσα του· κρατήστε Shift ή Ctrl για να τις προσθέσετε στις ήδη επιλεγμένες.</value>
+    <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε μία· κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες, ή για να αφαιρέσετε μία με κλικ.</value>
   </data>
   <data name="HintEditServices">
     <value>Κάντε κλικ σε μια θέση για να της δώσετε τα πίλαρ που επιλέξατε παραπάνω· με Alt ή Ctrl αλλάζει όλη αυτή η πλευρά της προβλήτας.</value>
@@ -410,6 +410,9 @@
   </data>
   <data name="UndoRenameBerth">
     <value>Μετονομασία {0} σε {1}</value>
+  </data>
+  <data name="UndoEditBerth">
+    <value>Αλλαγή θέσης {0}</value>
   </data>
   <data name="UndoRenumberBerths_One">
     <value>Μετονομασία {0} θέσης: {1}</value>
@@ -953,6 +956,9 @@
   </data>
   <data name="PropertyPedestals">
     <value>πίλαρ</value>
+  </data>
+  <data name="PropertyDetails">
+    <value>ιδιότητες</value>
   </data>
   <data name="ErrorRenameToBlank">
     <value>Μια θέση δεν μπορεί να μετονομαστεί σε κενό όνομα.</value>

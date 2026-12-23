@@ -463,6 +463,9 @@ internal static class Strings
     /// <summary>"Rename {0} to {1}"</summary>
     internal static string UndoRenameBerth => Get("UndoRenameBerth");
 
+    /// <summary>"Edit berth {0}"</summary>
+    internal static string UndoEditBerth => Get("UndoEditBerth");
+
     /// <summary>"Rename {0} berth on {1}" (see <see cref="Plural"/>)</summary>
     internal static string UndoRenumberBerthsOne => Get("UndoRenumberBerths_One");
 
@@ -974,6 +977,9 @@ internal static class Strings
 
     /// <summary>"pedestals"</summary>
     internal static string PropertyPedestals => Get("PropertyPedestals");
+
+    /// <summary>"properties"</summary>
+    internal static string PropertyDetails => Get("PropertyDetails");
 
     // ---- Values that cannot be used ---------------------------------------------------------------------
 

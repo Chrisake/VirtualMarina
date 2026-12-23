@@ -60,7 +60,7 @@ While `IsActive` is true, clicks go to the designer instead of selecting berths.
 | `Erase` | Click a berth, pier or land area to remove it (piers and land areas take their berths with them, berths take their own dividers). Alt+click on a berth clears every berth off its pier, leaving the pier | Delete removes the element under the pointer |
 | `Rename` | Click a berth or a pier to give it another name; the designer asks the host for it through `ElementRenaming` | |
 | `EditServices` | Click a berth to give it the pedestals in `BerthServices`; Alt or Ctrl changes every berth down that side of the pier. The berths about to change are highlighted | |
-| `SelectArea` | Drag a box over the water to select the berths inside it; Shift or Ctrl adds to the selection. The box follows the camera, so it selects what it looked like it covered | Delete removes the selected berths (`EraseSelectedBerths`) |
+| `SelectArea` | Drag a box to select every berth it touches on screen, however the view is turned or tilted; the berths about to be selected light up. A click selects one berth, and a click on open water clears the selection. Shift or Ctrl adds to the selection, and with a click also takes a selected berth out | Delete removes the selected berths (`EraseSelectedBerths`) |
 | `DrawShoreline` | Click along the coast of the mainland (two points make a straight one), then click the side that is land | Enter settles the line, Backspace takes it back to the points, Esc cancels |
 | `MoveReferenceImage` | Drag the image with the left button | |
 | `MeasureScale` | Click both ends of the image's scale bar | |
@@ -227,6 +227,7 @@ The API behind all of it:
 | `ChangePierId(pierId, newPierId)` | Moves a pier's id, taking its berths with it |
 | `DefaultBerthPattern(pierId)` | The pattern a pier's berths are named by when nothing else is asked for |
 | `PlanBerthNames(pierId, pattern)` / `ApplyBerthNames(plan)` | Name a whole pier from scratch, checking for clashes first |
+| `EditBerth(berthId, changed)` | Change one berth's id, label, position, heading, size, draft, finger piers and pedestals as one step |
 | `RenumberBerths(pierId)` / `RenumberBerths(pierId, pattern)` | Rebuild the names, keeping the number each berth has |
 
 All of them are undoable. `DesignTool.Rename` raises `ElementRenaming` for the new name, so the application decides

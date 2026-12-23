@@ -25,13 +25,28 @@ public enum DesignerMessageKind
     Warning = 1,
 }
 
-/// <summary>One text field of a <see cref="DesignerPrompt"/>.</summary>
+/// <summary>One answer of a field that offers a list.</summary>
+/// <param name="Value">What the field holds when it is chosen.</param>
+/// <param name="Text">What the list shows.</param>
+public sealed record DesignerPromptChoice(string Value, string Text);
+
+/// <summary>One field of a <see cref="DesignerPrompt"/>: a line of text, or a list to choose from.</summary>
 /// <param name="Label">The question above it.</param>
 /// <param name="Value">What it holds when the dialog opens.</param>
 /// <param name="Hint">A line of explanation under it, or null.</param>
-public sealed record DesignerPromptField(string Label, string Value, string? Hint = null);
+public sealed record DesignerPromptField(string Label, string Value, string? Hint = null)
+{
+    /// <summary>What there is to choose from, or null for a line of text.</summary>
+    public IReadOnlyList<DesignerPromptChoice>? Choices { get; init; }
 
-/// <summary>A dialog asking for one or more lines of text.</summary>
+    /// <summary>True for something shown but not to be changed here.</summary>
+    public bool IsReadOnly { get; init; }
+
+    /// <summary>True to take half the width, beside another such field.</summary>
+    public bool IsHalf { get; init; }
+}
+
+/// <summary>A dialog asking for one or more lines of text or choices.</summary>
 /// <param name="Title">The dialog's title.</param>
 /// <param name="Fields">The fields, in order; at least one.</param>
 public sealed record DesignerPrompt(string Title, IReadOnlyList<DesignerPromptField> Fields);
@@ -72,7 +87,7 @@ public interface IDesignerDialogs
     /// <param name="message">The question.</param>
     Task<bool> ConfirmAsync(string title, string message);
 
-    /// <summary>Asks for text. Returns the fields' values in order, or null when the user cancelled.</summary>
+    /// <summary>Asks for text or choices. Returns the fields' values in order, or null when the user cancelled.</summary>
     /// <param name="prompt">What to ask.</param>
     Task<IReadOnlyList<string>?> PromptAsync(DesignerPrompt prompt);
 

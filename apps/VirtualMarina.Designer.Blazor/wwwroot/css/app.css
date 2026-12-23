@@ -36,6 +36,7 @@ html, body {
 .vm-shell {
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);   /* a long hint in the status bar is cut short instead of widening the page */
     height: 100%;
     overflow: hidden;
     background: var(--bg);
@@ -319,6 +320,10 @@ label.vm-check { display: inline-flex; align-items: center; gap: 6px; user-selec
 .vm-modal__message--warning { color: var(--danger); }
 .vm-modal__message--pre { white-space: pre; font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px; overflow-x: auto; }
 .vm-modal:has(.vm-modal__message--pre) { width: auto; }
+.vm-modal__fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
+.vm-modal__field { grid-column: 1 / -1; }
+.vm-modal__field--half { grid-column: auto; }
+.vm-modal__field input[readonly] { color: var(--text-soft); background: transparent; }
 .vm-modal__label { display: block; color: var(--text-soft); margin: 8px 0 4px; }
 .vm-modal__hint { color: var(--text-soft); font-size: 12px; margin: 6px 0 2px; }
 .vm-modal__buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

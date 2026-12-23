@@ -14,7 +14,7 @@ public sealed partial class MarinaDesigner
     /// The smallest north-up box around what is being dragged with <see cref="DesignTool.SelectArea"/>, or null.
     /// </summary>
     /// <remarks>
-    /// The box the user drags follows the camera rather than the compass, so this is only its extent.
+    /// The box the user drags is upright on the screen rather than by the compass, so this is only its extent.
     /// <see cref="SelectionQuad"/> has the corners to draw.
     /// </remarks>
     public (Vector2 Min, Vector2 Max)? SelectionBox =>
@@ -27,15 +27,15 @@ public sealed partial class MarinaDesigner
     /// null when nothing is being dragged.
     /// </summary>
     /// <remarks>
-    /// Its sides run with the camera, so dragging across the screen selects what the box appeared to cover, whichever
-    /// way the view happens to be turned. The heading is taken when the drag starts, so turning the camera part way
-    /// through does not reshape what has already been swept.
+    /// The box is upright on the screen, and these are its corners where they meet the water: a rectangle seen from
+    /// straight above, wider at the far side in a tilted view. It selects the berths it is seen to touch, whichever way
+    /// the view happens to be turned.
     /// </remarks>
     public IReadOnlyList<Vector2>? SelectionQuad => ((SelectAreaTool)_handlers[(int)DesignTool.SelectArea]).Quad;
 
     /// <summary>
     /// Selects every berth whose middle lies inside a north-up box in plan coordinates. Kept for code that wants a
-    /// box in compass terms; the tool itself uses the overload that takes a heading.
+    /// box in plan coordinates; <see cref="DesignTool.SelectArea"/> itself takes the berths its box touches on screen.
     /// </summary>
     /// <param name="from">One corner of the box.</param>
     /// <param name="to">The opposite corner.</param>
@@ -46,7 +46,7 @@ public sealed partial class MarinaDesigner
 
     /// <summary>
     /// Selects every berth whose middle lies inside a box whose sides run along <paramref name="headingDegrees"/>.
-    /// This is what <see cref="DesignTool.SelectArea"/> does when the drag ends, using the camera heading.
+    /// <see cref="DesignTool.SelectArea"/> is more generous: it takes every berth its box touches on screen.
     /// </summary>
     /// <param name="from">One corner of the box.</param>
     /// <param name="to">The opposite corner.</param>
@@ -73,29 +73,29 @@ public sealed partial class MarinaDesigner
         return Marina.SetSelection(ids.ToArray()).SelectedBerthIds;
     }
 
-    /// <summary>The corners of a box between two plan points whose sides run along a heading.</summary>
-    internal static Vector2[] BoxCorners(Vector2 from, Vector2 to, float headingDegrees)
-    {
-        var (right, forward) = ViewAxes(headingDegrees);
-        var (minU, maxU) = Extent(Vector2.Dot(from, right), Vector2.Dot(to, right));
-        var (minV, maxV) = Extent(Vector2.Dot(from, forward), Vector2.Dot(to, forward));
-        return
-        [
-            right * minU + forward * minV,
-            right * maxU + forward * minV,
-            right * maxU + forward * maxV,
-            right * minU + forward * maxV,
-        ];
-    }
-
     /// <summary>True when a left drag belongs to a tool — moving the picture or dragging a selection box — not the camera.</summary>
     internal bool CapturesDrag(PointerButton button) => _active && button == PointerButton.Left && _handler.CapturesDrag;
 
-    internal void BeginImageDrag(float x, float y) => _handler.BeginDrag(x, y);
+    internal void BeginImageDrag(float x, float y, InputModifiers modifiers)
+    {
+        _modifiers = modifiers;
+        _handler.BeginDrag(x, y);
+    }
 
-    internal void DragImage(float x, float y) => _handler.Drag(x, y);
+    internal void DragImage(float x, float y, InputModifiers modifiers)
+    {
+        _modifiers = modifiers;
+        _handler.Drag(x, y);
+    }
 
     internal void EndImageDrag() => _handler.EndDrag();
+
+    /// <summary>Ends a drag with the button let go, and the modifier keys held as it was.</summary>
+    internal void EndImageDrag(InputModifiers modifiers)
+    {
+        _modifiers = modifiers;
+        _handler.EndDrag();
+    }
 
     /// <summary>
     /// Tells the designer which modifier keys are held, without the pointer having moved. Returns true when it

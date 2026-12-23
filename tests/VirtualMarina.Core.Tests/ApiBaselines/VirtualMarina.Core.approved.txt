@@ -966,6 +966,7 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     VirtualMarina.Core.Design.DesignActionScope BeginAction(string description)
     VirtualMarina.Core.Design.DesignTool Tool { get; set; }
     VirtualMarina.Core.Design.ReferenceImage? ReferenceImage { get; }
+    VirtualMarina.Core.Domain.Berth EditBerth(string berthId, VirtualMarina.Core.Domain.Berth changed)
     VirtualMarina.Core.Domain.Berth RenameBerth(string berthId, string newBerthId)
     VirtualMarina.Core.Domain.Berth? CreateLandBerth(string landAreaId, Vector2 position, float? headingDegrees = null)
     VirtualMarina.Core.Domain.DividerType DividerType { get; set; }

@@ -61,8 +61,9 @@ public enum DesignTool
     EditServices = 10,
 
     /// <summary>
-    /// Drag a box over the water to select every berth whose middle falls inside it. Hold Shift or Ctrl to add to
-    /// the selection already made instead of replacing it.
+    /// Drag a box to select every berth it touches; the ones it is about to take light up. A click selects one berth, and
+    /// a click on open water none. Hold Shift or Ctrl to add to the selection already made instead of replacing it;
+    /// clicking a selected berth that way takes it out.
     /// </summary>
     SelectArea = 11,
 

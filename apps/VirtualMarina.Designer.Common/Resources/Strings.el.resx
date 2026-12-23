@@ -305,6 +305,72 @@
   <data name="MarinaNameQuestion">
     <value>Πώς ονομάζεται αυτή η μαρίνα;</value>
   </data>
+  <data name="BerthPropertiesTitle">
+    <value>Θέση {0}</value>
+  </data>
+  <data name="BerthFieldId">
+    <value>ID</value>
+  </data>
+  <data name="BerthFieldName">
+    <value>Όνομα</value>
+  </data>
+  <data name="BerthFieldNameHint">
+    <value>Κενό: εμφανίζεται το ID.</value>
+  </data>
+  <data name="BerthFieldIdHint">
+    <value>Μοναδικό στη μαρίνα.</value>
+  </data>
+  <data name="BerthFieldPier">
+    <value>Προβλήτα</value>
+  </data>
+  <data name="BerthFieldLand">
+    <value>Χερσαία περιοχή</value>
+  </data>
+  <data name="BerthFieldDraft">
+    <value>Μέγιστο βύθισμα (m)</value>
+  </data>
+  <data name="BerthFieldDraftHint">
+    <value>Κενό όταν είναι άγνωστο.</value>
+  </data>
+  <data name="BerthFieldHeading">
+    <value>Κατεύθυνση πλώρης (°)</value>
+  </data>
+  <data name="BerthFieldHeadingHint">
+    <value>0 νότια, 90 ανατολικά.</value>
+  </data>
+  <data name="BerthFieldCenterX">
+    <value>Κέντρο X (m)</value>
+  </data>
+  <data name="BerthFieldCenterXHint">
+    <value>Αυξάνει προς τα ανατολικά.</value>
+  </data>
+  <data name="BerthFieldCenterZ">
+    <value>Κέντρο Z (m)</value>
+  </data>
+  <data name="BerthFieldCenterZHint">
+    <value>Αυξάνει προς τα νότια.</value>
+  </data>
+  <data name="BerthFieldServices">
+    <value>Πίλαρ</value>
+  </data>
+  <data name="BerthServicesFromPier">
+    <value>Όπως η προβλήτα ({0})</value>
+  </data>
+  <data name="BerthFieldFingers">
+    <value>Δικοί της βραχίονες πρόσδεσης</value>
+  </data>
+  <data name="BerthNumberInvalid">
+    <value>{0}: πληκτρολογήστε έναν αριθμό.</value>
+  </data>
+  <data name="BerthNumberRange">
+    <value>{0}: πληκτρολογήστε έναν αριθμό από {1} έως {2}.</value>
+  </data>
+  <data name="BerthIdEmpty">
+    <value>Η θέση χρειάζεται ID.</value>
+  </data>
+  <data name="LogBerthEdited">
+    <value>Άλλαξαν οι ιδιότητες της θέσης {0}</value>
+  </data>
   <data name="DialogOk">
     <value>OK</value>
   </data>
@@ -649,7 +715,7 @@
     <value>Επιλογή</value>
   </data>
   <data name="SelectHint">
-    <value>Σύρετε ένα πλαίσιο πάνω από το νερό. Επιλέγεται κάθε θέση της οποίας το κέντρο βρίσκεται μέσα του· κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες.</value>
+    <value>Σύρετε ένα πλαίσιο: κάθε θέση που ακουμπά φωτίζεται και επιλέγεται. Με κλικ επιλέγεται μία θέση. Κρατήστε Shift ή Ctrl για να προσθέσετε στις ήδη επιλεγμένες, ή για να αφαιρέσετε μία με κλικ.</value>
   </data>
   <data name="SelectCount">
     <value>Επιλεγμένες θέσεις: {0}</value>
@@ -759,7 +825,7 @@
     <value>Επιλογή</value>
   </data>
   <data name="ToolSelectTip">
-    <value>Σύρετε ένα πλαίσιο πάνω από το νερό για να επιλέξετε τις θέσεις μέσα του</value>
+    <value>Σύρετε ένα πλαίσιο για να επιλέξετε τις θέσεις που ακουμπά, ή κάντε κλικ σε μία</value>
   </data>
   <data name="ToolRenameTip">
     <value>Μετονομάστε μια θέση ή μια προβλήτα</value>

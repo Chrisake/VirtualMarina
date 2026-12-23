@@ -162,9 +162,13 @@ public class DesignerTests
         var side = Vector2.Normalize(quad[1] - quad[0]);
         Assert.True(MathF.Abs(side.X) > 0.05f && MathF.Abs(side.Y) > 0.05f, $"the box is still axis-aligned: {side}");
 
-        // A turned box is still a rectangle: its two pairs of opposite sides match.
-        Assert.Equal(Vector2.Distance(quad[0], quad[1]), Vector2.Distance(quad[3], quad[2]), 2);
-        Assert.Equal(Vector2.Distance(quad[1], quad[2]), Vector2.Distance(quad[0], quad[3]), 2);
+        // On screen it is the upright box between the two ends of the drag.
+        var corners = quad.Select(corner => Screen(marina, corner)).ToArray();
+        Assert.Equal(from.X, corners.Min(c => c.X), 0.1f);
+        Assert.Equal(to.X, corners.Max(c => c.X), 0.1f);
+        Assert.Equal(2, corners.Count(c => MathF.Abs(c.X - from.X) < 0.1f));
+        Assert.Equal(2, corners.Count(c => MathF.Abs(c.Y - from.Y) < 0.1f));
+        Assert.Equal(2, corners.Count(c => MathF.Abs(c.Y - to.Y) < 0.1f));
 
         marina.Input.PointerUp(to.X, to.Y, PointerButton.Left, InputModifiers.None);
         Assert.Null(designer.SelectionQuad);

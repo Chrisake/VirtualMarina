@@ -1,3 +1,4 @@
+using System.Numerics;
 using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Core.Resources;
@@ -174,6 +175,29 @@ internal sealed record PropertyAccess<TElement, TValue>(
     IEqualityComparer<TValue> Comparer)
     where TElement : class;
 
+/// <summary>
+/// What a design says about a berth, apart from its id and where it belongs. Who is in it, its status and its flags are the
+/// host's, and a change to these leaves them alone.
+/// </summary>
+internal readonly record struct BerthDetails(
+    string? Label, Vector2 Center, float HeadingDegrees, float Length, float Width, float? MaxDraft, bool HasFingerPiers, PierServices? Services)
+{
+    public static BerthDetails Of(Berth berth) => new(
+        berth.Label, berth.Center, berth.HeadingDegrees, berth.Length, berth.Width, berth.MaxDraft, berth.HasFingerPiers, berth.Services);
+
+    public Berth ApplyTo(Berth berth) => berth with
+    {
+        Label = Label,
+        Center = Center,
+        HeadingDegrees = HeadingDegrees,
+        Length = Length,
+        Width = Width,
+        MaxDraft = MaxDraft,
+        HasFingerPiers = HasFingerPiers,
+        Services = Services,
+    };
+}
+
 /// <summary>The properties the designer changes, and the commands that record a change to one of them.</summary>
 internal static class DesignProperties
 {
@@ -208,6 +232,14 @@ internal static class DesignProperties
         (berth, services) => berth with { Services = services },
         (marina, berth) => marina.UpdateBerth(berth),
         EqualityComparer<PierServices?>.Default);
+
+    public static readonly PropertyAccess<Berth, BerthDetails> BerthDetails = new(
+        static () => Strings.PropertyDetails,
+        (marina, id) => marina.GetBerth(id),
+        Design.BerthDetails.Of,
+        (berth, details) => details.ApplyTo(berth),
+        (marina, berth) => marina.UpdateBerth(berth),
+        EqualityComparer<BerthDetails>.Default);
 
     /// <summary>A command recording that <paramref name="access"/> of element <paramref name="id"/> went from one value to another.</summary>
     public static PropertyCommand<TElement, TValue> Changed<TElement, TValue>(PropertyAccess<TElement, TValue> access, string id, TValue before, TValue after)

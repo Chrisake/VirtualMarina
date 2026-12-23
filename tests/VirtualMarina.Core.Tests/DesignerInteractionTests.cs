@@ -3,8 +3,11 @@ using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Camera;
 using VirtualMarina.Core.Design;
 using VirtualMarina.Core.Domain;
+using VirtualMarina.Core.Geometry;
 using VirtualMarina.Core.Input;
 using VirtualMarina.Core.Mathematics;
+using VirtualMarina.Core.Picking;
+using VirtualMarina.Core.Rendering;
 
 namespace VirtualMarina.Core.Tests;
 
@@ -99,6 +102,125 @@ public class DesignerInteractionTests
 
         marina.Input.PointerUp(to.X, to.Y, PointerButton.Left);
         Assert.Empty(marina.SelectedBerths);
+    }
+
+    // ---- Selecting ------------------------------------------------------------------------------
+
+    private static void DragBox(MarinaVisualizer marina, Vector2 start, Vector2 end, InputModifiers press = InputModifiers.None, InputModifiers release = InputModifiers.None)
+    {
+        marina.Input.PointerDown(start.X, start.Y, PointerButton.Left, press);
+        marina.Input.PointerMove(end.X, end.Y, press);
+        marina.Input.PointerUp(end.X, end.Y, PointerButton.Left, release);
+    }
+
+    private static string[] Selected(MarinaVisualizer marina) => marina.SelectedBerths.Select(b => b.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray();
+
+    /// <summary>A small box, in pixels, around where a berth's plan point shows.</summary>
+    private static (Vector2 From, Vector2 To) Around(MarinaVisualizer marina, Vector2 plan, float height = 0f)
+    {
+        var middle = Screen(marina, plan, height);
+        return (middle - new Vector2(4f), middle + new Vector2(4f));
+    }
+
+    [Theory]
+    [InlineData(89f, 0f)]
+    [InlineData(35f, 0f)]
+    [InlineData(35f, 40f)]
+    public void ABox_TakesABerthItOnlyTouches_AndNotItsNeighbours_WhateverTheView(float pitch, float yaw)
+    {
+        var marina = WithRow(out _);
+        marina.Camera.SetPose(new CameraPose(Vector3.Zero, yaw, pitch, 150f), immediate: true);
+        var berth = marina.GetBerth("A-L03")!;
+
+        // Near the open end, well away from the middle of the berth.
+        var (from, to) = Around(marina, berth.Center - berth.Forward * (berth.Length * 0.4f), BerthPlacement.PadHeight);
+        DragBox(marina, from, to);
+        Assert.Equal(new[] { "A-L03" }, Selected(marina));
+
+        // The same box drawn from the opposite corner.
+        marina.ClearSelection();
+        DragBox(marina, start: to, end: from);
+        Assert.Equal(new[] { "A-L03" }, Selected(marina));
+    }
+
+    [Fact]
+    public void ABox_TakesABerthAshore_WhereItIsSeen_InATiltedView()
+    {
+        var marina = CreateDesigner(DesignTool.SelectArea, pitch: 30f);
+        marina.AddLandArea(new LandArea("yard", new[] { new Vector2(-30, -30), new Vector2(30, -30), new Vector2(30, 30), new Vector2(-30, 30) }, 6f, LandKind.Quay));
+        var berth = marina.Designer.CreateLandBerth("yard", new Vector2(0, 0), 90f)!;
+
+        var (from, to) = Around(marina, berth.Center, 6f);
+        DragBox(marina, from, to);
+        Assert.Equal(new[] { berth.Id }, Selected(marina));
+
+        // Where it would be if it lay on the water, there is nothing.
+        (from, to) = Around(marina, berth.Center);
+        DragBox(marina, from, to);
+        Assert.Empty(marina.SelectedBerths);
+    }
+
+    [Theory]
+    [InlineData(InputModifiers.Shift, InputModifiers.None)]
+    [InlineData(InputModifiers.Control, InputModifiers.Control)]
+    [InlineData(InputModifiers.None, InputModifiers.Shift)]
+    public void ShiftOrCtrl_AtThePressOrTheRelease_AddsToTheSelection_WithoutThePointerMovingFirst(InputModifiers press, InputModifiers release)
+    {
+        var marina = WithRow(out _);
+        marina.SetSelection("A-L01");
+
+        var (from, to) = Around(marina, marina.GetBerth("A-L04")!.Center);
+        DragBox(marina, from, to, press, release);
+        Assert.Equal(new[] { "A-L01", "A-L04" }, Selected(marina));
+
+        DragBox(marina, from, to);
+        Assert.Equal(new[] { "A-L04" }, Selected(marina));
+    }
+
+    [Fact]
+    public void AClick_SelectsOneBerth_AndWithCtrlAddsItOrTakesItOut()
+    {
+        var marina = WithRow(out _);
+        void ClickAt(Vector2 plan, InputModifiers modifiers = InputModifiers.None)
+        {
+            var s = Screen(marina, plan);
+            marina.Input.PointerDown(s.X, s.Y, PointerButton.Left, modifiers);
+            marina.Input.PointerUp(s.X, s.Y, PointerButton.Left, modifiers);
+        }
+
+        var first = marina.GetBerth("A-L01")!.Center;
+        var third = marina.GetBerth("A-L03")!.Center;
+        ClickAt(first);
+        Assert.Equal(new[] { "A-L01" }, Selected(marina));
+        ClickAt(third, InputModifiers.Control);
+        Assert.Equal(new[] { "A-L01", "A-L03" }, Selected(marina));
+        ClickAt(first, InputModifiers.Shift);
+        Assert.Equal(new[] { "A-L03" }, Selected(marina));
+
+        // On open water: with a modifier a miss costs nothing, without one it clears.
+        ClickAt(new Vector2(-40, 0), InputModifiers.Control);
+        Assert.Equal(new[] { "A-L03" }, Selected(marina));
+        ClickAt(new Vector2(-40, 0));
+        Assert.Empty(marina.SelectedBerths);
+    }
+
+    [Fact]
+    public void ABox_LightsUpWhatItIsAboutToTake_AndSkipsWhatCannotBeSelected()
+    {
+        var marina = WithRow(out _);
+        marina.SetBerthDisabled("A-L02", true);
+        int Lit() => marina.BuildRenderFrame().Objects.Count(o => o.MeshId == MeshIds.BerthPad && o.Tint == OverlayColors.SelectionPreview);
+
+        var from = Screen(marina, new Vector2(-40, -40));
+        var to = Screen(marina, new Vector2(40, 40));
+        marina.Input.PointerDown(from.X, from.Y, PointerButton.Left);
+        marina.Input.PointerMove(to.X, to.Y);
+        Assert.Equal(marina.GetBerths().Count - 1, Lit());
+
+        marina.Input.PointerUp(to.X, to.Y, PointerButton.Left);
+        Assert.Equal(0, Lit());
+        Assert.Equal(marina.GetBerths().Count - 1, marina.SelectedBerths.Count);
+        Assert.False(marina.IsBerthSelected("A-L02"));
     }
 
     [Fact]

@@ -404,6 +404,40 @@ public static class PolygonMath
         DistanceToSegment(p1, q1, q2) < TouchTolerance || DistanceToSegment(p2, q1, q2) < TouchTolerance ||
         DistanceToSegment(q1, p1, p2) < TouchTolerance || DistanceToSegment(q2, p1, p2) < TouchTolerance;
 
+    /// <summary>
+    /// True when two convex polygons share some area or touch: no line along an edge of either has them on opposite sides.
+    /// </summary>
+    internal static bool ConvexOverlap(ReadOnlySpan<Vector2> a, ReadOnlySpan<Vector2> b) => !AnEdgeParts(a, b) && !AnEdgeParts(b, a);
+
+    /// <summary>True when the direction across one of <paramref name="shape"/>'s edges shows the two polygons apart.</summary>
+    private static bool AnEdgeParts(ReadOnlySpan<Vector2> shape, ReadOnlySpan<Vector2> other)
+    {
+        for (var i = 0; i < shape.Length; i++)
+        {
+            var edge = shape[(i + 1) % shape.Length] - shape[i];
+            var across = new Vector2(-edge.Y, edge.X);
+            var (minA, maxA) = Reach(shape, across);
+            var (minB, maxB) = Reach(other, across);
+            if (maxA < minB || maxB < minA) return true;
+        }
+
+        return false;
+    }
+
+    private static (float Min, float Max) Reach(ReadOnlySpan<Vector2> points, Vector2 axis)
+    {
+        var min = float.PositiveInfinity;
+        var max = float.NegativeInfinity;
+        foreach (var point in points)
+        {
+            var along = Vector2.Dot(point, axis);
+            min = MathF.Min(min, along);
+            max = MathF.Max(max, along);
+        }
+
+        return (min, max);
+    }
+
     private static bool SegmentsIntersect(Vector2 p1, Vector2 p2, Vector2 q1, Vector2 q2)
     {
         var d1 = Cross(p2 - p1, q1 - p1);

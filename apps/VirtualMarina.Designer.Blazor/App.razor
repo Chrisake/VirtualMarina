@@ -286,7 +286,7 @@
             case DesignerCommandId.Redo: _session.Redo(); break;
             case DesignerCommandId.CancelDraft: Designer.CancelDraft(); break;
             case DesignerCommandId.Rename: SelectTool(DesignTool.Rename); break;
-            case DesignerCommandId.MarinaProperties: await _session.EditMarinaPropertiesAsync(); break;
+            case DesignerCommandId.MarinaProperties: await _session.EditPropertiesAsync(); break;
             case DesignerCommandId.TopView: _session.ViewTopDown(); break;
             case DesignerCommandId.FitMarina: Marina.ResetCamera(); break;
             case DesignerCommandId.FitImage: Designer.FocusReferenceImage(); break;

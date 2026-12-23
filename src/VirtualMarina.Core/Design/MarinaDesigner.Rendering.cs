@@ -1,4 +1,5 @@
 using System.Numerics;
+using VirtualMarina.Core.Camera;
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Core.Mathematics;
 using VirtualMarina.Core.Rendering;
@@ -10,6 +11,7 @@ public sealed partial class MarinaDesigner
 {
     private float _overlayDistance = -1f;
     private float _overlayYaw;
+    private CameraPose _overlayPose;
 
     internal ReferenceImageLayer? BuildImageLayer()
     {
@@ -22,6 +24,9 @@ public sealed partial class MarinaDesigner
     {
         if (!_active && !Marina.ShowTrafficLanes) return false;
         var pose = Marina.Camera.Pose;
+
+        // A box being dragged stays put on the screen, so any move of the camera lays it out afresh.
+        if (_handler.IsDragging && pose != _overlayPose) return true;
         return _overlayDistance < 0f
             || MathF.Abs(pose.Distance - _overlayDistance) > _overlayDistance * 0.08f
             || MathF.Abs(MarinaMath.DeltaAngle(pose.YawDegrees, _overlayYaw)) > 20f;
@@ -32,6 +37,7 @@ public sealed partial class MarinaDesigner
         var pose = Marina.Camera.Pose;
         _overlayDistance = pose.Distance;
         _overlayYaw = pose.YawDegrees;
+        _overlayPose = pose;
         if (!_active && Image.ScaleLine is null && !Marina.ShowTrafficLanes) return;
 
         var line = Math.Clamp(pose.Distance * 0.0035f, 0.08f, 4f);

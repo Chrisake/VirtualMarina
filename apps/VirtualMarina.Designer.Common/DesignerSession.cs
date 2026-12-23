@@ -241,6 +241,56 @@ public sealed class DesignerSession : IDisposable
         return await ConfirmDiscardChangesCoreAsync();
     }
 
+    /// <summary>
+    /// Edit ▸ Properties: the selected berth's when exactly one is selected, otherwise the marina's.
+    /// </summary>
+    /// <returns>True when something changed.</returns>
+    public Task<bool> EditPropertiesAsync() =>
+        Marina.SelectedBerths is [var berth] ? EditBerthPropertiesAsync(berth.Id) : EditMarinaPropertiesAsync();
+
+    /// <summary>
+    /// Shows everything the design says about a berth to be changed, and asks again while something typed cannot be
+    /// used. The changes are one step for Undo.
+    /// </summary>
+    /// <param name="berthId">The berth.</param>
+    /// <returns>True when it changed.</returns>
+    public async Task<bool> EditBerthPropertiesAsync(string berthId)
+    {
+        ArgumentNullException.ThrowIfNull(berthId);
+        if (Marina.GetBerth(berthId) is not { } berth) return false;
+
+        using var busy = Busy();
+        IReadOnlyList<string>? typed = null;
+        while (true)
+        {
+            var prompt = BerthPropertiesPlanner.Prompt(Marina, berth, typed);
+            typed = await _dialogs.PromptAsync(prompt);
+            if (typed is null) return false;
+
+            var (changed, problem) = BerthPropertiesPlanner.Read(Marina, berth, typed);
+            if (changed is null)
+            {
+                await _dialogs.AlertAsync(prompt.Title, problem!, DesignerMessageKind.Warning);
+                continue;
+            }
+
+            if (changed == berth) return false;
+            try
+            {
+                var edited = Designer.EditBerth(berth.Id, changed);
+                if (!string.Equals(edited.Id, berth.Id, StringComparison.Ordinal)) Log.Add(Strings.Format(Strings.LogRenamed, berth.Id, edited.Id));
+                Log.Add(Strings.Format(Strings.LogBerthEdited, edited.Id));
+                MarkDirty();
+                return true;
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or ArgumentException or KeyNotFoundException or MarinaLayoutException)
+            {
+                Report(Strings.Format(Strings.ActionFailed, berth.Id, ex.Message));
+                return false;
+            }
+        }
+    }
+
     /// <summary>Asks for the marina's name.</summary>
     /// <returns>True when it changed.</returns>
     public async Task<bool> EditMarinaPropertiesAsync()

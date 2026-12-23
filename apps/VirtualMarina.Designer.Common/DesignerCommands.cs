@@ -36,7 +36,7 @@ public enum DesignerCommandId
     /// <summary>Edit ▸ Rename: picks the rename tool.</summary>
     Rename,
 
-    /// <summary>Edit ▸ Properties.</summary>
+    /// <summary>Edit ▸ Properties: of the one berth selected, or else the marina's.</summary>
     MarinaProperties,
 
     /// <summary>View ▸ Top View.</summary>

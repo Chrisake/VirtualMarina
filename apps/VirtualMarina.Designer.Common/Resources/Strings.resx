@@ -334,6 +334,78 @@
   <data name="MarinaNameQuestion">
     <value>What is this marina called?</value>
   </data>
+  <data name="BerthPropertiesTitle">
+    <value>Berth {0}</value>
+    <comment>{0} = the berth id.</comment>
+  </data>
+  <data name="BerthFieldId">
+    <value>ID</value>
+  </data>
+  <data name="BerthFieldName">
+    <value>Name</value>
+    <comment>The label shown on the water.</comment>
+  </data>
+  <data name="BerthFieldNameHint">
+    <value>Empty shows the ID.</value>
+  </data>
+  <data name="BerthFieldIdHint">
+    <value>Unique in the marina.</value>
+  </data>
+  <data name="BerthFieldPier">
+    <value>Pier</value>
+  </data>
+  <data name="BerthFieldLand">
+    <value>Land area</value>
+  </data>
+  <data name="BerthFieldDraft">
+    <value>Maximum draft (m)</value>
+  </data>
+  <data name="BerthFieldDraftHint">
+    <value>Empty when unknown.</value>
+  </data>
+  <data name="BerthFieldHeading">
+    <value>Bow heading (°)</value>
+  </data>
+  <data name="BerthFieldHeadingHint">
+    <value>0 is south, 90 east.</value>
+  </data>
+  <data name="BerthFieldCenterX">
+    <value>Centre X (m)</value>
+  </data>
+  <data name="BerthFieldCenterXHint">
+    <value>Grows toward the east.</value>
+  </data>
+  <data name="BerthFieldCenterZ">
+    <value>Centre Z (m)</value>
+  </data>
+  <data name="BerthFieldCenterZHint">
+    <value>Grows toward the south.</value>
+  </data>
+  <data name="BerthFieldServices">
+    <value>Pedestals</value>
+  </data>
+  <data name="BerthServicesFromPier">
+    <value>As the pier ({0})</value>
+    <comment>{0} = what the pier offers, e.g. Power and water.</comment>
+  </data>
+  <data name="BerthFieldFingers">
+    <value>Finger piers of its own</value>
+  </data>
+  <data name="BerthNumberInvalid">
+    <value>{0}: type a number.</value>
+    <comment>{0} = the field.</comment>
+  </data>
+  <data name="BerthNumberRange">
+    <value>{0}: type a number from {1} to {2}.</value>
+    <comment>{0} = the field, {1} and {2} = the limits.</comment>
+  </data>
+  <data name="BerthIdEmpty">
+    <value>The berth needs an ID.</value>
+  </data>
+  <data name="LogBerthEdited">
+    <value>Changed the properties of berth {0}</value>
+    <comment>{0} = the berth id.</comment>
+  </data>
   <data name="DialogOk">
     <value>OK</value>
   </data>
@@ -694,7 +766,7 @@ Runtime      {4}
     <value>Select</value>
   </data>
   <data name="SelectHint">
-    <value>Drag a box over the water. Every berth whose middle falls inside it is selected; hold Shift or Ctrl to add to the ones already selected.</value>
+    <value>Drag a box: every berth it touches lights up and is selected. A click selects one berth. Hold Shift or Ctrl to add to the ones already selected, or to take one out with a click.</value>
   </data>
   <data name="SelectCount">
     <value>{0} berth(s) selected</value>
@@ -811,7 +883,7 @@ Change the pattern and try again.</value>
     <value>Select</value>
   </data>
   <data name="ToolSelectTip">
-    <value>Drag a box over the water to select the berths inside it</value>
+    <value>Drag a box to select the berths it touches, or click one</value>
   </data>
   <data name="ToolRenameTip">
     <value>Rename a berth or a pier</value>

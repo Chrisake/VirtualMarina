@@ -18,19 +18,40 @@
                 <p id="vm-modal-message" class="vm-modal__message @(request.Tone == DesignerMessageKind.Warning ? "vm-modal__message--warning" : null) @(request.Preformatted ? "vm-modal__message--pre" : null)">@request.Message</p>
             }
 
-            @for (var i = 0; i < request.Fields.Count; i++)
+            @if (request.Fields.Count > 0)
             {
-                var index = i;
-                var field = request.Fields[index];
-                var id = $"vm-modal-field-{index}";
-                <label class="vm-modal__label" for="@id">@field.Label</label>
-                <input id="@id" type="text" autocomplete="off" spellcheck="false" value="@request.Values[index]"
-                       aria-describedby="@(field.Hint is null ? null : id + "-hint")"
-                       @oninput="e => request.Values[index] = e.Value?.ToString() ?? string.Empty" />
-                @if (field.Hint is not null)
-                {
-                    <div id="@(id + "-hint")" class="vm-modal__hint">@field.Hint</div>
-                }
+                <div class="vm-modal__fields">
+                    @for (var i = 0; i < request.Fields.Count; i++)
+                    {
+                        var index = i;
+                        var field = request.Fields[index];
+                        var id = $"vm-modal-field-{index}";
+                        var hintId = field.Hint is null ? null : id + "-hint";
+                        <div class="vm-modal__field @(field.IsHalf ? "vm-modal__field--half" : null)">
+                            <label class="vm-modal__label" for="@id">@field.Label</label>
+                            @if (field.Choices is { } choices)
+                            {
+                                <select id="@id" disabled="@field.IsReadOnly" aria-describedby="@hintId"
+                                        @onchange="e => request.Values[index] = e.Value?.ToString() ?? string.Empty">
+                                    @foreach (var choice in choices)
+                                    {
+                                        <option value="@choice.Value" selected="@(choice.Value == request.Values[index])">@choice.Text</option>
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <input id="@id" type="text" autocomplete="off" spellcheck="false" value="@request.Values[index]"
+                                       readonly="@field.IsReadOnly" aria-describedby="@hintId"
+                                       @oninput="e => request.Values[index] = e.Value?.ToString() ?? string.Empty" />
+                            }
+                            @if (field.Hint is not null)
+                            {
+                                <div id="@hintId" class="vm-modal__hint">@field.Hint</div>
+                            }
+                        </div>
+                    }
+                </div>
             }
 
             <div class="vm-modal__buttons">

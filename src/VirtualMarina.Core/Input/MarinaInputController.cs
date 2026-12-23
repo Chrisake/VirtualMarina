@@ -92,7 +92,7 @@ public sealed class MarinaInputController
         _downPosition = _lastPosition = new Vector2(x, y);
         _dragging = false;
         _designerDrag = _marina.Designer.CapturesDrag(button);
-        if (_designerDrag) _marina.Designer.BeginImageDrag(x, y);
+        if (_designerDrag) _marina.Designer.BeginImageDrag(x, y, modifiers);
     }
 
     /// <summary>Forward pointer movement: hovers when no button is held, otherwise pans or orbits.</summary>
@@ -122,7 +122,7 @@ public sealed class MarinaInputController
 
         if (_designerDrag)
         {
-            _marina.Designer.DragImage(x, y);
+            _marina.Designer.DragImage(x, y, modifiers);
             return;
         }
 
@@ -153,7 +153,7 @@ public sealed class MarinaInputController
         if (_designerDrag)
         {
             _designerDrag = false;
-            _marina.Designer.EndImageDrag();
+            _marina.Designer.EndImageDrag(modifiers);
         }
 
         if (wasDragging) return;

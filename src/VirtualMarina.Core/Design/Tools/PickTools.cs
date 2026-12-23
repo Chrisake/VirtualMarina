@@ -185,14 +185,19 @@ internal sealed class PlantTreesTool : DesignToolHandler
 }
 
 /// <summary>
-/// <see cref="DesignTool.SelectArea"/>: drag a box to select the berths inside it; Delete then erases them.
+/// <see cref="DesignTool.SelectArea"/>: drag a box to select the berths it touches, or click one; Delete then erases them.
 /// </summary>
+/// <remarks>
+/// The box is kept in view pixels, upright on the screen. What it covers is worked out on the plane each berth is drawn on,
+/// so it takes the berths it is seen to touch however the view is turned or tilted, and ashore as well as afloat.
+/// </remarks>
 internal sealed class SelectAreaTool : DesignToolHandler
 {
+    private const InputModifiers Adding = InputModifiers.Shift | InputModifiers.Control;
+
     private Vector2? _from;
     private Vector2? _to;
-    private InputModifiers _modifiers;
-    private float _heading;
+    private InputModifiers _pressModifiers;
 
     public SelectAreaTool(MarinaDesigner designer)
         : base(designer)
@@ -207,29 +212,32 @@ internal sealed class SelectAreaTool : DesignToolHandler
 
     public override bool WantsDelete => Marina.SelectedBerths.Count > 0;
 
-    /// <summary>The corners of the box being dragged, or null.</summary>
-    public IReadOnlyList<Vector2>? Quad => _from is { } from && _to is { } to ? MarinaDesigner.BoxCorners(from, to, _heading) : null;
+    /// <summary>The corners of the box being dragged, where they meet the water, or null.</summary>
+    public IReadOnlyList<Vector2>? Quad => QuadAt(0f);
 
     public override void BeginDrag(float x, float y)
     {
-        _from = Picker.PlanPointAt(x, y, 0f);
-        _to = _from;
-        _modifiers = Designer.Modifiers;
-        _heading = Marina.Camera.Pose.YawDegrees;
+        // Above the horizon there is nothing to start a box on.
+        _from = Picker.PlanPointAt(x, y, 0f) is null ? null : new Vector2(x, y);
+        _to = null;
+        _pressModifiers = Designer.Modifiers;
     }
 
     public override void Drag(float x, float y)
     {
         if (_from is null) return;
-        if (Picker.PlanPointAt(x, y, 0f) is { } corner) _to = corner;
+        if (Picker.PlanPointAt(x, y, 0f) is not null) _to = new Vector2(x, y);
         Designer.InvalidateOverlay();
     }
 
     public override void EndDrag()
     {
-        if (_from is { } from && _to is { } to && Vector2.Distance(from, to) > 0.5f)
+        if (_to is not null)
         {
-            Designer.SelectBerthsInArea(from, to, _heading, (_modifiers & (InputModifiers.Shift | InputModifiers.Control)) != 0);
+            // Held at the press or at the release both count, as for a click.
+            var adding = ((_pressModifiers | Designer.Modifiers) & Adding) != 0;
+            var touched = Touched().Select(berth => berth.Id);
+            Marina.SetSelection((adding ? Marina.SelectedBerths.Select(berth => berth.Id).Concat(touched) : touched).ToArray());
         }
 
         CancelDrag();
@@ -244,13 +252,63 @@ internal sealed class SelectAreaTool : DesignToolHandler
         return true;
     }
 
+    /// <summary>A click selects the berth under it, or none on open water; with Shift or Ctrl it adds the berth or takes it out.</summary>
+    public override void OnClick(float x, float y, InputModifiers modifiers)
+    {
+        var berth = Marina.HitTest(x, y) is { } hit ? Marina.GetBerth(hit.BerthId) : null;
+        if ((modifiers & Adding) == 0)
+        {
+            if (berth is null) Marina.ClearSelection();
+            else if (Marina.IsSelectable(berth)) Marina.SetSelection(berth.Id);
+        }
+        else if (berth is not null && !Marina.RemoveFromSelection(berth.Id))
+        {
+            Marina.AddToSelection(berth.Id);
+        }
+    }
+
     /// <summary>Delete erases the berths the box selected, as one step.</summary>
     public override bool Delete() => Designer.EraseSelectedBerths() > 0;
 
     public override void AppendOverlay(DesignOverlay overlay)
     {
-        if (Quad is not { } corners) return;
-        overlay.Outline(corners, overlay.TextFloor - 0.4f, OverlayColors.SelectionBox);
+        // Drawn clear of the land, on the corners of that height, so it shows exactly where the pointer drew it.
+        var y = overlay.TextFloor - 0.4f;
+        if (QuadAt(y) is not { } corners) return;
+
+        foreach (var berth in Touched()) overlay.Pad(berth, PadHeight(berth) + 0.04f, OverlayColors.SelectionPreview);
+        overlay.Outline(corners, y, OverlayColors.SelectionBox);
+    }
+
+    private float PadHeight(Berth berth) => BerthPlacement.PadHeightFor(SceneBuilder.GroundHeight(berth, Marina.GetLandArea));
+
+    /// <summary>The selectable berths the box touches as it is drawn on screen.</summary>
+    private List<Berth> Touched()
+    {
+        var touched = new List<Berth>();
+        var quads = new Dictionary<float, Vector2[]?>();
+        foreach (var berth in Marina.GetBerths())
+        {
+            if (!Marina.IsSelectable(berth)) continue;
+            var height = PadHeight(berth);
+            if (!quads.TryGetValue(height, out var quad)) quads[height] = quad = QuadAt(height);
+
+            // The pad stops a little short of the berth's edges, so a box ending on the line between two berths takes one.
+            var pad = berth.Bounds with { Size = Vector2.Max(berth.Bounds.Size - new Vector2(0.3f), new Vector2(0.2f)) };
+            if (quad is not null && PolygonMath.ConvexOverlap(quad, pad.GetCorners())) touched.Add(berth);
+        }
+
+        return touched;
+    }
+
+    /// <summary>The corners of the box on the plane at <paramref name="height"/>; null without a box, or when the plane is not under all of it.</summary>
+    private Vector2[]? QuadAt(float height)
+    {
+        if (_from is not { } from || _to is not { } to) return null;
+        return Picker.PlanPointAt(from.X, from.Y, height) is { } a && Picker.PlanPointAt(to.X, from.Y, height) is { } b &&
+            Picker.PlanPointAt(to.X, to.Y, height) is { } c && Picker.PlanPointAt(from.X, to.Y, height) is { } d
+            ? [a, b, c, d]
+            : null;
     }
 }
 

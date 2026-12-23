@@ -386,6 +386,41 @@ public class DesignerHistoryTests
     }
 
     [Fact]
+    public void EditingABerth_IsOneStep_AndLeavesTheHostsSideOfItAlone()
+    {
+        var marina = new MarinaVisualizer();
+        marina.AddPier(new Pier("A", "Pier A", new Vector2(0, -30), 0f, 60f));
+        var designer = marina.Designer;
+        designer.IsActive = true;
+        designer.CreateBerths("A", PierSide.Left, 0f, 10f);
+        marina.SetBerthReadOnly("A-L01", true);
+        var before = marina.GetBerth("A-L01")!;
+        var steps = designer.UndoCount;
+
+        var edited = designer.EditBerth("A-L01", before with { Id = "V1", Label = "Visitors", Width = 4f, MaxDraft = null, Status = BerthStatus.Reserved, IsReadOnly = false });
+
+        Assert.Equal(("V1", "Visitors", 4f, (float?)null), (edited.Id, edited.Label, edited.Width, edited.MaxDraft));
+        Assert.Equal(BerthStatus.Free, edited.Status);
+        Assert.True(edited.IsReadOnly);
+        Assert.Equal(steps + 1, designer.UndoCount);
+
+        Assert.True(designer.Undo());
+        Assert.Equal(before, marina.GetBerth("A-L01"));
+        Assert.True(designer.Redo());
+        Assert.Equal(edited, marina.GetBerth("V1"));
+
+        // Refused whole: neither the size nor the name sticks, and nothing is recorded.
+        Assert.Throws<InvalidOperationException>(() => designer.EditBerth("V1", edited with { Id = "A-L02", Width = 9f }));
+        Assert.Throws<MarinaLayoutException>(() => designer.EditBerth("V1", edited with { Id = "V2", Width = -1f }));
+        Assert.Equal(edited, marina.GetBerth("V1"));
+        Assert.Equal(steps + 1, designer.UndoCount);
+
+        // No change, no step.
+        designer.EditBerth("V1", edited);
+        Assert.Equal(steps + 1, designer.UndoCount);
+    }
+
+    [Fact]
     public void ChangingAPierId_IsOneStep_WithItsBerthsAndItsGeneratedName()
     {
         var marina = WithPier(out var designer);

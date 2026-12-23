@@ -774,7 +774,7 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
     private bool IsShown(Berth berth) => berth.IsVisible && _statusFilter.Includes(berth.Status);
 
     /// <summary>Can be part of the selection.</summary>
-    private bool IsSelectable(Berth berth) => berth.IsInteractive && _statusFilter.Includes(berth.Status);
+    internal bool IsSelectable(Berth berth) => berth.IsInteractive && _statusFilter.Includes(berth.Status);
 
     /// <summary>True when replacing a berth changes the structure it stands in, not just what its status shows.</summary>
     private static bool ShapesStructure(Berth before, Berth after) => SceneBuilder.ShapesStructure(before, after);

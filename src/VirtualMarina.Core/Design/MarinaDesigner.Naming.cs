@@ -247,6 +247,48 @@ public sealed partial class MarinaDesigner
     }
 
     /// <summary>
+    /// Changes what the design says about one berth — its id, <see cref="Berth.Label"/>, position, heading, size,
+    /// <see cref="Berth.MaxDraft"/>, finger piers and <see cref="Berth.Services"/> — as one step for <see cref="Undo"/>.
+    /// Returns the berth as it now stands.
+    /// </summary>
+    /// <param name="berthId">The berth to change, by the id it has now.</param>
+    /// <param name="changed">
+    /// The berth as it should be, normally <c>berth with { ... }</c>; another <see cref="Berth.Id"/> renames it. Its status,
+    /// boat, flags, metadata and the pier or land it belongs to are not the designer's to change and are ignored.
+    /// </param>
+    /// <exception cref="KeyNotFoundException">No berth has this id.</exception>
+    /// <exception cref="InvalidOperationException">Another berth already has the new id; nothing was changed.</exception>
+    /// <exception cref="MarinaLayoutException">The berth is not valid as asked for; nothing was changed.</exception>
+    /// <example><code>designer.EditBerth("A-L01", marina.GetBerth("A-L01")! with { Label = "Visitors", MaxDraft = 2.5f });</code></example>
+    public Berth EditBerth(string berthId, Berth changed)
+    {
+        ArgumentNullException.ThrowIfNull(berthId);
+        ArgumentNullException.ThrowIfNull(changed);
+        var existing = Marina.GetBerth(berthId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorBerthNotFound, berthId));
+
+        using (BeginUpdate())
+        using (var step = BeginStep(Strings.Format(Strings.UndoEditBerth, existing.Id)))
+        {
+            // Renamed first: the rename may drop a label that only repeated the old id, and the details go on after it.
+            var current = string.Equals(existing.Id, changed.Id, StringComparison.Ordinal) ? existing : RenameBerth(existing.Id, changed.Id);
+            var before = BerthDetails.Of(current);
+            var after = BerthDetails.Of(changed);
+            if (before != after)
+            {
+                Marina.UpdateBerth(after.ApplyTo(current));
+                _history.Record(
+                    DesignProperties.Changed(DesignProperties.BerthDetails, current.Id, before, after),
+                    Strings.Format(Strings.UndoEditBerth, existing.Id));
+                InvalidateOverlay();
+                RaiseStateChanged();
+            }
+
+            step.Complete();
+            return Marina.GetBerth(current.Id)!;
+        }
+    }
+
+    /// <summary>
     /// Gives a pier a display name (<see cref="Pier.Name"/>), the one shown in tooltips and the camera preset, and records
     /// the change for <see cref="Undo"/>. The pier's id, and the berth names built from it, stay as they are.
     /// Returns the renamed pier.

@@ -131,7 +131,7 @@ internal sealed class MainForm : Form
         _commands[DesignerCommandId.Redo] = () => _session.Redo();
         _commands[DesignerCommandId.CancelDraft] = () => Designer.CancelDraft();
         _commands[DesignerCommandId.Rename] = () => SelectTool(DesignTool.Rename);
-        _commands[DesignerCommandId.MarinaProperties] = () => _ = _session.EditMarinaPropertiesAsync();
+        _commands[DesignerCommandId.MarinaProperties] = () => _ = _session.EditPropertiesAsync();
         _commands[DesignerCommandId.TopView] = _session.ViewTopDown;
         _commands[DesignerCommandId.FitMarina] = () => Marina.ResetCamera();
         _commands[DesignerCommandId.FitImage] = () => Designer.FocusReferenceImage();

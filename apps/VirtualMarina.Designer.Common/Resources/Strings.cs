@@ -279,6 +279,72 @@ internal static class Strings
     /// <summary>"What is this marina called?"</summary>
     internal static string MarinaNameQuestion => Get("MarinaNameQuestion");
 
+    /// <summary>"Berth {0}"</summary>
+    internal static string BerthPropertiesTitle => Get("BerthPropertiesTitle");
+
+    /// <summary>"ID"</summary>
+    internal static string BerthFieldId => Get("BerthFieldId");
+
+    /// <summary>"Name"</summary>
+    internal static string BerthFieldName => Get("BerthFieldName");
+
+    /// <summary>"Empty shows the ID."</summary>
+    internal static string BerthFieldNameHint => Get("BerthFieldNameHint");
+
+    /// <summary>"Unique in the marina."</summary>
+    internal static string BerthFieldIdHint => Get("BerthFieldIdHint");
+
+    /// <summary>"Pier"</summary>
+    internal static string BerthFieldPier => Get("BerthFieldPier");
+
+    /// <summary>"Land area"</summary>
+    internal static string BerthFieldLand => Get("BerthFieldLand");
+
+    /// <summary>"Maximum draft (m)"</summary>
+    internal static string BerthFieldDraft => Get("BerthFieldDraft");
+
+    /// <summary>"Empty when unknown."</summary>
+    internal static string BerthFieldDraftHint => Get("BerthFieldDraftHint");
+
+    /// <summary>"Bow heading (°)"</summary>
+    internal static string BerthFieldHeading => Get("BerthFieldHeading");
+
+    /// <summary>"0 is south, 90 east."</summary>
+    internal static string BerthFieldHeadingHint => Get("BerthFieldHeadingHint");
+
+    /// <summary>"Centre X (m)"</summary>
+    internal static string BerthFieldCenterX => Get("BerthFieldCenterX");
+
+    /// <summary>"Grows toward the east."</summary>
+    internal static string BerthFieldCenterXHint => Get("BerthFieldCenterXHint");
+
+    /// <summary>"Centre Z (m)"</summary>
+    internal static string BerthFieldCenterZ => Get("BerthFieldCenterZ");
+
+    /// <summary>"Grows toward the south."</summary>
+    internal static string BerthFieldCenterZHint => Get("BerthFieldCenterZHint");
+
+    /// <summary>"Pedestals"</summary>
+    internal static string BerthFieldServices => Get("BerthFieldServices");
+
+    /// <summary>"As the pier ({0})"</summary>
+    internal static string BerthServicesFromPier => Get("BerthServicesFromPier");
+
+    /// <summary>"Finger piers of its own"</summary>
+    internal static string BerthFieldFingers => Get("BerthFieldFingers");
+
+    /// <summary>"{0}: type a number."</summary>
+    internal static string BerthNumberInvalid => Get("BerthNumberInvalid");
+
+    /// <summary>"{0}: type a number from {1} to {2}."</summary>
+    internal static string BerthNumberRange => Get("BerthNumberRange");
+
+    /// <summary>"The berth needs an ID."</summary>
+    internal static string BerthIdEmpty => Get("BerthIdEmpty");
+
+    /// <summary>"Changed the properties of berth {0}"</summary>
+    internal static string LogBerthEdited => Get("LogBerthEdited");
+
     /// <summary>"OK"</summary>
     internal static string DialogOk => Get("DialogOk");
 

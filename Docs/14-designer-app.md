@@ -180,10 +180,18 @@ has **Open design…** and **Save design…** buttons on its Designer tab as a w
 | Menu | What it holds |
 |---|---|
 | **File** | New, Open…, Save, Save As…, Reference Image…, Exit (desktop only) |
-| **Edit** | Undo, Redo, Cancel Drawing, Rename, Properties… (the marina's name) |
+| **Edit** | Undo, Redo, Cancel Drawing, Rename, Properties… (of the selected berth, or the marina's name) |
 | **View** | Top View (north up), Fit Marina, Fit Image, Activity Log |
 | **Marina** | Appearance (the Look panel), Cameras, Berth Labels |
 | **Help** | Shortcuts… (F1), About |
+
+**Properties…** follows the selection. With exactly one berth selected it shows everything the design says about that
+berth, to be changed: its ID and name (the label on the water, the ID when empty), length, width, maximum draft, bow
+heading, centre, and on a pier its pedestals and its own finger piers. The pier or land area it belongs to is shown but
+not changed. OK makes all of it one step for Undo; an ID already taken or a number out of range is refused and asked
+again with what was typed. A new length moves the open end of a berth on a pier and leaves the end at the pier where it
+is. With no berth selected, or several, it asks for the marina's name. Status, boat and the hidden, disabled and
+read-only flags are not there: they belong to the application running the marina, and a design is saved without them.
 
 Undo and Redo, on the toolbar and in the Edit menu, say in their tooltip what they would take back or put back
 ("Add 4 berths"). They do what Ctrl+Z and Ctrl+Y do in the view, whichever way they are asked for: while a shape is
@@ -351,6 +359,7 @@ For contributors: everything the two editions have in common lives in `apps/Virt
 | `DesignerCommands` | The command table: each command's id, its menu text and its keys on the desktop and in the browser, which keys a text field keeps, which repeat when held, and the tool letters |
 | `ShortcutHelp` | The Help ▸ Shortcuts text for a platform, written from the command table |
 | `RenamePlanner` | The rename dialogs: builds the question for a berth, a pier or a whole row, reads and checks the answer (a name taken, a pattern that clashes) and applies it through the designer as one undo step. The session asks again for as long as the check fails |
+| `BerthPropertiesPlanner` | The berth properties dialog: its fields, reading them back into a berth, and what is wrong with them. `MarinaDesigner.EditBerth` applies the result as one undo step |
 | `LauncherLiveness` | Decides when the desktop launcher should stop, from the pages connected to it |
 | `Resources/Strings.resx` | Every piece of text both editions display ([localization](15-localization.md)) |
 
