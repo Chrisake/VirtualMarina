@@ -170,7 +170,7 @@
     <value>Land</value>
   </data>
   <data name="ToolLandTip">
-    <value>Draw a quay, a lawn or a breakwater</value>
+    <value>Draw a quay, a lawn, a breakwater, a plain area or a building</value>
   </data>
   <data name="ToolPier">
     <value>Piers</value>
@@ -1098,10 +1098,10 @@ Change the pattern and try again.</value>
   </data>
   <!-- Look: the mainland -->
   <data name="LandBuilding">
-    <value>Town walls</value>
+    <value>Building walls</value>
   </data>
   <data name="LandRoof">
-    <value>Town roofs</value>
+    <value>Building roofs</value>
   </data>
   <!-- Cameras panel -->
   <data name="ToolCameras">

@@ -276,6 +276,12 @@
   <data name="LandKindGrass">
     <value>Γκαζόν ή πάρκο</value>
   </data>
+  <data name="LandKindPlainArea">
+    <value>Απλή περιοχή</value>
+  </data>
+  <data name="LandKindBuilding">
+    <value>Κτήριο</value>
+  </data>
   <data name="SceneryNone">
     <value>Γυμνό έδαφος</value>
   </data>
@@ -801,6 +807,12 @@
   <data name="ErrorBerthUnknownLandArea">
     <value>Η θέση «{0}» αναφέρεται σε άγνωστη χερσαία περιοχή «{1}».</value>
   </data>
+  <data name="ErrorBerthOnClosedLand">
+    <value>Η θέση «{0}» δεν μπορεί να βρίσκεται στη χερσαία περιοχή «{1}»: σε αυτό το είδος περιοχής δεν τοποθετούνται θέσεις.</value>
+  </data>
+  <data name="ErrorLandTakesNoBerths">
+    <value>Δεν μπορούν να τοποθετηθούν θέσεις στην περιοχή «{0}».</value>
+  </data>
   <data name="ErrorNullDivider">
     <value>Ο κατάλογος Dividers περιέχει κενή εγγραφή.</value>
   </data>
@@ -890,6 +902,12 @@
   </data>
   <data name="NewBreakwaterName">
     <value>Κυματοθραύστης {0}</value>
+  </data>
+  <data name="NewPlainAreaName">
+    <value>Απλή περιοχή {0}</value>
+  </data>
+  <data name="NewBuildingName">
+    <value>Κτήριο {0}</value>
   </data>
   <data name="FileFilterDesign">
     <value>Σχέδιο μαρίνας (*.marina.json)</value>

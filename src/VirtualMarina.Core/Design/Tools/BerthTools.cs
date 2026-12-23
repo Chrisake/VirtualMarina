@@ -1,4 +1,5 @@
 using System.Numerics;
+using VirtualMarina.Core.Api;
 using VirtualMarina.Core.Domain;
 using VirtualMarina.Core.Geometry;
 using VirtualMarina.Core.Input;
@@ -142,6 +143,12 @@ internal sealed class LandBerthTool : DraftTool
         {
             // The land under the pointer was found when it moved here; a click is the pointer coming to rest.
             if (_hovered is not { } land) return;
+            if (BerthMovePlanner.ClosedLand(Marina, land, pointer) is { } closed)
+            {
+                Designer.ReportFailure(DesignTool.AddLandBerths.GetDisplayName(), new InvalidOperationException(Strings.Format(Strings.ErrorLandTakesNoBerths, closed.DisplayName)));
+                return;
+            }
+
             _landId = land.Id;
             AddPoint(pointer);
             return;
@@ -185,7 +192,7 @@ internal sealed class LandBerthTool : DraftTool
         var length = Designer.BerthLength;
         var width = Designer.BerthWidth;
         var preview = Berth.OnLand("preview", land.Id, center, heading, length, width);
-        overlay.Pad(preview, y, land.Contains(center) ? OverlayColors.BerthPreview : OverlayColors.Invalid with { W = 0.5f });
+        overlay.Pad(preview, y, land.Contains(center) && BerthMovePlanner.ClosedLand(Marina, land, center) is null ? OverlayColors.BerthPreview : OverlayColors.Invalid with { W = 0.5f });
 
         // An arrow out of the spot, the way the bow points.
         var nose = center + preview.Forward * (length * 0.5f + 1.5f);

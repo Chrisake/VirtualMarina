@@ -287,6 +287,9 @@ internal sealed class DesignPicker
 
     private bool HitsLand(Ray ray, LandArea land, out float distance)
     {
+        // A building is clicked where it is seen: on its walls and roof, not on the ground it hides.
+        if (land.Kind == LandKind.Building) return BuildingMesh.Hit(ray, land, out distance);
+
         if (!ray.IntersectHorizontalPlane(land.Height, out distance)) return false;
         var point = MarinaMath.ToPlan(ray.GetPoint(distance));
         var (min, max) = Bounds(land);

@@ -1920,7 +1920,7 @@ What is drawn on the mainland behind the shore, so the marina does not sit in an
 
 `sealed record LandArea`
 
-A flat piece of land such as a quay, breakwater or lawn: a polygon outline in plan coordinates with one top height for the whole area. Land berths (`Berth.OnLand`) can be placed on it for boats stored or maintained ashore.
+A flat piece of land such as a quay, breakwater or lawn: a polygon outline in plan coordinates with one top height for the whole area. Land berths (`Berth.OnLand`) can be placed on it for boats stored or maintained ashore, unless its kind takes none (`LandArea.AllowsBerths`).
 
 The outline may be convex or concave, in either winding order, but its edges must not cross. Don't repeat the first point at the end.
 
@@ -1933,6 +1933,7 @@ The outline may be convex or concave, in either winding order, but its edges mus
 | `IReadOnlyList<Vector2> Points { get; init; }` | Outline in plan coordinates (X = world X, Y = world Z). The last point connects back to the first. The record keeps its own copy, so changing the list it was given later changes nothing; null reads as empty. |
 | `float Height { get; init; }` | Height of the top surface above the water, in meters, over the whole area. |
 | `LandKind Kind { get; init; }` | Surface type. |
+| `bool AllowsBerths { get; }` | True when land berths can be placed on the area; false for a `LandKind.PlainArea` and a `LandKind.Building`. |
 | `IReadOnlyList<LandTree> Trees { get; init; }` | Trees standing on the area (usually lawns). Their positions are part of the layout, so they never move between sessions; generate them once with `LandArea.GenerateTrees` or the designer. |
 | `IReadOnlyDictionary<string, string> Metadata { get; init; }` | Read-only string attributes the host application attaches to this land area, e.g. its own key or a contract reference. Saved to and loaded from a marina file, and never read by the visualizer. |
 | `string DisplayName { get; }` | `LandArea.Name` when set, otherwise `LandArea.Id`. |
@@ -1966,6 +1967,8 @@ Surface of a `LandArea`; controls how it is drawn.
 | `Quay` = 0 | Paved quay or pier head: a solid light concrete block. |
 | `Breakwater` = 1 | Rubble-mound breakwater: the area is filled with a pile of rocks sloping down to the water. |
 | `Grass` = 2 | Lawn or park: a solid green block. |
+| `PlainArea` = 3 | Plain ground with no particular use: a solid earth-colored block. No berths can be placed on it. |
+| `Building` = 4 | A building whose walls follow the outline, standing on the land height. No berths can be placed on it. |
 
 <a id="landtree"></a>
 ### LandTree
@@ -2460,13 +2463,13 @@ These are drawn as strokes rather than set in a real font: the labels lie flat o
 
 `static class LandMeshFactory`
 
-World-space meshes for the ground: solid slabs for quays and lawns, rock piles for breakwaters, and the mainland behind a `Shoreline`.
+World-space meshes for the ground: solid slabs for quays and lawns, rock piles for breakwaters, buildings, and the mainland behind a `Shoreline`.
 
 | Member | Description |
 |---|---|
 | `const float WallDepth = 3f` | How far land walls reach below the water surface, in meters. |
-| `static MeshData Create(int id, LandArea area, LandStyle? style = null)` | The mesh for a land area: a rock pile for `LandKind.Breakwater`, otherwise a solid slab; plus its trees. |
-| `static MeshData CreateGround(int id, LandArea area, LandStyle? style = null)` | The ground of a land area on its own, without its trees: a rock pile for `LandKind.Breakwater`, otherwise a solid slab. |
+| `static MeshData Create(int id, LandArea area, LandStyle? style = null)` | The mesh for a land area: a rock pile for `LandKind.Breakwater`, otherwise a solid slab, with a building on it for `LandKind.Building`; plus its trees. |
+| `static MeshData CreateGround(int id, LandArea area, LandStyle? style = null)` | The ground of a land area on its own, without its trees: a rock pile for `LandKind.Breakwater`, otherwise a solid slab, with a building on it for `LandKind.Building`. |
 | `static MeshData CreateRockPile(int id, LandArea area, LandStyle? style = null)` | A rubble mound: the area filled with irregular rocks (low-poly squashed spheres), reaching the land height in the middle and sloping down to the water along the outline, over a dark core that hides the gaps between rocks. |
 | `static MeshData CreateShoreline(int id, Shoreline shoreline, LandStyle? style = null)` | The mainland behind the marina: the shoreline's shape as one slab, with whatever scenery it asks for scattered in a band along the coast. |
 | `static MeshData CreateShorelineGround(int id, Shoreline shoreline, LandStyle? style = null)` | The mainland's ground on its own, without whatever is scattered over it. |
@@ -2986,7 +2989,7 @@ Colors of land areas and their trees (`MarinaStyle.Land`). Changing them rebuild
 | `ColorRgba TrunkColor { get; set; }` | Tree trunks. |
 | `ColorRgba PalmColor { get; set; }` | Fronds of palms. |
 | `ColorRgba BlossomColor { get; set; }` | Blossom of cherry trees (`TreeShape.Cherry`). |
-| `ColorRgba BuildingColor { get; set; }` | Walls of the buildings in a `HinterlandScenery.Town` behind the shore. |
+| `ColorRgba BuildingColor { get; set; }` | Walls of buildings: `LandKind.Building` land areas, and a `HinterlandScenery.Town` behind the shore. |
 | `ColorRgba RoofColor { get; set; }` | Roofs of those buildings. |
 | `bool ShowTrees { get; set; }` | Draw the trees of land areas (`LandArea.Trees`). Default true. |
 

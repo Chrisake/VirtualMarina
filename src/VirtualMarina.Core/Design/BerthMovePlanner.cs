@@ -96,10 +96,23 @@ internal static class BerthMovePlanner
             .Where(divider => before.Where((berth, i) => BerthPlanner.Separates(divider, berth) && !BerthPlanner.Separates(divider, after[i])).Any())
             .ToArray();
 
-    private static string? ProblemAshore(MarinaVisualizer marina, Berth berth, Berth moved) =>
-        marina.GetLandArea(berth.LandAreaId!) is { } land && land.Contains(berth.Center) && !land.Contains(moved.Center)
-            ? Strings.Format(Strings.ErrorMoveOffLand, berth.Id)
+    /// <summary>
+    /// What keeps a berth ashore from standing at a spot of <paramref name="land"/>: the land itself when it takes no berths, or
+    /// an area that takes none lying over it there, such as a building on a quay. Null when nothing does.
+    /// </summary>
+    public static LandArea? ClosedLand(MarinaVisualizer marina, LandArea land, Vector2 position) =>
+        land.AllowsBerths
+            ? marina.GetLandAreas().FirstOrDefault(other => !other.AllowsBerths && other.Height >= land.Height - 0.01f && other.Contains(position))
+            : land;
+
+    private static string? ProblemAshore(MarinaVisualizer marina, Berth berth, Berth moved)
+    {
+        if (marina.GetLandArea(berth.LandAreaId!) is not { } land) return null;
+        if (land.Contains(berth.Center) && !land.Contains(moved.Center)) return Strings.Format(Strings.ErrorMoveOffLand, berth.Id);
+        return ClosedLand(marina, land, moved.Center) is { } closed && !closed.Contains(berth.Center)
+            ? Strings.Format(Strings.ErrorMoveOnto, berth.Id, closed.DisplayName)
             : null;
+    }
 
     private static string? ProblemAfloat(MarinaVisualizer marina, Berth berth, Berth moved, bool leavePier)
     {

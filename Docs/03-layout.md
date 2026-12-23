@@ -230,6 +230,10 @@ var lawn = new LandArea("lawn", new OrientedRect(new Vector2(95, -24), new Vecto
 | `Quay` (default) | Solid light concrete block: flat top at `Height`, walls down into the water |
 | `Grass` | Solid green block |
 | `Breakwater` | Rubble mound: the outline is filled with irregular rocks that reach `Height` in the middle and slope down to the water at the edges |
+| `PlainArea` | Solid earth-colored block (a shade between `Style.Land.QuayColor` and `GrassBankColor`). Takes no berths |
+| `Building` | A building on the slab: its walls follow the outline and rise from `Height`, one to three storeys by its area, with windows, a door and a roof (hipped over four corners, flat otherwise) in `Style.Land.BuildingColor` and `RoofColor`. Its trees, if any, are not drawn. Takes no berths |
+
+`LandArea.AllowsBerths` is false for `PlainArea` and `Building`. A layout, `AddBerth` or `UpdateBerth` that puts a land berth on one is refused with a `MarinaLayoutException`, and so is `UpdateLandArea` when it turns an area with berths on it into one.
 
 Each land area gets its own world-space mesh (`MeshIds.ForLand(slot)`, built by `LandMeshFactory`), built when the layout is loaded or the land area is added or updated. Land areas themselves aren't clickable; read them with `GetLandArea(id)` and `GetLandAreas()`, and change them with `AddLandArea`, `UpdateLandArea` and `RemoveLandArea`.
 

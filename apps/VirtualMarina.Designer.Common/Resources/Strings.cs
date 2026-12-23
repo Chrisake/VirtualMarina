@@ -134,7 +134,7 @@ internal static class Strings
     /// <summary>"Land"</summary>
     internal static string ToolLand => Get("ToolLand");
 
-    /// <summary>"Draw a quay, a lawn or a breakwater"</summary>
+    /// <summary>"Draw a quay, a lawn, a breakwater, a plain area or a building"</summary>
     internal static string ToolLandTip => Get("ToolLandTip");
 
     /// <summary>"Piers"</summary>
@@ -1014,10 +1014,10 @@ internal static class Strings
 
     // ---- Look: the mainland --------------------------------------------------------------------------
 
-    /// <summary>"Town walls"</summary>
+    /// <summary>"Building walls"</summary>
     internal static string LandBuilding => Get("LandBuilding");
 
-    /// <summary>"Town roofs"</summary>
+    /// <summary>"Building roofs"</summary>
     internal static string LandRoof => Get("LandRoof");
 
     // ---- Cameras panel -------------------------------------------------------------------------------

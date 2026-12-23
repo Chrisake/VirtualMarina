@@ -278,6 +278,12 @@ internal static class Strings
     /// <summary>"Lawn or park"</summary>
     internal static string LandKindGrass => Get("LandKindGrass");
 
+    /// <summary>"Plain area"</summary>
+    internal static string LandKindPlainArea => Get("LandKindPlainArea");
+
+    /// <summary>"Building"</summary>
+    internal static string LandKindBuilding => Get("LandKindBuilding");
+
     // ---- Hinterland scenery --------------------------------------------------------------------------
 
     /// <summary>"Bare ground"</summary>
@@ -819,6 +825,12 @@ internal static class Strings
     /// <summary>"Berth '{0}' references unknown land area '{1}'."</summary>
     internal static string ErrorBerthUnknownLandArea => Get("ErrorBerthUnknownLandArea");
 
+    /// <summary>"Berth '{0}' cannot be on land area '{1}': no berths can be placed on that kind of area."</summary>
+    internal static string ErrorBerthOnClosedLand => Get("ErrorBerthOnClosedLand");
+
+    /// <summary>"No berths can be placed on {0}."</summary>
+    internal static string ErrorLandTakesNoBerths => Get("ErrorLandTakesNoBerths");
+
     /// <summary>"Dividers contains a null entry."</summary>
     internal static string ErrorNullDivider => Get("ErrorNullDivider");
 
@@ -912,6 +924,12 @@ internal static class Strings
 
     /// <summary>"Breakwater {0}"</summary>
     internal static string NewBreakwaterName => Get("NewBreakwaterName");
+
+    /// <summary>"Plain area {0}"</summary>
+    internal static string NewPlainAreaName => Get("NewPlainAreaName");
+
+    /// <summary>"Building {0}"</summary>
+    internal static string NewBuildingName => Get("NewBuildingName");
 
     // ---- File dialogs -----------------------------------------------------------------------------------
 

@@ -29,6 +29,8 @@ public sealed partial class MarinaDesigner
             {
                 LandKind.Grass => ("lawn", Strings.NewLawnName),
                 LandKind.Breakwater => ("breakwater", Strings.NewBreakwaterName),
+                LandKind.PlainArea => ("plain", Strings.NewPlainAreaName),
+                LandKind.Building => ("building", Strings.NewBuildingName),
                 _ => ("quay", Strings.NewQuayName),
             };
             var id = DesignNaming.NextId(prefix + "-", Marina.GetLandAreas().Select(l => l.Id));
@@ -360,10 +362,14 @@ public sealed partial class MarinaDesigner
     /// <param name="position">Center of the spot, in plan coordinates.</param>
     /// <param name="headingDegrees">Direction the stored boat's bow points; null uses <see cref="LandBerthHeading"/>.</param>
     /// <exception cref="KeyNotFoundException">No land area has this id.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The land area takes no berths (<see cref="LandArea.AllowsBerths"/>), or one that takes none lies over it at this spot.
+    /// </exception>
     public Berth? CreateLandBerth(string landAreaId, Vector2 position, float? headingDegrees = null)
     {
         ArgumentNullException.ThrowIfNull(landAreaId);
         var land = Marina.GetLandArea(landAreaId) ?? throw new KeyNotFoundException(Strings.Format(Strings.ErrorLandNotFound, landAreaId));
+        if (BerthMovePlanner.ClosedLand(Marina, land, position) is { } closed) throw new InvalidOperationException(Strings.Format(Strings.ErrorLandTakesNoBerths, closed.DisplayName));
 
         using (BeginUpdate())
         {

@@ -202,10 +202,15 @@ public sealed record MarinaLayout
         return landIds;
     }
 
+    /// <summary>The ids of the land areas no berth can be placed on.</summary>
+    private HashSet<string> LandWithoutBerths() =>
+        new(LandAreas.Where(land => land is { AllowsBerths: false }).Select(land => land.Id), StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Checks each berth, that no two share an id, and that each names a pier or land area that exists. Returns the ids seen.</summary>
     private HashSet<string> ValidateBerths(List<string> errors, HashSet<string> pierIds, HashSet<string> landIds)
     {
         var berthIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var closedLand = LandWithoutBerths();
         foreach (var berth in Berths)
         {
             if (berth is null)
@@ -218,6 +223,7 @@ public sealed record MarinaLayout
             if (!berthIds.Add(berth.Id)) errors.Add(Strings.Format(Strings.ErrorDuplicateBerth, berth.Id));
             if (berth.PierId is not null && !pierIds.Contains(berth.PierId)) errors.Add(Strings.Format(Strings.ErrorBerthUnknownPier, berth.Id, berth.PierId));
             if (berth.LandAreaId is not null && !landIds.Contains(berth.LandAreaId)) errors.Add(Strings.Format(Strings.ErrorBerthUnknownLandArea, berth.Id, berth.LandAreaId));
+            if (berth.LandAreaId is not null && closedLand.Contains(berth.LandAreaId)) errors.Add(Strings.Format(Strings.ErrorBerthOnClosedLand, berth.Id, berth.LandAreaId));
         }
 
         return berthIds;

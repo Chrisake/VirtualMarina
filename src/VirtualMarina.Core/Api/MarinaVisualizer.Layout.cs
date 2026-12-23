@@ -404,6 +404,10 @@ public sealed partial class MarinaVisualizer
         var sameOutline = existing is not null && existing.Points.SequenceEqual(landArea.Points);
         ThrowIfInvalid(landArea.Validate(checkOutline: !sameOutline));
         if (existing is null) throw new KeyNotFoundException(Strings.Format(Strings.ErrorLandNotFound, landArea.Id));
+        if (!landArea.AllowsBerths && BerthsOfLandArea(existing.Id).FirstOrDefault() is { } ashore)
+        {
+            throw new MarinaLayoutException(new[] { Strings.Format(Strings.ErrorBerthOnClosedLand, ashore.Id, existing.Id) });
+        }
 
         var updated = landArea with { Id = existing.Id };
         _landAreas[existing.Id] = updated;
@@ -783,9 +787,10 @@ public sealed partial class MarinaVisualizer
             errors.Add(Strings.Format(Strings.ErrorBerthUnknownPier, berth.Id, berth.PierId));
         }
 
-        if (!string.IsNullOrWhiteSpace(berth.LandAreaId) && !_landAreas.ContainsKey(berth.LandAreaId))
+        if (!string.IsNullOrWhiteSpace(berth.LandAreaId))
         {
-            errors.Add(Strings.Format(Strings.ErrorBerthUnknownLandArea, berth.Id, berth.LandAreaId));
+            if (!_landAreas.TryGetValue(berth.LandAreaId, out var land)) errors.Add(Strings.Format(Strings.ErrorBerthUnknownLandArea, berth.Id, berth.LandAreaId));
+            else if (!land.AllowsBerths) errors.Add(Strings.Format(Strings.ErrorBerthOnClosedLand, berth.Id, berth.LandAreaId));
         }
 
         ThrowIfInvalid(errors);

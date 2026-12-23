@@ -34,7 +34,7 @@
       "type": "string", "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
     },
     "metadata": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Host-owned strings; never read by the library." },
-    "landKind": { "enum": [ "Quay", "Breakwater", "Grass" ] },
+    "landKind": { "enum": [ "Quay", "Breakwater", "Grass", "PlainArea", "Building" ] },
     "hinterlandScenery": { "enum": [ "None", "Countryside", "Fields", "Town" ] },
     "treeShape": { "enum": [ "Broadleaf", "Conifer", "Palm", "Cypress", "Cherry" ] },
     "pierType": { "enum": [ "FloatingWooden", "FloatingConcrete", "Concrete" ] },

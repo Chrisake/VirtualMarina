@@ -15,6 +15,12 @@ public enum LandKind
 
     /// <summary>Lawn or park: a solid green block.</summary>
     Grass = 2,
+
+    /// <summary>Plain ground with no particular use: a solid earth-colored block. No berths can be placed on it.</summary>
+    PlainArea = 3,
+
+    /// <summary>A building whose walls follow the outline, standing on the land height. No berths can be placed on it.</summary>
+    Building = 4,
 }
 
 /// <summary>Shape of a <see cref="LandTree"/>.</summary>
@@ -47,7 +53,8 @@ public readonly record struct LandTree(Vector2 Position, float Height, float Cro
 
 /// <summary>
 /// A flat piece of land such as a quay, breakwater or lawn: a polygon outline in plan coordinates with one top height
-/// for the whole area. Land berths (<see cref="Berth.OnLand"/>) can be placed on it for boats stored or maintained ashore.
+/// for the whole area. Land berths (<see cref="Berth.OnLand"/>) can be placed on it for boats stored or maintained ashore,
+/// unless its kind takes none (<see cref="AllowsBerths"/>).
 /// </summary>
 /// <remarks>
 /// The outline may be convex or concave, in either winding order, but its edges must not cross. Don't repeat the first
@@ -108,6 +115,11 @@ public sealed record LandArea
 
     /// <summary>Surface type.</summary>
     public LandKind Kind { get; init; }
+
+    /// <summary>
+    /// True when land berths can be placed on the area; false for a <see cref="LandKind.PlainArea"/> and a <see cref="LandKind.Building"/>.
+    /// </summary>
+    public bool AllowsBerths => Kind is not (LandKind.PlainArea or LandKind.Building);
 
     /// <summary>
     /// Trees standing on the area (usually lawns). Their positions are part of the layout, so they never move between sessions; generate

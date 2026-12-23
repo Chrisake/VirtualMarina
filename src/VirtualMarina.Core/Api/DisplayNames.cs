@@ -65,6 +65,8 @@ public static class DisplayNames
         LandKind.Quay => Strings.LandKindQuay,
         LandKind.Breakwater => Strings.LandKindBreakwater,
         LandKind.Grass => Strings.LandKindGrass,
+        LandKind.PlainArea => Strings.LandKindPlainArea,
+        LandKind.Building => Strings.LandKindBuilding,
         _ => kind.ToString(),
     };
 

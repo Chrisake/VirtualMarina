@@ -1285,6 +1285,7 @@ sealed record VirtualMarina.Core.Domain.LandArea : IEquatable<VirtualMarina.Core
     IReadOnlyList<VirtualMarina.Core.Domain.LandTree> Trees { get; init; }
     ValueTuple<Vector2, Vector2> GetAxisAlignedBounds()
     VirtualMarina.Core.Domain.LandKind Kind { get; init; }
+    bool AllowsBerths { get; }
     bool Contains(Vector2 point)
     bool Equals(VirtualMarina.Core.Domain.LandArea? other)
     float Area { get; }
@@ -1306,7 +1307,9 @@ sealed class VirtualMarina.Core.Domain.LandAreaBuilder
 
 enum VirtualMarina.Core.Domain.LandKind : IComparable, IConvertible, IFormattable, ISpanFormattable
     Breakwater = 1
+    Building = 4
     Grass = 2
+    PlainArea = 3
     Quay = 0
 
 readonly record struct VirtualMarina.Core.Domain.LandTree : IEquatable<VirtualMarina.Core.Domain.LandTree>

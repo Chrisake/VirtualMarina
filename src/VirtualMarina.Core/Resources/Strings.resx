@@ -297,6 +297,12 @@
   <data name="LandKindGrass">
     <value>Lawn or park</value>
   </data>
+  <data name="LandKindPlainArea">
+    <value>Plain area</value>
+  </data>
+  <data name="LandKindBuilding">
+    <value>Building</value>
+  </data>
   <!-- Hinterland scenery -->
   <data name="SceneryNone">
     <value>Bare ground</value>
@@ -953,6 +959,14 @@
     <value>Berth '{0}' references unknown land area '{1}'.</value>
     <comment>{0} = berth id, {1} = the land area id it names. A validation or file error shown to the user.</comment>
   </data>
+  <data name="ErrorBerthOnClosedLand">
+    <value>Berth '{0}' cannot be on land area '{1}': no berths can be placed on that kind of area.</value>
+    <comment>{0} = berth id, {1} = land area id. A validation or file error shown to the user.</comment>
+  </data>
+  <data name="ErrorLandTakesNoBerths">
+    <value>No berths can be placed on {0}.</value>
+    <comment>{0} = the name of the land area.</comment>
+  </data>
   <data name="ErrorNullDivider">
     <value>Dividers contains a null entry.</value>
     <comment>A validation or file error shown to the user.</comment>
@@ -1072,6 +1086,14 @@
   <data name="NewBreakwaterName">
     <value>Breakwater {0}</value>
     <comment>Name given to a new breakwater; {0} = its number. Stored in the design.</comment>
+  </data>
+  <data name="NewPlainAreaName">
+    <value>Plain area {0}</value>
+    <comment>Name given to a new plain area; {0} = its number. Stored in the design.</comment>
+  </data>
+  <data name="NewBuildingName">
+    <value>Building {0}</value>
+    <comment>Name given to a new building; {0} = its number. Stored in the design.</comment>
   </data>
   <data name="FileFilterDesign">
     <value>Marina design (*.marina.json)</value>

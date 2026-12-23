@@ -6,7 +6,7 @@ using VirtualMarina.Core.Rendering;
 namespace VirtualMarina.Core.Geometry;
 
 /// <summary>
-/// World-space meshes for the ground: solid slabs for quays and lawns, rock piles for breakwaters, and the mainland
+/// World-space meshes for the ground: solid slabs for quays and lawns, rock piles for breakwaters, buildings, and the mainland
 /// behind a <see cref="Shoreline"/>.
 /// </summary>
 public static class LandMeshFactory
@@ -14,7 +14,7 @@ public static class LandMeshFactory
     /// <summary>How far land walls reach below the water surface, in meters.</summary>
     public const float WallDepth = 3f;
 
-    /// <summary>The mesh for a land area: a rock pile for <see cref="LandKind.Breakwater"/>, otherwise a solid slab; plus its trees.</summary>
+    /// <summary>The mesh for a land area: a rock pile for <see cref="LandKind.Breakwater"/>, otherwise a solid slab, with a building on it for <see cref="LandKind.Building"/>; plus its trees.</summary>
     /// <param name="id">Mesh id (see <see cref="MeshIds.ForLand"/>).</param>
     /// <param name="area">The land area. Vertices are in world space, so the mesh is drawn with an identity transform.</param>
     /// <param name="style">Colors and tree visibility; the defaults when null.</param>
@@ -34,7 +34,7 @@ public static class LandMeshFactory
 
     /// <summary>
     /// The ground of a land area on its own, without its trees: a rock pile for <see cref="LandKind.Breakwater"/>,
-    /// otherwise a solid slab.
+    /// otherwise a solid slab, with a building on it for <see cref="LandKind.Building"/>.
     /// </summary>
     /// <param name="id">Mesh id (see <see cref="MeshIds.ForLand"/>).</param>
     /// <param name="area">The land area. Vertices are in world space.</param>
@@ -60,7 +60,7 @@ public static class LandMeshFactory
         ArgumentNullException.ThrowIfNull(area);
         style ??= new LandStyle();
         var b = new MeshBuilder();
-        if (style.ShowTrees)
+        if (style.ShowTrees && area.Kind != LandKind.Building)
         {
             var trees = new List<RenderObject>();
             AddTreeInstances(trees, area.Trees, area.Height, style);
@@ -80,7 +80,7 @@ public static class LandMeshFactory
     }
 
     /// <summary>
-    /// What a visualizer draws as a land area's own mesh: the slab, or for a breakwater the dark core its rocks stand on.
+    /// What a visualizer draws as a land area's own mesh: the slab with any building on it, or for a breakwater the dark core its rocks stand on.
     /// The rocks and trees come from <see cref="CreateSceneryInstances"/>.
     /// </summary>
     internal static MeshData CreateGroundBase(int id, LandArea area, LandStyle style)
@@ -95,7 +95,9 @@ public static class LandMeshFactory
     {
         var output = new List<RenderObject>();
         if (area.Kind == LandKind.Breakwater) output.AddRange(CreateRockInstances(area, style));
-        if (style.ShowTrees) AddTreeInstances(output, area.Trees, area.Height, style);
+
+        // Land turned into a building keeps its trees, in case it is turned back, but they would stand inside the walls.
+        if (style.ShowTrees && area.Kind != LandKind.Building) AddTreeInstances(output, area.Trees, area.Height, style);
         return output.ToArray();
     }
 
@@ -110,13 +112,24 @@ public static class LandMeshFactory
         else
         {
             AddSlab(b, area, style);
+            if (area.Kind == LandKind.Building) BuildingMesh.Add(b, area, style);
         }
     }
 
+    /// <summary>The colors of the top and the sides of a slab of land.</summary>
+    private static (Vector3 Top, Vector3 Wall) SlabColors(LandKind kind, LandStyle style) => kind switch
+    {
+        LandKind.Grass => (style.GrassColor.ToVector3(), style.GrassBankColor.ToVector3()),
+
+        // Bare ground: between paving and earth, so it follows the colors chosen for both.
+        LandKind.PlainArea => (Vector3.Lerp(style.QuayColor.ToVector3(), style.GrassBankColor.ToVector3(), 0.5f), style.GrassBankColor.ToVector3()),
+        _ => (style.QuayColor.ToVector3(), style.QuayWallColor.ToVector3()),
+    };
+
     private static void AddSlab(MeshBuilder b, LandArea area, LandStyle style)
     {
-        var (top, wall) = area.Kind == LandKind.Grass ? (style.GrassColor, style.GrassBankColor) : (style.QuayColor, style.QuayWallColor);
-        AddPrism(b, area.Points, -WallDepth, area.Height, top.ToVector3(), wall.ToVector3());
+        var (top, wall) = SlabColors(area.Kind, style);
+        AddPrism(b, area.Points, -WallDepth, area.Height, top, wall);
     }
 
     /// <summary>
@@ -441,8 +454,8 @@ public static class LandMeshFactory
 
     private static void AddShorelineGround(MeshBuilder b, Shoreline shoreline, IReadOnlyList<Vector2> outline, LandStyle style)
     {
-        var (top, wall) = shoreline.Kind == LandKind.Grass ? (style.GrassColor, style.GrassBankColor) : (style.QuayColor, style.QuayWallColor);
-        AddPrism(b, outline, -WallDepth, ShorelineGroundHeight(shoreline), top.ToVector3(), wall.ToVector3());
+        var (top, wall) = SlabColors(shoreline.Kind, style);
+        AddPrism(b, outline, -WallDepth, ShorelineGroundHeight(shoreline), top, wall);
     }
 
     /// <summary>
@@ -671,7 +684,7 @@ public static class LandMeshFactory
     }
 
     /// <summary>Flat top and vertical walls of a (possibly concave) outline.</summary>
-    private static void AddPrism(MeshBuilder b, IReadOnlyList<Vector2> points, float bottom, float top, Vector3 topColor, Vector3 wallColor)
+    internal static void AddPrism(MeshBuilder b, IReadOnlyList<Vector2> points, float bottom, float top, Vector3 topColor, Vector3 wallColor)
     {
         foreach (var (i0, i1, i2) in PolygonMath.Triangulate(points))
         {

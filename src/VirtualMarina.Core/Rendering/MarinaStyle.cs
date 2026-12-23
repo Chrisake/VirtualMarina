@@ -150,7 +150,7 @@ public sealed class LandStyle : StyleSection
     /// <summary>Blossom of cherry trees (<see cref="Domain.TreeShape.Cherry"/>).</summary>
     public ColorRgba BlossomColor { get => _blossom; set => SetField(ref _blossom, value); }
 
-    /// <summary>Walls of the buildings in a <see cref="Domain.HinterlandScenery.Town"/> behind the shore.</summary>
+    /// <summary>Walls of buildings: <see cref="Domain.LandKind.Building"/> land areas, and a <see cref="Domain.HinterlandScenery.Town"/> behind the shore.</summary>
     public ColorRgba BuildingColor { get => _building; set => SetField(ref _building, value); }
 
     /// <summary>Roofs of those buildings.</summary>

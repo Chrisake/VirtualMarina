@@ -10,7 +10,7 @@ namespace VirtualMarina.Designer;
 public static class DesignerChoices
 {
     /// <summary>What a land area can be made of.</summary>
-    public static IReadOnlyList<LandKind> LandKinds { get; } = [LandKind.Quay, LandKind.Grass, LandKind.Breakwater];
+    public static IReadOnlyList<LandKind> LandKinds { get; } = [LandKind.Quay, LandKind.Grass, LandKind.Breakwater, LandKind.PlainArea, LandKind.Building];
 
     /// <summary>Which sides of a pier take boats.</summary>
     public static IReadOnlyList<PierSides> BerthingSides { get; } =

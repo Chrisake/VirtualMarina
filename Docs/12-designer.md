@@ -150,7 +150,7 @@ While drawing, the view shows a preview on top of everything: outline and rubber
 
 | Property | Used by | Default |
 |---|---|---|
-| `LandKind` (`Quay`, `Grass`, `Breakwater`) | `DrawLandArea` | `Quay` |
+| `LandKind` (`Quay`, `Grass`, `Breakwater`, `PlainArea`, `Building`) | `DrawLandArea` | `Quay` |
 | `LandHeight` | `DrawLandArea` | 1 m |
 | `TreeDensity` (trees per 1000 m², 0–100) | `PlantTrees`, new lawns | 8 |
 | `PierType` | `DrawPier` | `FloatingWooden` |
@@ -204,11 +204,11 @@ designer.RemoveDividers("A", PierSide.Left, along: 10f);                 // take
 
 ### Land berths
 
-`AddLandBerths` puts a boat ashore (`Berth.OnLand`): the first click sets the spot on a land area, the second aims the bow (Shift snaps to 15°). Clicking the same spot twice uses `LandBerthHeading`, so a whole boatyard can be laid out in one direction with single double-clicks. The preview shows the footprint and an arrow along the bow; it turns red when the spot falls outside the land area. Land berths are `BerthWidth` × `BerthLength` and take part in selection, status and tooltips like any other berth.
+`AddLandBerths` puts a boat ashore (`Berth.OnLand`): the first click sets the spot on a land area, the second aims the bow (Shift snaps to 15°). Clicking the same spot twice uses `LandBerthHeading`, so a whole boatyard can be laid out in one direction with single double-clicks. The preview shows the footprint and an arrow along the bow; it turns red when the spot falls outside the land area or where no berths can be placed. A `PlainArea` or a `Building` takes none, also where it lies over a quay: a click there is reported through `ActionFailed`, `CreateLandBerth` throws, and a berth cannot be moved onto it. Land berths are `BerthWidth` × `BerthLength` and take part in selection, status and tooltips like any other berth.
 
 ### Trees
 
-`PlantTrees` works on lawns (`LandKind.Grass`) only; clicking a quay or breakwater does nothing. Every click **replaces** the lawn's trees with a new random scattering at `TreeDensity` (the "Tree coverage" slider in the panels), kept clear of the land berths on it. Ctrl+click or a right-click removes them. From code: `PlantTrees(landAreaId, density)` and `RemoveTrees(landAreaId)` (which works on any land area). A new lawn is planted at `TreeDensity` as it is drawn. Positions are stored in `LandArea.Trees`, so trees never move between sessions.
+`PlantTrees` works on lawns (`LandKind.Grass`) only; clicking any other land does nothing. Every click **replaces** the lawn's trees with a new random scattering at `TreeDensity` (the "Tree coverage" slider in the panels), kept clear of the land berths on it. Ctrl+click or a right-click removes them. From code: `PlantTrees(landAreaId, density)` and `RemoveTrees(landAreaId)` (which works on any land area). A new lawn is planted at `TreeDensity` as it is drawn. Positions are stored in `LandArea.Trees`, so trees never move between sessions.
 
 ### Renaming
 
@@ -351,7 +351,7 @@ its height, surface and scenery.
 
 | Element | Name | Set by |
 |---|---|---|
-| Land area | `quay-1`, `lawn-1`, `breakwater-1`, ... ("Quay 1", ...) | |
+| Land area | `quay-1`, `lawn-1`, `breakwater-1`, `plain-1`, `building-1`, ... ("Quay 1", ...) | |
 | Pier | Id: the first free letter `A`–`Z`, then `D27`, ... Name: `PierNamePattern` | `PierNamePattern`, default `Pier {pier}` |
 | Berth | `A-L01`, `A-R01`, ... | `BerthNaming` |
 | Land berth | `yard-01`, ... | `BerthNaming.LandPattern` |

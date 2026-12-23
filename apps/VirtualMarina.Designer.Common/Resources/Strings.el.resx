@@ -163,7 +163,7 @@
     <value>Ξηρά</value>
   </data>
   <data name="ToolLandTip">
-    <value>Σχεδιάστε κρηπίδωμα, γκαζόν ή κυματοθραύστη</value>
+    <value>Σχεδιάστε κρηπίδωμα, γκαζόν, κυματοθραύστη, απλή περιοχή ή κτήριο</value>
   </data>
   <data name="ToolPier">
     <value>Προβλήτες</value>
@@ -1026,10 +1026,10 @@
     <value>{0} δ.</value>
   </data>
   <data name="LandBuilding">
-    <value>Τοίχοι σπιτιών</value>
+    <value>Τοίχοι κτηρίων</value>
   </data>
   <data name="LandRoof">
-    <value>Στέγες σπιτιών</value>
+    <value>Στέγες κτηρίων</value>
   </data>
   <data name="ToolCameras">
     <value>Κάμερες</value>
