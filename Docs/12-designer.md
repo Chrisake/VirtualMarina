@@ -468,10 +468,23 @@ If the pixel size is already known, set `ReferenceImageMetersPerPixel` directly 
 | `ReferenceImageOpacity` | 0–1, default 0.6 |
 | `ReferenceImageVisible` | Show or hide the image (it is shown whether or not the designer is active) |
 | `ReferenceImageAboveScene` | True (default): drawn over land, piers and boats. False: lies on the water, hidden by structures |
+| `ReferenceImageZoomsWithDesign` | True (default): zooming moves image and design together. False: the wheel and the zoom keys zoom the design only (see below) |
 | `ReferenceImageSize`, `ReferenceImageBounds` | Ground size and corners in plan coordinates |
 | `ScaleLine` | The last scale line (updated by calibration) |
 
 The camera limits and the water surface grow to cover the image.
+
+### Fitting an image to a design already drawn
+
+When a design exists and its image is loaded again, the image has to be fitted to the design rather than the other way round.
+Set `ReferenceImageZoomsWithDesign` to false ("Zoom with the design" in the panels): the wheel and the zoom keys then zoom the
+design while the image stays as it is on the screen, so `ReferenceImageMetersPerPixel` and `ReferenceImageCenter` change and the
+design keeps its real size. `ReferenceImageChanged` is raised with `Scaled` at every step. Move the image with
+`MoveReferenceImage` until the two line up, then set the property back to true so they stay together. Panning and orbiting always
+move both.
+
+It applies only while the designer is active and the image is shown. Setting or clearing the image puts it back to true, and it is
+not saved to a marina file.
 
 ## Events
 

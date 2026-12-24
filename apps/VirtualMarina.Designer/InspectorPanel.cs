@@ -105,6 +105,7 @@ internal sealed class InspectorPanel : SidePanel
     private readonly Label _imageState = Theme.Hint(string.Empty);
     private readonly CheckBox _imageAbove = Theme.Check(Strings.ImageAbove);
     private readonly CheckBox _imageShown = Theme.Check(Strings.ImageShown);
+    private readonly CheckBox _imageZooms = Theme.Check(Strings.ImageZooms);
     private Button _clearScaleLine = null!;
 
     // Marina summary
@@ -288,6 +289,8 @@ internal sealed class InspectorPanel : SidePanel
             _imageAbove.Checked = designer.ReferenceImageAboveScene;
             _imageShown.Enabled = image is not null;
             _imageShown.Checked = designer.ReferenceImageVisible;
+            _imageZooms.Enabled = image is not null;
+            _imageZooms.Checked = designer.ReferenceImageZoomsWithDesign;
             _clearScaleLine.Enabled = designer.ScaleLine is not null;
             _imageOpacity.Value = Math.Clamp((int)MathF.Round(designer.ReferenceImageOpacity * 100f), _imageOpacity.Minimum, _imageOpacity.Maximum);
             _scaleLength.Enabled = designer.ScaleLine is not null;
@@ -484,6 +487,8 @@ internal sealed class InspectorPanel : SidePanel
         Theme.Row(table, Strings.ImageOpacity, Theme.Slider(_imageOpacity, _imageOpacityValue, v => Strings.Format(Strings.Percent, v)));
         Theme.FullRow(table, _imageShown);
         Theme.FullRow(table, _imageAbove);
+        Theme.FullRow(table, _imageZooms);
+        Theme.Tips.SetToolTip(_imageZooms, Strings.ImageZoomsTip);
         return card;
     }
 
@@ -532,6 +537,7 @@ internal sealed class InspectorPanel : SidePanel
         _imageOpacity.ValueChanged += (_, _) => Apply(d => d.ReferenceImageOpacity = _imageOpacity.Value / 100f);
         _imageAbove.CheckedChanged += (_, _) => Apply(d => d.ReferenceImageAboveScene = _imageAbove.Checked);
         _imageShown.CheckedChanged += (_, _) => Apply(d => d.ReferenceImageVisible = _imageShown.Checked);
+        _imageZooms.CheckedChanged += (_, _) => Apply(d => d.ReferenceImageZoomsWithDesign = _imageZooms.Checked);
     }
 
     /// <summary>Takes the mainland away, leaving the marina in open water. Ctrl+Z brings it back.</summary>

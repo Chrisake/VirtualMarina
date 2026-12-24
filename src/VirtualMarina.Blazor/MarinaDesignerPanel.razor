@@ -134,6 +134,7 @@
         <div class="vm-designer__row">
             <label><input type="checkbox" disabled="@(!hasImage)" checked="@Designer.ReferenceImageVisible" @onchange="e => Set(d => d.ReferenceImageVisible = e.Value is true)" /> @Strings.ShowImage</label>
             <label><input type="checkbox" disabled="@(!hasImage)" checked="@Designer.ReferenceImageAboveScene" @onchange="e => Set(d => d.ReferenceImageAboveScene = e.Value is true)" /> @Strings.ImageAboveScene</label>
+            <label title="@Strings.ImageZoomsTip"><input type="checkbox" disabled="@(!hasImage)" checked="@Designer.ReferenceImageZoomsWithDesign" @onchange="e => Set(d => d.ReferenceImageZoomsWithDesign = e.Value is true)" /> @Strings.ImageZooms</label>
         </div>
         <div class="vm-designer__grid">
             <span>@Strings.ImageOpacity</span>

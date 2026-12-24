@@ -1244,6 +1244,12 @@ Change the pattern and try again.</value>
   <data name="ImageShown">
     <value>Show the picture</value>
   </data>
+  <data name="ImageZooms">
+    <value>Zoom with the design</value>
+  </data>
+  <data name="ImageZoomsTip">
+    <value>On: zooming keeps the picture and the design lined up. Off: zooming changes the design only and the picture stays as it is on the screen, so you can fit it to what is already drawn.</value>
+  </data>
   <data name="ImageClearScaleLine">
     <value>Clear the scale line</value>
   </data>

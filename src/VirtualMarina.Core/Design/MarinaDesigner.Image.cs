@@ -51,6 +51,27 @@ public sealed partial class MarinaDesigner
         set => Image.SetAboveScene(value);
     }
 
+    /// <summary>
+    /// True (default): the wheel and the zoom keys zoom the design and the reference image together, so the two stay lined up.
+    /// False: they zoom the design only. The image stays as it is on the screen, which changes its size and place on the plan
+    /// (<see cref="ReferenceImageMetersPerPixel"/>, <see cref="ReferenceImageCenter"/>), to fit it to a design already drawn.
+    /// </summary>
+    /// <remarks>
+    /// False only has an effect while the designer is active and the image is shown. Panning and turning the view, and moving
+    /// the camera from code, always move both. Setting or clearing the image puts this back to true, and it is not saved to a
+    /// marina file, so a design never opens with an image that a turn of the wheel would put out of scale.
+    /// </remarks>
+    public bool ReferenceImageZoomsWithDesign
+    {
+        get => Image.ZoomsWithDesign;
+        set
+        {
+            if (value == Image.ZoomsWithDesign) return;
+            Image.ZoomsWithDesign = value;
+            RaiseStateChanged();
+        }
+    }
+
     /// <summary>Ground size of the reference image in meters (X = east–west, Y = north–south), or zero without an image.</summary>
     public Vector2 ReferenceImageSize => Image.Size;
 
@@ -146,6 +167,49 @@ public sealed partial class MarinaDesigner
         var distance = MathF.Max(size.Y * 0.5f / tan, size.X * 0.5f / (tan * aspect)) * 1.08f;
         Marina.Camera.SetPose(new CameraPose(MarinaMath.ToWorld(Image.Center), 0f, 89f, MathF.Max(10f, distance)), immediate);
         return true;
+    }
+
+    /// <summary>True when zooming the view is to leave the reference image as it is on the screen.</summary>
+    internal bool ImageKeepsStillOnZoom =>
+        _active && !Image.ZoomsWithDesign && Image.Image is not null && Image.Visible && Image.Opacity > 0f;
+
+    /// <summary>
+    /// Zooms the design alone (see <see cref="ReferenceImageZoomsWithDesign"/>), toward what is under <paramref name="pointer"/>
+    /// or else the middle of the view.
+    /// </summary>
+    /// <remarks>
+    /// The camera goes straight to its new place instead of easing there, because the image is fitted to that place. As the
+    /// view keeps its direction, the image looks the same from there once it is scaled, about the eye, by how much nearer to
+    /// or further from its plane the eye came.
+    /// </remarks>
+    internal void ZoomKeepingImage(float factor, Vector2? pointer)
+    {
+        var camera = Marina.Camera;
+        camera.SetPose(camera.DesiredPose, immediate: true);
+        var pose = camera.Pose;
+        var eye = camera.Position;
+        var plane = ImageDrawHeight();
+
+        // The image grows as the view backs away, and the camera's reach grows with the image, so the design sets the limit here.
+        var furthest = MathF.Max(pose.Distance, Marina.LayoutMaxDistance());
+        camera.Zoom(MathF.Max(factor, pose.Distance / furthest), pointer is { } p ? Marina.GetGroundPoint(p.X, p.Y) : null);
+        camera.SetPose(camera.DesiredPose, immediate: true);
+
+        var newEye = camera.Position;
+        var scale = (newEye.Y - plane) / (eye.Y - plane);
+        var limits = DesignerDefaults.ImageMetersPerPixel;
+        var wanted = Image.MetersPerPixel * scale;
+        if (!(eye.Y > plane && newEye.Y > plane) || wanted < limits.Minimum || wanted > limits.Maximum)
+        {
+            camera.SetPose(pose, immediate: true);
+            return;
+        }
+
+        if (newEye == eye) return;
+        var from = MarinaMath.ToPlan(eye);
+        var to = MarinaMath.ToPlan(newEye);
+        _handler.OnImageRescaled(point => to + ((point - from) * scale));
+        Image.Rescale(from, to, scale);
     }
 
     /// <summary>Height the reference image is drawn at: just clear of the wave crests.</summary>

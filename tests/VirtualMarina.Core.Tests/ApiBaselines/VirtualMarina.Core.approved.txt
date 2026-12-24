@@ -1044,6 +1044,7 @@ sealed class VirtualMarina.Core.Design.MarinaDesigner
     bool Redo()
     bool ReferenceImageAboveScene { get; set; }
     bool ReferenceImageVisible { get; set; }
+    bool ReferenceImageZoomsWithDesign { get; set; }
     bool RemoveLastPoint()
     bool SelectLandArea(string landAreaId)
     bool SelectPier(string pierId)

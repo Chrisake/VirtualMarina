@@ -134,6 +134,11 @@ internal abstract class DesignToolHandler
     {
     }
 
+    /// <summary>The picture was scaled under the drawing: a tool whose points lie on the picture moves them with it.</summary>
+    public virtual void OnImageRescaled(Func<Vector2, Vector2> map)
+    {
+    }
+
     /// <summary>The pointer left the view.</summary>
     public virtual void ClearHover()
     {
@@ -198,6 +203,13 @@ internal abstract class DraftTool : DesignToolHandler
     protected void RestorePoints(IEnumerable<Vector2> points)
     {
         _points.AddRange(points);
+        PointsChanged();
+    }
+
+    /// <summary>Moves the points placed so far, without announcing it.</summary>
+    protected void MapPoints(Func<Vector2, Vector2> map)
+    {
+        for (var i = 0; i < _points.Count; i++) _points[i] = map(_points[i]);
         PointsChanged();
     }
 

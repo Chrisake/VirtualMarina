@@ -331,6 +331,9 @@ internal sealed class MeasureScaleTool : DraftTool
         else if (Vector2.Distance(Points[0], p) > 1e-3f) Designer.FinishScaleLine(Points[0], p);
     }
 
+    /// <summary>The end already clicked is a point of the picture.</summary>
+    public override void OnImageRescaled(Func<Vector2, Vector2> map) => MapPoints(map);
+
     public override bool ShowsModifiers(InputModifiers changed) => (changed & (InputModifiers.Alt | InputModifiers.Shift)) != 0;
 
     public override void AppendOverlay(DesignOverlay overlay)

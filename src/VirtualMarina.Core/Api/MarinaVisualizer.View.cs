@@ -746,7 +746,6 @@ public sealed partial class MarinaVisualizer
         {
             _boundsDirty = false;
             var frame = GetLayoutFrame();
-            var fit = FitDistance(MathF.Max(frame.Max.X - frame.Min.X, frame.Max.Y - frame.Min.Y));
 
             const float margin = 120f;
             var (boundsMin, boundsMax) = (frame.Min, frame.Max);
@@ -760,13 +759,20 @@ public sealed partial class MarinaVisualizer
             var constraints = _camera.Constraints;
             constraints.TargetBoundsMin = boundsMin - new Vector2(margin);
             constraints.TargetBoundsMax = boundsMax + new Vector2(margin);
-            constraints.MaxDistance = MathF.Max(250f, MathF.Max(fit, FitDistance(MathF.Max(boundsMax.X - boundsMin.X, boundsMax.Y - boundsMin.Y))) * 2.5f);
+            constraints.MaxDistance = MathF.Max(LayoutMaxDistance(), FitDistance(MathF.Max(boundsMax.X - boundsMin.X, boundsMax.Y - boundsMin.Y)) * 2.5f);
             _camera.FarPlane = MathF.Max(1500f, constraints.MaxDistance * 4f);
         }
         finally
         {
             _rebuildingView = false;
         }
+    }
+
+    /// <summary>How far back the camera may go for the layout alone, whatever the size of the reference image.</summary>
+    internal float LayoutMaxDistance()
+    {
+        var frame = GetLayoutFrame();
+        return MathF.Max(250f, FitDistance(MathF.Max(frame.Max.X - frame.Min.X, frame.Max.Y - frame.Min.Y)) * 2.5f);
     }
 
     /// <summary>Works the built-in presets out again if the layout or the view's size changed since they last were.</summary>
