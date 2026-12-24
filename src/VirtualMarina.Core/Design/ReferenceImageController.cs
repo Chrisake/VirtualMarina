@@ -36,6 +36,9 @@ internal sealed class ReferenceImageController
 
     public bool AboveScene { get; private set; } = true;
 
+    /// <summary>False while zooming the view leaves the picture as it is on the screen. Every new picture starts true.</summary>
+    public bool ZoomsWithDesign { get; set; } = true;
+
     public (Vector2 Start, Vector2 End)? ScaleLine { get; private set; }
 
     /// <summary>True while the picture is being dragged.</summary>
@@ -100,6 +103,7 @@ internal sealed class ReferenceImageController
         MetersPerPixel = DesignerDefaults.ImageMetersPerPixel.Require(metersPerPixel);
         Center = center;
         ScaleLine = null;
+        ZoomsWithDesign = true;
         _changed(ReferenceImageChange.Set);
     }
 
@@ -110,6 +114,7 @@ internal sealed class ReferenceImageController
         _dragLast = null;
         Image = null;
         ScaleLine = null;
+        ZoomsWithDesign = true;
         _changed(ReferenceImageChange.Cleared);
     }
 
@@ -140,6 +145,23 @@ internal sealed class ReferenceImageController
         ScaleLine = (start, start + (end - start) * factor);
         _changed(ReferenceImageChange.Scaled);
         return true;
+    }
+
+    /// <summary>
+    /// Scales the picture by <paramref name="factor"/>, taking the point <paramref name="from"/> to <paramref name="to"/>,
+    /// with the line measured on it and any drag under way. The caller keeps the scale within what a picture may have.
+    /// </summary>
+    public void Rescale(Vector2 from, Vector2 to, float factor)
+    {
+        Vector2 Map(Vector2 point) => to + ((point - from) * factor);
+        (Vector2 Start, Vector2 End)? MapLine((Vector2 Start, Vector2 End)? line) => line is { } l ? (Map(l.Start), Map(l.End)) : null;
+
+        MetersPerPixel = DesignerDefaults.ImageMetersPerPixel.Clamp(MetersPerPixel * factor);
+        Center = Map(Center);
+        ScaleLine = MapLine(ScaleLine);
+        if (_dragStart is { } start) _dragStart = (Map(start.Center), MapLine(start.Line));
+        if (_dragLast is { } last) _dragLast = Map(last);
+        _changed(ReferenceImageChange.Scaled);
     }
 
     public void BeginDrag(Vector2? at)

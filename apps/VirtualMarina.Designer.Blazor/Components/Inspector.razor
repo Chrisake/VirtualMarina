@@ -231,6 +231,7 @@
             </div>
             <label class="vm-check" style="margin-top:6px"><input type="checkbox" disabled="@(!hasImage)" checked="@Designer.ReferenceImageVisible" @onchange="e => Apply(d => d.ReferenceImageVisible = e.Value is true)" /> @Strings.ImageShown</label>
             <label class="vm-check" style="margin-top:6px"><input type="checkbox" disabled="@(!hasImage)" checked="@Designer.ReferenceImageAboveScene" @onchange="e => Apply(d => d.ReferenceImageAboveScene = e.Value is true)" /> @Strings.ImageAbove</label>
+            <label class="vm-check" style="margin-top:6px" title="@Strings.ImageZoomsTip"><input type="checkbox" disabled="@(!hasImage)" checked="@Designer.ReferenceImageZoomsWithDesign" @onchange="e => Apply(d => d.ReferenceImageZoomsWithDesign = e.Value is true)" /> @Strings.ImageZooms</label>
         </section>
     }
 

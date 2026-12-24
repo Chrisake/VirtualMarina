@@ -1495,6 +1495,7 @@ Turn it on with `MarinaDesigner.IsActive` and pick a `MarinaDesigner.Tool`. Whil
 | `float ReferenceImageOpacity { get; set; }` | Opacity of the reference image, 0–1 (default 0.6). Values outside the range are clamped to it. |
 | `bool ReferenceImageVisible { get; set; }` | Show the reference image (default true). It is shown whether or not the designer is active. |
 | `bool ReferenceImageAboveScene { get; set; }` | True (default): the image is drawn over land, piers and boats, so it stays visible while tracing. False: it lies on the water and land and structures hide it. Drawing previews are always on top. |
+| `bool ReferenceImageZoomsWithDesign { get; set; }` | True (default): the wheel and the zoom keys zoom the design and the reference image together, so the two stay lined up. False: they zoom the design only. The image stays as it is on the screen, which changes its size and place on the plan (`MarinaDesigner.ReferenceImageMetersPerPixel`, `MarinaDesigner.ReferenceImageCenter`), to fit it to a design already drawn. |
 | `Vector2 ReferenceImageSize { get; }` | Ground size of the reference image in meters (X = east–west, Y = north–south), or zero without an image. |
 | `ValueTuple<Vector2, Vector2>? ScaleLine { get; }` | The last line drawn with `DesignTool.MeasureScale`, or null. |
 | `ValueTuple<Vector2, Vector2>? ReferenceImageBounds { get; }` | Plan-view bounds of the reference image (north-west and south-east corners), or null without an image. |
@@ -2702,7 +2703,7 @@ Defaults: left-drag pans (map-style), right-drag orbits, middle-drag pans, Shift
 | `void PointerMove(float x, float y, InputModifiers modifiers = InputModifiers.None)` | Forward pointer movement: hovers when no button is held, otherwise pans or orbits. |
 | `void PointerUp(float x, float y, PointerButton button, InputModifiers modifiers = InputModifiers.None)` | Forward a button release. Without a drag this is a click: selection, tooltip or actions window. |
 | `bool WantsKey(MarinaKey key, InputModifiers modifiers = InputModifiers.None)` | True when `MarinaInputController.KeyDown` would act on the key right now. A host asks before claiming a key its platform would otherwise give to dialog navigation — Escape to a Cancel button, Enter to an Accept button — so those still work whenever the view has nothing to do with the key. |
-| `void Wheel(float notches, float x, float y)` | Wheel input in notches: positive zooms in, toward what is under the pointer — a boat, a berth, raised land, or else the water. |
+| `void Wheel(float notches, float x, float y)` | Wheel input in notches: positive zooms in, toward what is under the pointer — a boat, a berth, raised land, or else the water. Leaves the designer's reference image as it is on the screen while `MarinaDesigner.ReferenceImageZoomsWithDesign` is off. |
 
 <a id="marinakey"></a>
 ### MarinaKey

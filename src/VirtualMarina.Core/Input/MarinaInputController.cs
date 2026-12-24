@@ -177,13 +177,20 @@ public sealed class MarinaInputController
 
     /// <summary>
     /// Wheel input in notches: positive zooms in, toward what is under the pointer — a boat, a berth, raised land,
-    /// or else the water.
+    /// or else the water. Leaves the designer's reference image as it is on the screen while
+    /// <see cref="Design.MarinaDesigner.ReferenceImageZoomsWithDesign"/> is off.
     /// </summary>
     public void Wheel(float notches, float x, float y)
     {
         if (notches == 0f || !float.IsFinite(notches)) return;
-        var focus = _marina.GetGroundPoint(x, y);
-        _marina.Camera.Zoom(MathF.Pow(ZoomStepFactor, Math.Clamp(notches, -10f, 10f)), focus);
+        Zoom(MathF.Pow(ZoomStepFactor, Math.Clamp(notches, -10f, 10f)), new Vector2(x, y));
+    }
+
+    /// <summary>Zooms toward what is under the pointer, or the middle of the view: the whole view, or the design without its reference image.</summary>
+    private void Zoom(float factor, Vector2? pointer = null)
+    {
+        if (_marina.Designer.ImageKeepsStillOnZoom) _marina.Designer.ZoomKeepingImage(factor, pointer);
+        else _marina.Camera.Zoom(factor, pointer is { } p ? _marina.GetGroundPoint(p.X, p.Y) : null);
     }
 
     /// <summary>Forward the pointer leaving the view: ends any drag and clears the hover.</summary>
@@ -261,8 +268,8 @@ public sealed class MarinaInputController
             case MarinaKey.Down: camera.PanWorld(0f, -step); break;
             case MarinaKey.PageUp: camera.Orbit(0f, KeyboardOrbitDegrees); break;
             case MarinaKey.PageDown: camera.Orbit(0f, -KeyboardOrbitDegrees); break;
-            case MarinaKey.ZoomIn: camera.Zoom(ZoomStepFactor); break;
-            case MarinaKey.ZoomOut: camera.Zoom(1f / ZoomStepFactor); break;
+            case MarinaKey.ZoomIn: Zoom(ZoomStepFactor); break;
+            case MarinaKey.ZoomOut: Zoom(1f / ZoomStepFactor); break;
             case MarinaKey.Home:
                 if (!HomeMovesCamera()) return false;
                 _marina.ResetCamera();
