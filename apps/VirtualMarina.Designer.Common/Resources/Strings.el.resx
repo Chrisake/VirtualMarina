@@ -1142,6 +1142,12 @@
   <data name="ImageShown">
     <value>Εμφάνιση εικόνας</value>
   </data>
+  <data name="ImageZooms">
+    <value>Ζουμ μαζί με το σχέδιο</value>
+  </data>
+  <data name="ImageZoomsTip">
+    <value>Επιλεγμένο: στο ζουμ η εικόνα και το σχέδιο μένουν συγχρονισμένα. Μη επιλεγμένο: το ζουμ αλλάζει μόνο το σχέδιο και η εικόνα μένει όπως είναι στην οθόνη, ώστε να την ταιριάξετε με όσα έχετε ήδη σχεδιάσει.</value>
+  </data>
   <data name="ImageClearScaleLine">
     <value>Σβήσιμο γραμμής κλίμακας</value>
   </data>

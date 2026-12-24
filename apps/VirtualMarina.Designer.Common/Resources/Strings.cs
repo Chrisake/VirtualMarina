@@ -1137,6 +1137,12 @@ internal static class Strings
     /// <summary>"Show the picture"</summary>
     internal static string ImageShown => Get("ImageShown");
 
+    /// <summary>"Zoom with the design"</summary>
+    internal static string ImageZooms => Get("ImageZooms");
+
+    /// <summary>"On: zooming keeps the picture and the design lined up. Off: zooming changes the design only and the picture stays as it is on the screen, so you can fit it to what is already drawn."</summary>
+    internal static string ImageZoomsTip => Get("ImageZoomsTip");
+
     /// <summary>"Clear the scale line"</summary>
     internal static string ImageClearScaleLine => Get("ImageClearScaleLine");
 

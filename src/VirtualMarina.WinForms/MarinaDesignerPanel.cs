@@ -71,6 +71,8 @@ public sealed class MarinaDesignerPanel : UserControl
     private readonly Button _btnTopDown = new() { Text = Strings.TopViewNorthUp, AutoSize = true };
     private readonly CheckBox _chkImageVisible = new() { Text = Strings.ShowImage, AutoSize = true };
     private readonly CheckBox _chkImageAbove = new() { Text = Strings.ImageAboveScene, AutoSize = true };
+    private readonly CheckBox _chkImageZooms = new() { Text = Strings.ImageZooms, AutoSize = true };
+    private readonly ToolTip _tips = new();
     private readonly TrackBar _trkOpacity = CreateTrack(DesignerLimits.ReferenceImageOpacity, 100f);
     private readonly NumericUpDown _nudMetersPerPixel = CreateNumber(DesignerLimits.ReferenceImageMetersPerPixel, 0.01m, 4);
     private readonly NumericUpDown _nudScaleLength = CreateNumber(0.01m, 100000m, 1m, 2);
@@ -185,6 +187,8 @@ public sealed class MarinaDesignerPanel : UserControl
         var checks = new FlowLayoutPanel { AutoSize = true, WrapContents = true };
         checks.Controls.Add(_chkImageVisible);
         checks.Controls.Add(_chkImageAbove);
+        checks.Controls.Add(_chkImageZooms);
+        _tips.SetToolTip(_chkImageZooms, Strings.ImageZoomsTip);
         var calibrate = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
         _nudScaleLength.Width = 90;
         calibrate.Controls.Add(_nudScaleLength);
@@ -276,6 +280,7 @@ public sealed class MarinaDesignerPanel : UserControl
             _chkActive.Font = null;
             _boldFont?.Dispose();
             _boldFont = null;
+            _tips.Dispose();
         }
 
         base.Dispose(disposing);
@@ -329,6 +334,7 @@ public sealed class MarinaDesignerPanel : UserControl
         _btnTopDown.Click += (_, _) => Apply(d => d.ViewTopDown());
         _chkImageVisible.CheckedChanged += (_, _) => Apply(d => d.ReferenceImageVisible = _chkImageVisible.Checked);
         _chkImageAbove.CheckedChanged += (_, _) => Apply(d => d.ReferenceImageAboveScene = _chkImageAbove.Checked);
+        _chkImageZooms.CheckedChanged += (_, _) => Apply(d => d.ReferenceImageZoomsWithDesign = _chkImageZooms.Checked);
         _trkOpacity.ValueChanged += (_, _) => Apply(d => d.ReferenceImageOpacity = _trkOpacity.Value / 100f);
         _nudMetersPerPixel.ValueChanged += (_, _) => Apply(d => d.ReferenceImageMetersPerPixel = (float)_nudMetersPerPixel.Value);
         _btnCalibrate.Click += (_, _) => Apply(d => d.CalibrateReferenceImage((float)_nudScaleLength.Value));
@@ -445,12 +451,14 @@ public sealed class MarinaDesignerPanel : UserControl
             _btnFitImage.Enabled = hasImage;
             _chkImageVisible.Enabled = hasImage;
             _chkImageAbove.Enabled = hasImage;
+            _chkImageZooms.Enabled = hasImage;
             _trkOpacity.Enabled = hasImage;
             _nudMetersPerPixel.Enabled = hasImage;
             _toolButtons[DesignTool.MoveReferenceImage].Enabled = hasImage;
             _toolButtons[DesignTool.MeasureScale].Enabled = hasImage;
             _chkImageVisible.Checked = designer.ReferenceImageVisible;
             _chkImageAbove.Checked = designer.ReferenceImageAboveScene;
+            _chkImageZooms.Checked = designer.ReferenceImageZoomsWithDesign;
             _trkOpacity.Value = Math.Clamp((int)MathF.Round(designer.ReferenceImageOpacity * 100f), _trkOpacity.Minimum, _trkOpacity.Maximum);
             SetNumber(_nudMetersPerPixel, designer.ReferenceImageMetersPerPixel);
 

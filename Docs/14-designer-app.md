@@ -62,6 +62,18 @@ value in with the wheel.
 
 The picture is saved with the design, so it can be traced further or checked against later.
 
+### Fitting a picture to a design already drawn
+
+If the picture was removed and is loaded again to add details, it has to be lined up with the design:
+
+1. Load the picture and press **Top View**, then clear **Zoom with the design** on the Reference image card.
+2. Turn the wheel: the design grows and shrinks while the picture stays still on the screen. Stop when both are the same size.
+3. Drag the picture into place with **Move image**. With a point of the design already on the same point of the picture, zooming
+   with the pointer there keeps the two together.
+4. Tick **Zoom with the design** again. From then on both zoom together and stay lined up.
+
+Only the picture's scale and place change; the design keeps its real dimensions. Every picture loaded starts with the box ticked.
+
 ## Berths at the head of a pier
 
 A wide pier can take boats at its head too: the end toward the sea, across its width. For a new pier, choose it under
