@@ -3,19 +3,24 @@
 @implements IDisposable
 
 @*
-    The one modal of the designer: Save first?, yes-or-no questions, text prompts (renaming, the marina's name) and
-    messages. A native <dialog> opened with showModal(), so the browser keeps the focus inside it and the rest of the page
+    The one modal of the designer: Save first?, yes-or-no questions, text prompts (renaming, the marina's name),
+    messages, and what a component lays out (the shortcuts, the About box). A native <dialog> opened with showModal(), so the browser keeps the focus inside it and the rest of the page
     inert; Esc cancels it. The page's own shortcuts stand aside while it is open.
 *@
 @if (Dialogs.Current is { } request)
 {
-    <dialog @ref="_element" class="vm-modal" aria-labelledby="vm-modal-title" aria-describedby="@(request.Message.Length > 0 ? "vm-modal-message" : null)"
+    <dialog @ref="_element" class="vm-modal @request.CssClass" aria-labelledby="vm-modal-title" aria-describedby="@(request.Message.Length > 0 ? "vm-modal-message" : null)"
             @onkeydown="e => OnKey(e, request)">
         <form @onsubmit="() => request.Resolve(ModalButton.Accept)">
             <h2 id="vm-modal-title" class="vm-modal__title">@request.Title</h2>
             @if (request.Message.Length > 0)
             {
-                <p id="vm-modal-message" class="vm-modal__message @(request.Tone == DesignerMessageKind.Warning ? "vm-modal__message--warning" : null) @(request.Preformatted ? "vm-modal__message--pre" : null)">@request.Message</p>
+                <p id="vm-modal-message" class="vm-modal__message @(request.Tone == DesignerMessageKind.Warning ? "vm-modal__message--warning" : null)">@request.Message</p>
+            }
+
+            @if (request.Content is { } content)
+            {
+                <div class="vm-modal__content">@content</div>
             }
 
             @if (request.Fields.Count > 0)

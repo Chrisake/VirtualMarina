@@ -1,0 +1,30 @@
+@namespace VirtualMarina.Designer.Blazor.Components
+
+@* Help ▸ Shortcuts: a card for each group of keys. *@
+@foreach (var group in Sections)
+{
+    <section class="vm-keys">
+        <h3 class="vm-keys__title">@group.Title</h3>
+        @if (group.Note is not null)
+        {
+            <div class="vm-keys__note">@group.Note</div>
+        }
+        <dl class="vm-keys__rows">
+            @foreach (var row in group.Rows)
+            {
+                <dt>
+                    @foreach (var key in row.Keys)
+                    {
+                        <kbd>@key</kbd>
+                    }
+                </dt>
+                <dd>@row.Description</dd>
+            }
+        </dl>
+    </section>
+}
+
+@code {
+    /// <summary>What it lists. Required.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<ShortcutSection> Sections { get; set; } = default!;
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
+  <!-- The About box's picture: the icon's idea at full width, a marina seen from above being drawn by a pencil. apps/VirtualMarina.Designer/about.png is this drawing at its own size, for the Windows designer. -->
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f9bee"/>
+      <stop offset=".5" stop-color="#1f6fd0"/>
+      <stop offset="1" stop-color="#0f3f8c"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6fae63"/>
+      <stop offset="1" stop-color="#8cc47a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.5"/>
+    </pattern>
+    <!-- Boats point up, their stern at y = 0. -->
+    <path id="hull" d="M-17 0Q-20 -50 -13 -80Q-7 -102 0 -112Q7 -102 13 -80Q20 -50 17 0Q0 5 -17 0Z"/>
+    <g id="motor">
+      <use href="#hull" fill="#0a2f6b" opacity=".28" x="6" y="7"/>
+      <use href="#hull" fill="#fff"/>
+      <path d="M-10 -60Q0 -76 10 -60L11 -24H-11Z" fill="#9cc3f5"/>
+      <path d="M-8 -52Q0 -60 8 -52L9 -30H-9Z" fill="#f4f8fd"/>
+      <path d="M-12 -16H12V-5H-12Z" fill="#dde2e8"/>
+    </g>
+    <g id="sail">
+      <use href="#hull" fill="#0a2f6b" opacity=".28" x="6" y="7"/>
+      <use href="#hull" fill="#fff"/>
+      <path d="M-11 -4Q-13 -50 -8 -76Q-4 -90 0 -98Q4 -90 8 -76Q13 -50 11 -4Z" fill="#e9c893"/>
+      <rect x="-6" y="-56" width="12" height="26" rx="4" fill="#fff"/>
+      <path d="M0 -66L4 -8H-4Z" fill="#165dc4"/>
+      <circle cy="-66" r="4" fill="#1c2530"/>
+    </g>
+    <g id="tree">
+      <circle cx="4" cy="5" r="15" fill="#2f5c33" opacity=".3"/>
+      <circle r="15" fill="#4a8a4c"/>
+      <circle cx="-4" cy="-4" r="8" fill="#64a660"/>
+    </g>
+  </defs>
+
+  <rect width="960" height="380" fill="url(#sea)"/>
+
+  <!-- Shallows, sand, land and the quay the pier starts from. -->
+  <path d="M0 0H196C168 70 214 120 196 190S172 310 214 380H0Z" fill="#7cc4f4" opacity=".45"/>
+  <path d="M0 0H160C136 70 176 120 160 190S140 310 176 380H0Z" fill="#f3dfae"/>
+  <path d="M0 0H134C112 70 150 120 134 190S116 310 148 380H0Z" fill="url(#grass)"/>
+  <path d="M0 176H140V204H0Z" fill="#cfd6de"/>
+  <path d="M6 190H128" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>
+  <use href="#tree" x="34" y="46"/><use href="#tree" x="78" y="28"/><use href="#tree" x="64" y="74"/>
+  <use href="#tree" x="30" y="330"/><use href="#tree" x="72" y="350"/><use href="#tree" x="112" y="318"/>
+  <g>
+    <rect x="31" y="116" width="66" height="42" fill="#2f5c33" opacity=".3"/>
+    <rect x="26" y="110" width="66" height="42" fill="#f0705f"/><rect x="26" y="110" width="66" height="21" fill="#d95b4b"/>
+    <rect x="31" y="236" width="46" height="46" fill="#2f5c33" opacity=".3"/>
+    <rect x="26" y="230" width="46" height="46" fill="#f0705f"/><rect x="26" y="230" width="23" height="46" fill="#d95b4b"/>
+  </g>
+
+  <rect width="960" height="380" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round">
+    <path d="M236 34q10-8 20 0t20 0"/><path d="M880 150q10-8 20 0t20 0"/><path d="M226 352q10-8 20 0t20 0"/>
+    <path d="M600 28q10-8 20 0t20 0"/><path d="M640 350q10-8 20 0t20 0"/>
+  </g>
+
+  <!-- What is already built. -->
+  <path d="M136 184H586V212H136Z" fill="#0a2f6b" opacity=".28"/>
+  <path d="M130 176H580V204H130Z" fill="#d9a862"/>
+  <path d="M130 176H580V182H130Z" fill="#eec485"/>
+  <path d="M160 176V204M190 176V204M220 176V204M250 176V204M280 176V204M310 176V204M340 176V204M370 176V204M400 176V204M430 176V204M460 176V204M490 176V204M520 176V204M550 176V204" stroke="#b58546" stroke-width="2"/>
+  <g>
+    <use href="#sail" x="250" y="168"/><use href="#motor" x="318" y="168"/><use href="#sail" x="386" y="168"/><use href="#motor" x="454" y="168"/><use href="#sail" x="522" y="168"/>
+    <use href="#motor" transform="translate(250 212) scale(1 -1)"/><use href="#sail" transform="translate(318 212) scale(1 -1)"/><use href="#motor" transform="translate(454 212) scale(1 -1)"/><use href="#motor" transform="translate(522 212) scale(1 -1)"/>
+  </g>
+
+  <!-- What is still being drawn. -->
+  <g fill="#fff" fill-opacity=".08" stroke="#fff" stroke-width="3" stroke-dasharray="9 7">
+    <path d="M580 176H800V204H580Z"/>
+    <use href="#hull" transform="translate(386 212) scale(1 -1)"/>
+    <use href="#hull" transform="translate(596 212) scale(1 -1)"/><use href="#hull" transform="translate(664 212) scale(1 -1)"/><use href="#hull" transform="translate(732 212) scale(1 -1)"/>
+  </g>
+  <g fill="#ffc53d" stroke="#fff" stroke-width="3">
+    <circle cx="800" cy="176" r="6"/><circle cx="800" cy="204" r="6"/>
+  </g>
+
+  <!-- The icon's pencil, its point at the end of the finished pier. -->
+  <g transform="translate(584 186) rotate(52)">
+    <path d="M-15 -40L8 6L31 -40V-236H-15Z" fill="#0a2f6b" opacity=".25"/>
+    <path d="M-22 -54H22V-208H-22Z" fill="#ffc53d"/>
+    <path d="M0 -54H22V-208H0Z" fill="#f0a51e"/>
+    <path d="M-22 -54L0 0L22 -54Z" fill="#ffe9c7"/>
+    <path d="M-9.8 -24L0 0L9.8 -24Z" fill="#1c2530"/>
+    <path d="M-22 -208H22V-220H-22Z" fill="#dde2e8"/>
+    <path d="M-22 -220H22V-236Q22 -246 12 -246H-12Q-22 -246 -22 -236Z" fill="#f0705f"/>
+  </g>
+
+  <!-- One on her way in. -->
+  <g transform="translate(884 316) rotate(-68)">
+    <path d="M-15 4Q-30 60 -52 96M15 4Q30 60 52 96" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+    <use href="#sail"/>
+  </g>
+</svg>

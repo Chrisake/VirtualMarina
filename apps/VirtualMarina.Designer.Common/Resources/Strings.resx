@@ -481,16 +481,28 @@
   <data name="AboutTitle">
     <value>About</value>
   </data>
-  <data name="AboutBody">
-    <value>{0}
-Version {1}
-
-Library      VirtualMarina {2}
-Renderer     {3}
-Runtime      {4}
-
-© {5} {6}</value>
-    <comment>{0} = application name, {1} = its version, {2} = the library version, {3} = the graphics backend, {4} = the .NET runtime, {5} = year, {6} = author.</comment>
+  <data name="AboutDescription">
+    <value>Draw your marina to scale and see it in 3D.</value>
+    <comment>One line under the name in the About box.</comment>
+  </data>
+  <data name="AboutVersion">
+    <value>Version {0}</value>
+    <comment>{0} = the application's version.</comment>
+  </data>
+  <data name="AboutLibrary">
+    <value>Library</value>
+  </data>
+  <data name="AboutRenderer">
+    <value>Renderer</value>
+    <comment>Label in front of the graphics backend, e.g. OpenGL or WebGL.</comment>
+  </data>
+  <data name="AboutRuntime">
+    <value>Runtime</value>
+    <comment>Label in front of the .NET runtime.</comment>
+  </data>
+  <data name="AboutCopyright">
+    <value>© {0} {1}</value>
+    <comment>{0} = year, {1} = author.</comment>
   </data>
   <!-- Look panel -->
   <data name="ToolLook">
@@ -1432,7 +1444,7 @@ Change the pattern and try again.</value>
   Wheel                zoom
   Click                use the tool in hand
   Right click          finish a shape (land area), or clear the trees under it</value>
-    <comment>Keep the columns lined up when translating.</comment>
+    <comment>A heading, then a line per key: two spaces, the key, at least two spaces, what it does. Text in parentheses after a heading is shown as a note under it.</comment>
   </data>
   <data name="ShortcutsCamera" xml:space="preserve">
     <value>Moving around (click the view first)
@@ -1441,7 +1453,7 @@ Change the pattern and try again.</value>
   Page Up, Page Down   tilt
   +  -                 zoom in and out
   Home                 frame the whole marina</value>
-    <comment>Keep the columns lined up when translating.</comment>
+    <comment>A heading, then a line per key: two spaces, the key, at least two spaces, what it does. Text in parentheses after a heading is shown as a note under it.</comment>
   </data>
   <data name="ShortcutsDrawing" xml:space="preserve">
     <value>While drawing
@@ -1461,7 +1473,7 @@ With the Move tool
   Arrows, W A S D      move the selected berths or pier 10 cm, with Shift 1 m
   Shift, dragging      move them freely, not only along the pier
   Alt, dragging        ignore the snapping to the next berth</value>
-    <comment>Keep the columns lined up when translating.</comment>
+    <comment>A heading, then a line per key: two spaces, the key, at least two spaces, what it does. Text in parentheses after a heading is shown as a note under it.</comment>
   </data>
   <data name="ShortcutsTools" xml:space="preserve">
     <value>Tools (while the view has the focus; never while typing in a field)</value>

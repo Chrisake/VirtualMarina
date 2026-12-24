@@ -1,0 +1,22 @@
+@namespace VirtualMarina.Designer.Blazor.Components
+
+@* The About box: a picture across the top, then the name, the version and what the designer runs on. *@
+<img class="vm-about__picture" src="about.svg" alt="" />
+<div class="vm-about__body">
+    <div class="vm-about__name">@About.Name</div>
+    <div class="vm-about__version">@About.Version</div>
+    <p class="vm-about__description">@About.Description</p>
+    <dl class="vm-about__details">
+        @foreach (var detail in About.Details)
+        {
+            <dt>@detail.Label</dt>
+            <dd>@detail.Value</dd>
+        }
+    </dl>
+    <div class="vm-about__copyright">@About.Copyright</div>
+</div>
+
+@code {
+    /// <summary>What it says. Required.</summary>
+    [Parameter, EditorRequired] public AboutInfo About { get; set; } = default!;
+}

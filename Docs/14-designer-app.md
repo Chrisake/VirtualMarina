@@ -435,7 +435,7 @@ For contributors: everything the two editions have in common lives in `apps/Virt
 | `DesignerSession` | One window's worth of state that is not drawing: the file, unsaved changes and the title, the activity log, the side panel shown, and the whole New / Open / Save / rename workflow |
 | `IDesignerDialogs` | Everything the session asks the user — save first?, confirm, a text prompt, a message, pick a file to open, save a file. `WinFormsDialogs` answers with message boxes and file dialogs, `BlazorDialogs` with the `<dialog>` modal and the browser's file pickers |
 | `DesignerCommands` | The command table: each command's id, its menu text and its keys on the desktop and in the browser, which keys a text field keeps, which repeat when held, and the tool letters |
-| `ShortcutHelp` | The Help ▸ Shortcuts text for a platform, written from the command table |
+| `ShortcutHelp` | What Help ▸ Shortcuts lists for a platform, in sections of keys and descriptions, written from the command table; each edition lays it out itself |
 | `RenamePlanner` | The rename dialogs: builds the question for a berth, a pier or a whole row, reads and checks the answer (a name taken, a pattern that clashes) and applies it through the designer as one undo step. The session asks again for as long as the check fails |
 | `PierPropertiesPlanner`, `LandPropertiesPlanner` | The same for a pier and a land area, applied with `MarinaDesigner.EditPier` and `EditLandArea` |
 | `BerthPropertiesPlanner` | The berth properties dialog: its fields, reading them back into a berth, and what is wrong with them. `MarinaDesigner.EditBerth` applies the result as one undo step |

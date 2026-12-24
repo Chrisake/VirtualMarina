@@ -209,21 +209,21 @@ public static class DesignerText
         return type.Assembly.GetName().Version is { } version ? $"{version.Major}.{version.Minor}.{version.Build}" : "1.0.0";
     }
 
-    /// <summary>The About box.</summary>
+    /// <summary>What the About box says.</summary>
     /// <param name="appType">A type from the app, for its version.</param>
     /// <param name="renderer">What draws the marina, e.g. the OpenGL or WebGL renderer's description.</param>
     /// <param name="author">Who to credit.</param>
     /// <param name="year">The year shown in the copyright line.</param>
-    public static string About(Type appType, string renderer, string author, int year) =>
-        Strings.Format(
-            Strings.AboutBody,
-            Strings.AppName,
-            Version(appType),
-            Version(typeof(MarinaVisualizer)),
-            renderer,
-            System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
-            year,
-            author);
+    public static AboutInfo About(Type appType, string renderer, string author, int year) => new(
+        Strings.AppName,
+        Strings.Format(Strings.AboutVersion, Version(appType)),
+        Strings.AboutDescription,
+        [
+            new AboutDetail(Strings.AboutLibrary, $"VirtualMarina {Version(typeof(MarinaVisualizer))}"),
+            new AboutDetail(Strings.AboutRenderer, renderer),
+            new AboutDetail(Strings.AboutRuntime, System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription),
+        ],
+        Strings.Format(Strings.AboutCopyright, year, author));
 
     /// <summary>How a design file names the program that wrote it: the app's name and version.</summary>
     /// <param name="appType">A type from the app.</param>

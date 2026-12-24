@@ -716,15 +716,17 @@ internal sealed class MainForm : Form
 
     // ---- Help ----------------------------------------------------------------------------------
 
-    private void ShowShortcuts() => MessageBox.Show(
-        this, ShortcutHelp.Build(DesignerPlatform.Desktop), Strings.ShortcutsTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+    private void ShowShortcuts()
+    {
+        using var form = new ShortcutsForm(ShortcutHelp.Sections(DesignerPlatform.Desktop));
+        form.ShowDialog(this);
+    }
 
-    private void ShowAbout() => MessageBox.Show(
-        this,
-        DesignerText.About(typeof(MainForm), _view.RendererDescription, Author, DateTime.Now.Year),
-        Strings.AboutTitle,
-        MessageBoxButtons.OK,
-        MessageBoxIcon.Information);
+    private void ShowAbout()
+    {
+        using var form = new AboutForm(DesignerText.About(typeof(MainForm), _view.RendererDescription, Author, DateTime.Now.Year));
+        form.ShowDialog(this);
+    }
 
     protected override void Dispose(bool disposing)
     {

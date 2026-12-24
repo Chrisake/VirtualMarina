@@ -18,6 +18,9 @@ internal static class Theme
 
     /// <summary>The heading of a side panel: the tool's name, "Look", "Cameras".</summary>
     public static readonly Font PanelTitle = new("Segoe UI Semibold", 13f);
+
+    /// <summary>The application's name in the About box.</summary>
+    public static readonly Font Title = new("Segoe UI Semibold", 16f);
     public static readonly Font Body = new("Segoe UI", 9f);
     public static readonly Font Small = new("Segoe UI", 8.25f);
     public static readonly Font Caption = new("Segoe UI Semibold", 8.25f);

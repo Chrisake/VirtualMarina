@@ -419,8 +419,23 @@ internal static class Strings
     /// <summary>"About"</summary>
     internal static string AboutTitle => Get("AboutTitle");
 
-    /// <summary>"{0} Version {1}  Library      VirtualMarina {2} Renderer     {3} Runtime      {4}  © {5} {6}"</summary>
-    internal static string AboutBody => Get("AboutBody");
+    /// <summary>"Draw your marina to scale and see it in 3D."</summary>
+    internal static string AboutDescription => Get("AboutDescription");
+
+    /// <summary>"Version {0}"</summary>
+    internal static string AboutVersion => Get("AboutVersion");
+
+    /// <summary>"Library"</summary>
+    internal static string AboutLibrary => Get("AboutLibrary");
+
+    /// <summary>"Renderer"</summary>
+    internal static string AboutRenderer => Get("AboutRenderer");
+
+    /// <summary>"Runtime"</summary>
+    internal static string AboutRuntime => Get("AboutRuntime");
+
+    /// <summary>"© {0} {1}"</summary>
+    internal static string AboutCopyright => Get("AboutCopyright");
 
     // ---- Look panel ----------------------------------------------------------------------------------
 

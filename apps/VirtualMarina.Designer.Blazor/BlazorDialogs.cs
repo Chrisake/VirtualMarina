@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using VirtualMarina.Core.Serialization;
 using VirtualMarina.Designer.Resources;
@@ -35,7 +36,7 @@ public enum ModalButton
 }
 
 /// <summary>One question on the modal, and the answer it is waiting for.</summary>
-public sealed class ModalRequest(ModalKind kind, string title, string message, IReadOnlyList<DesignerPromptField> fields, DesignerMessageKind tone, bool preformatted = false)
+public sealed class ModalRequest(ModalKind kind, string title, string message, IReadOnlyList<DesignerPromptField> fields, DesignerMessageKind tone)
 {
     private readonly TaskCompletionSource<ModalButton> _answer = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -47,8 +48,11 @@ public sealed class ModalRequest(ModalKind kind, string title, string message, I
 
     public DesignerMessageKind Tone { get; } = tone;
 
-    /// <summary>True for text laid out in columns (the shortcuts, the About box), shown in a fixed-width font.</summary>
-    public bool Preformatted { get; } = preformatted;
+    /// <summary>What the modal shows instead of a message (the shortcuts, the About box), or null.</summary>
+    public RenderFragment? Content { get; init; }
+
+    /// <summary>A class for the modal showing <see cref="Content"/>, or null.</summary>
+    public string? CssClass { get; init; }
 
     public IReadOnlyList<DesignerPromptField> Fields { get; } = fields;
 
@@ -96,11 +100,12 @@ public sealed class BlazorDialogs(IJSRuntime js) : IDesignerDialogs, IDisposable
     public async Task AlertAsync(string title, string message, DesignerMessageKind kind) =>
         await AskAsync(ModalKind.Alert, title, message, [], kind);
 
-    /// <summary>Shows text laid out in columns, such as the shortcuts, and waits until it is dismissed.</summary>
+    /// <summary>Shows something laid out by a component, such as the shortcuts, and waits until it is dismissed.</summary>
     /// <param name="title">The dialog's title.</param>
-    /// <param name="text">The text, its columns lined up with spaces.</param>
-    public async Task ShowTextAsync(string title, string text) =>
-        await AskAsync(ModalKind.Alert, title, text, [], DesignerMessageKind.Information, preformatted: true);
+    /// <param name="content">What it shows.</param>
+    /// <param name="cssClass">The class that sizes the modal for it.</param>
+    public async Task ShowContentAsync(string title, RenderFragment content, string cssClass) =>
+        await AskAsync(new ModalRequest(ModalKind.Alert, title, string.Empty, [], DesignerMessageKind.Information) { Content = content, CssClass = cssClass });
 
     public async Task<DesignerOpenedFile?> PickDesignAsync()
     {
@@ -154,13 +159,15 @@ public sealed class BlazorDialogs(IJSRuntime js) : IDesignerDialogs, IDisposable
     }
 
     /// <summary>Shows a question on the modal and waits for its answer. Questions asked meanwhile wait their turn.</summary>
-    private async Task<(ModalButton Button, IReadOnlyList<string> Values)> AskAsync(
-        ModalKind kind, string title, string message, IReadOnlyList<DesignerPromptField> fields, DesignerMessageKind tone, bool preformatted = false)
+    private Task<(ModalButton Button, IReadOnlyList<string> Values)> AskAsync(
+        ModalKind kind, string title, string message, IReadOnlyList<DesignerPromptField> fields, DesignerMessageKind tone) =>
+        AskAsync(new ModalRequest(kind, title, message, fields, tone));
+
+    private async Task<(ModalButton Button, IReadOnlyList<string> Values)> AskAsync(ModalRequest request)
     {
         await _modal.WaitAsync();
         try
         {
-            var request = new ModalRequest(kind, title, message, fields, tone, preformatted);
             Current = request;
             Changed?.Invoke(this, EventArgs.Empty);
             var button = await request.Answer;

@@ -1,3 +1,4 @@
+using System.Globalization;
 using VirtualMarina.Core.Design;
 
 namespace VirtualMarina.Designer.Common.Tests;
@@ -131,15 +132,43 @@ public class DesignerCommandsTests
     [InlineData(DesignerPlatform.Browser, "Ctrl+Y, Ctrl+Shift+Z", "Alt+N")]
     public void The_shortcuts_help_lists_the_commands_the_camera_keys_and_the_tools(DesignerPlatform platform, string redo, string newDesign)
     {
-        var help = ShortcutHelp.Build(platform);
+        var sections = ShortcutHelp.Sections(platform);
+        var rows = sections.SelectMany(section => section.Rows).ToList();
 
-        Assert.Contains(redo, help, StringComparison.Ordinal);
-        Assert.Contains(newDesign, help, StringComparison.Ordinal);
-        Assert.Contains("Home", help, StringComparison.Ordinal);
-        Assert.Contains("W A S D", help, StringComparison.Ordinal);
+        Assert.Contains(rows, row => string.Join(", ", row.Keys) == redo);
+        Assert.Contains(rows, row => row.Keys.Contains(newDesign));
+        Assert.Contains(rows, row => row.Keys.Contains("Home"));
+        Assert.Contains(rows, row => row.Keys.Contains("W A S D"));
         foreach (var tool in DesignerCommands.All.Where(command => command.ViewOnly))
         {
-            Assert.Contains(tool.PlainLabel, help, StringComparison.Ordinal);
+            Assert.Contains(rows, row => row.Description == tool.PlainLabel);
+        }
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("el")]
+    public void Every_line_of_the_shortcuts_help_is_read_into_keys_and_a_description(string language)
+    {
+        var before = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            var sections = ShortcutHelp.Sections(DesignerPlatform.Desktop);
+
+            Assert.Equal(7, sections.Count);
+            Assert.Equal([5, 5, 6, 3, 3], sections.Take(5).Select(section => section.Rows.Count));
+            Assert.All(sections, section => Assert.DoesNotContain('(', section.Title));
+            Assert.All(sections.SelectMany(section => section.Rows), row =>
+            {
+                Assert.NotEmpty(row.Keys);
+                Assert.All(row.Keys, key => Assert.False(string.IsNullOrWhiteSpace(key)));
+                Assert.False(string.IsNullOrWhiteSpace(row.Description));
+            });
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = before;
         }
     }
 }
