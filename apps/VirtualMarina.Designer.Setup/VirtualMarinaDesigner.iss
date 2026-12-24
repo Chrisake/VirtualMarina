@@ -22,6 +22,7 @@ PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog commandline
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
+SetupIconFile=..\VirtualMarina.Designer.Common\designer.ico
 UninstallDisplayName={#AppName}
 UninstallDisplayIcon={app}\{#AppExe}
 

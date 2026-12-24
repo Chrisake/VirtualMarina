@@ -92,6 +92,7 @@ internal sealed class MainForm : Form
         AutoScaleMode = AutoScaleMode.Dpi;
 
         Text = Strings.AppName;
+        Icon = new Icon(typeof(MainForm).Assembly.GetManifestResourceStream("designer.ico")!);
         MinimumSize = new Size(1080, 720);
         StartPosition = FormStartPosition.CenterScreen;
         WindowState = FormWindowState.Maximized;

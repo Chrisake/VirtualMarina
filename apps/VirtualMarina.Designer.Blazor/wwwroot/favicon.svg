@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A marina seen from above, whose pier is the pencil drawing it. apps/VirtualMarina.Designer.Common/designer.ico is this drawing at the sizes Windows asks for, simplified at the smallest. -->
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f86ea"/>
+      <stop offset="1" stop-color="#124ca3"/>
+    </linearGradient>
+    <path id="boat" d="M0-20H34C50-20 62-10 68 0C62 10 50 20 34 20H0Q-6 20-6 14V-14Q-6-20 0-20Z"/>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#sea)"/>
+  <g fill="#fff">
+    <use href="#boat" x="164" y="112"/>
+    <use href="#boat" x="164" y="172"/>
+    <use href="#boat" transform="translate(92 112) scale(-1 1)"/>
+    <use href="#boat" transform="translate(92 172) scale(-1 1)"/>
+  </g>
+  <g fill="#9cc3f5">
+    <rect x="170" y="102" width="26" height="20" rx="5"/>
+    <rect x="170" y="162" width="26" height="20" rx="5"/>
+    <rect x="60" y="102" width="26" height="20" rx="5"/>
+    <rect x="60" y="162" width="26" height="20" rx="5"/>
+  </g>
+  <path d="M106 78H150V248H106Z" fill="#ffc53d"/>
+  <path d="M128 78H150V248H128Z" fill="#f0a51e"/>
+  <path d="M106 80L128 24L150 80Z" fill="#ffe9c7"/>
+  <path d="M117.8 50L128 24L138.2 50Z" fill="#1c2530"/>
+  <path d="M106 212H150V224H106Z" fill="#dde2e8"/>
+  <path d="M106 224H150V248H106Z" fill="#f0705f"/>
+</svg>

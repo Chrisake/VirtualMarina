@@ -19,6 +19,7 @@
     <RootNamespace>VirtualMarina.Designer.Desktop</RootNamespace>
     <AssemblyName>VirtualMarina.Designer.Desktop</AssemblyName>
     <Product>VirtualMarina Designer</Product>
+    <ApplicationIcon>..\VirtualMarina.Designer.Common\designer.ico</ApplicationIcon>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
