@@ -90,6 +90,18 @@
   <data name="BerthLabelsAll">
     <value>Όλες</value>
   </data>
+  <data name="PierLabelsNone">
+    <value>Καμία</value>
+  </data>
+  <data name="PierLabelsAll">
+    <value>Όλες</value>
+  </data>
+  <data name="QuayLabelsNone">
+    <value>Κανένα</value>
+  </data>
+  <data name="QuayLabelsAll">
+    <value>Όλα</value>
+  </data>
   <data name="BoatTypeMonohullSailboat">
     <value>Ιστιοφόρο μονής γάστρας</value>
   </data>

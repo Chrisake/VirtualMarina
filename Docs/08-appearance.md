@@ -19,7 +19,7 @@ in sections:
 | `Status` | Status colors, pad and boat opacities, disabled color, status markers |
 | `Land` | Quay, lawn, rock, tree and building colors, and whether trees are shown |
 | `Piers` | Colors of wooden and concrete piers, floats, fenders, bollards, piles, booms and pedestals |
-| `Labels` | The lettering and colors of berth names |
+| `Labels` | The lettering and colors of berth, pier and quay names |
 | `Selection` | The selection marker and the hover and selection highlights |
 | `View` | Camera field of view and smoothing |
 
@@ -55,6 +55,22 @@ marina.BerthLabelMode = BerthLabelMode.NonOccupied;
 - **Characters:** labels use a built-in stroke font (no textures) covering `A–Z`, `0–9` and `- _ + . , : / ( ) # ?`. Lowercase is drawn as uppercase and other characters as `?`.
 
 `BerthLabelModeExtensions.Includes(mode, status)` and `GetDisplayName(mode)` help build a mode picker.
+
+### Pier and quay names
+
+```csharp
+marina.PierLabelMode = PierLabelMode.All;   // None (default) | All
+marina.QuayLabelMode = QuayLabelMode.All;   // None (default) | All
+```
+
+- **Piers** show their `Name` along the middle of the deck, at most 55% of its width, 80% of its length and 2.5 m tall.
+- **Quays**, the land areas of kind `LandKind.Quay`, show their `Name` (or else their `Id`) on the ground, up to 4 m tall. The
+  name goes where the outline leaves most room, clear of the berths ashore and of buildings and higher ground on the quay. Where
+  that leaves no room for a readable name, it is written across them. Other kinds of land are not labeled.
+- **Orientation:** along the pier, or along the longest edge of the quay or across it, reading upright on a map with north at the top.
+- **Color:** `Style.Labels.AshoreColor`, 0.45 m above the deck or the ground.
+
+The three label modes are independent, use the same lettering, and are saved with the design.
 
 ### The font the labels are set in
 

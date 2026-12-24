@@ -199,6 +199,8 @@ Writes each berth's `DisplayName` (its `Label`, or else its id) flat on the wate
 - **Colour:** white normally, yellow while hovered or selected, grey for disabled berths.
 - **Which berths:** hidden berths and berths excluded by the status filter get no label.
 
+`marina.PierLabelMode` and `marina.QuayLabelMode` (`None` or `All`) write the names of the piers along their decks and of the quays on the ground.
+
 The text uses a built-in stroke font: one flat mesh per character, no textures. It renders the same on every backend. The shader lifts the text just above the highest point the waves can reach, which is the sum of the wave component amplitudes × `Water.WaveAmplitude` (`ShaderSources.MaxWaveHeightFactor`). Since both the camera and the text are above that level, waves never cover a name from any viewpoint, even if you raise the amplitude. It covers A–Z, 0–9 and `- _ + . , : / ( ) # ?`. Lowercase letters are drawn as uppercase, and anything else is drawn as `?`.
 
 ### One boat across several berths

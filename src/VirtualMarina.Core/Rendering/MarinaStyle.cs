@@ -242,7 +242,7 @@ public sealed class StructureStyle : StyleSection
     }
 }
 
-/// <summary>Colors of berth names written on the water (<see cref="MarinaStyle.Labels"/>; see <c>BerthLabelMode</c>).</summary>
+/// <summary>Lettering and colors of the names of berths, piers and quays (<see cref="MarinaStyle.Labels"/>; see <c>BerthLabelMode</c>, <c>PierLabelMode</c> and <c>QuayLabelMode</c>).</summary>
 public sealed class LabelStyle : StyleSection
 {
     private ColorRgba _color = new(0.97f, 0.98f, 1f);
@@ -284,7 +284,7 @@ public sealed class LabelStyle : StyleSection
     public ColorRgba Color { get => _color; set => SetField(ref _color, value); }
 
     /// <summary>
-    /// Label of a berth ashore (<see cref="Domain.Berth.IsOnLand"/>). Dark by default, because a name ashore is
+    /// Label of a berth ashore (<see cref="Domain.Berth.IsOnLand"/>), a pier or a quay. Dark by default, because a name ashore is
     /// read against quay concrete or grass rather than against water, and <see cref="Color"/> is near-white so it
     /// carries on the dark sea. Set it to <see cref="Color"/> to letter both the same way again.
     /// </summary>

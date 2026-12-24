@@ -49,6 +49,10 @@ internal sealed class SceneState
 
     public BerthLabelMode LabelMode { get; init; }
 
+    public PierLabelMode PierLabelMode { get; init; }
+
+    public QuayLabelMode QuayLabelMode { get; init; }
+
     public required MarinaStyle Style { get; init; }
 
     public StatusColorScheme Colors => Style.Status;
@@ -189,6 +193,34 @@ internal static class SceneBuilder
             // visuals and boats, but not structure.
             if (!berth.IsVisible || !berth.HasFingerPiers || berth.IsOnLand) continue;
             AddFingerPiers(output, berth, berth.PierId is null ? null : state.PierLookup(berth.PierId), state, palette);
+        }
+
+        AddStructureNames(output, state, palette);
+    }
+
+    /// <summary>The names of the piers, along their decks, and of the quays, on the ground.</summary>
+    private static void AddStructureNames(List<RenderObject> output, SceneState state, Palette palette)
+    {
+        // Nothing highlights a pier or a quay, and neither rides the waves, so their names all look the same.
+        var look = new TextLook(palette.LabelAshore, 0.15f, RenderAnimation.None, 0f);
+
+        if (state.PierLabelMode != PierLabelMode.None)
+        {
+            foreach (var pier in state.Piers)
+            {
+                var name = string.IsNullOrWhiteSpace(pier.Name) ? pier.Id : pier.Name;
+                AddText(output, name.Trim(), width => NamePlacement.OnPier(pier, width), pier.DeckHeight + LabelHeightAboveLand, look, palette);
+            }
+        }
+
+        if (state.QuayLabelMode != QuayLabelMode.None)
+        {
+            foreach (var land in state.Land.Where(land => land.Kind == LandKind.Quay))
+            {
+                var name = string.IsNullOrWhiteSpace(land.Name) ? land.Id : land.Name;
+                var obstacles = NamePlacement.ObstaclesOn(land, state.Berths, state.Land);
+                AddText(output, name.Trim(), width => NamePlacement.OnQuay(land, width, obstacles), land.Height + LabelHeightAboveLand, look, palette);
+            }
         }
     }
 
@@ -372,7 +404,25 @@ internal static class SceneBuilder
     /// </summary>
     private static void AddLabel(List<RenderObject> output, Berth berth, bool highlighted, float phase, float? ground, Palette palette)
     {
-        var text = berth.DisplayName.Trim();
+        var look = new TextLook(
+            LabelTint(berth, highlighted, palette), highlighted ? 0.35f : 0.15f, ground.HasValue ? RenderAnimation.None : RenderAnimation.AboveWaves, phase);
+        AddText(
+            output, berth.DisplayName.Trim(), width => new TextPlacement(BerthPlacement.LabelPlacementForWidth(berth, width)),
+            ground is { } g ? g + LabelHeightAboveLand : LabelHeightAboveWater, look, palette);
+    }
+
+    /// <summary>How a line of text is drawn, wherever it stands.</summary>
+    private readonly record struct TextLook(Vector4 Tint, float Emissive, RenderAnimation Animation, float Phase);
+
+    /// <summary>A line of text lying flat, one object per character.</summary>
+    /// <param name="output">Receives the characters.</param>
+    /// <param name="text">The text; nothing is drawn when it is empty.</param>
+    /// <param name="place">Where it goes, given how wide it runs in multiples of its height; null when there is no room for it.</param>
+    /// <param name="lift">World Y it lies at.</param>
+    /// <param name="look">Its color and movement.</param>
+    /// <param name="palette">The lettering.</param>
+    private static void AddText(List<RenderObject> output, string text, Func<float, TextPlacement?> place, float lift, TextLook look, Palette palette)
+    {
         if (text.Length == 0) return;
 
         var font = palette.LabelFontFamily;
@@ -384,12 +434,9 @@ internal static class SceneBuilder
         Span<float> advances = text.Length <= 64 ? stackalloc float[text.Length] : new float[text.Length];
         var total = MeasureLabel(text, captured, font, advances);
 
-        var (center, height, upHeading, reading) = BerthPlacement.LabelPlacementForWidth(berth, total);
-        var tint = LabelTint(berth, highlighted, palette);
+        if (place(total) is not { } placement) return;
+        var (center, height, upHeading, reading) = placement;
         var scale = new Vector3(height, 1f, height);
-        var lift = ground is { } g ? g + LabelHeightAboveLand : LabelHeightAboveWater;
-        var emissive = highlighted ? 0.35f : 0.15f;
-        var animation = ground.HasValue ? RenderAnimation.None : RenderAnimation.AboveWaves;
         var pen = total * -0.5f;
 
         for (var i = 0; i < text.Length; i++)
@@ -399,7 +446,7 @@ internal static class SceneBuilder
             {
                 var position = center + reading * ((pen + (advance * 0.5f)) * height);
                 output.Add(new RenderObject(
-                    meshId, MarinaMath.CreatePlacement(scale, upHeading, MarinaMath.ToWorld(position, lift)), tint, emissive, animation, phase));
+                    meshId, MarinaMath.CreatePlacement(scale, upHeading, MarinaMath.ToWorld(position, lift)), look.Tint, look.Emissive, look.Animation, look.Phase));
             }
 
             pen += advance;

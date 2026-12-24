@@ -76,6 +76,20 @@ internal static class Strings
     /// <summary>"All"</summary>
     internal static string BerthLabelsAll => Get("BerthLabelsAll");
 
+    // ---- Pier and quay label modes -------------------------------------------------------------------
+
+    /// <summary>"None"</summary>
+    internal static string PierLabelsNone => Get("PierLabelsNone");
+
+    /// <summary>"All"</summary>
+    internal static string PierLabelsAll => Get("PierLabelsAll");
+
+    /// <summary>"None"</summary>
+    internal static string QuayLabelsNone => Get("QuayLabelsNone");
+
+    /// <summary>"All"</summary>
+    internal static string QuayLabelsAll => Get("QuayLabelsAll");
+
     // ---- Boat types ----------------------------------------------------------------------------------
 
     /// <summary>"Monohull Sailboat"</summary>

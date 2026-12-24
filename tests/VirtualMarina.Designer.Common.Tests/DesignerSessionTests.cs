@@ -310,6 +310,24 @@ public class DesignerSessionTests
     }
 
     [Fact]
+    public void Pier_and_quay_labels_toggle_on_their_own_and_are_saved_with_the_design()
+    {
+        using var session = NewSession(out _, out var marina);
+        var berths = marina.BerthLabelMode;
+
+        session.TogglePierLabels();
+        Assert.True(session.IsDirty);
+        Assert.Equal(PierLabelMode.All, marina.PierLabelMode);
+        Assert.Equal(QuayLabelMode.None, marina.QuayLabelMode);
+
+        session.ToggleQuayLabels();
+        session.TogglePierLabels();
+        Assert.Equal(PierLabelMode.None, marina.PierLabelMode);
+        Assert.Equal(QuayLabelMode.All, marina.QuayLabelMode);
+        Assert.Equal(berths, marina.BerthLabelMode);
+    }
+
+    [Fact]
     public void The_look_panel_draws_full_haze_and_the_others_damp_it()
     {
         using var session = NewSession(out _, out var marina);

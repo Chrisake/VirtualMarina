@@ -63,6 +63,12 @@ public enum DesignerCommandId
     /// <summary>Marina ▸ Berth Labels.</summary>
     BerthLabels,
 
+    /// <summary>Marina ▸ Pier Labels.</summary>
+    PierLabels,
+
+    /// <summary>Marina ▸ Quay Labels.</summary>
+    QuayLabels,
+
     /// <summary>Help ▸ Shortcuts.</summary>
     Shortcuts,
 
@@ -278,6 +284,8 @@ public static class DesignerCommands
         Command(DesignerCommandId.Appearance, "appearance", () => Strings.MenuAppearance, []),
         Command(DesignerCommandId.Cameras, "cameras", () => Strings.MenuCameras, []),
         Command(DesignerCommandId.BerthLabels, "berthLabels", () => Strings.MenuBerthLabels, []),
+        Command(DesignerCommandId.PierLabels, "pierLabels", () => Strings.MenuPierLabels, []),
+        Command(DesignerCommandId.QuayLabels, "quayLabels", () => Strings.MenuQuayLabels, []),
         Command(DesignerCommandId.Shortcuts, "shortcuts", () => Strings.MenuShortcuts, ["F1"]),
         Command(DesignerCommandId.About, "about", () => Strings.MenuAbout, []),
         Command(DesignerCommandId.Escape, "escape", () => Strings.ToolNavigate, ["Escape"], yieldsToTextFields: true),

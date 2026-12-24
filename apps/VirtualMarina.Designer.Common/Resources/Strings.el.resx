@@ -141,6 +141,12 @@
   <data name="MenuBerthLabels">
     <value>&amp;Ονόματα θέσεων</value>
   </data>
+  <data name="MenuPierLabels">
+    <value>Ονόματα &amp;προβλητών</value>
+  </data>
+  <data name="MenuQuayLabels">
+    <value>Ονόματα κ&amp;ρηπιδωμάτων</value>
+  </data>
   <data name="MenuCameras">
     <value>&amp;Κάμερες</value>
   </data>
@@ -269,6 +275,18 @@
   </data>
   <data name="LogBerthLabelsHidden">
     <value>Τα ονόματα των θέσεων είναι κρυμμένα</value>
+  </data>
+  <data name="LogPierLabelsShown">
+    <value>Τα ονόματα των προβλητών εμφανίζονται</value>
+  </data>
+  <data name="LogPierLabelsHidden">
+    <value>Τα ονόματα των προβλητών είναι κρυμμένα</value>
+  </data>
+  <data name="LogQuayLabelsShown">
+    <value>Τα ονόματα των κρηπιδωμάτων εμφανίζονται</value>
+  </data>
+  <data name="LogQuayLabelsHidden">
+    <value>Τα ονόματα των κρηπιδωμάτων είναι κρυμμένα</value>
   </data>
   <data name="LogFailed">
     <value>{0}: {1}</value>

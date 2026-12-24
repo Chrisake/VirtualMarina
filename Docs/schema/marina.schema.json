@@ -46,6 +46,8 @@
     "mooringStyle": { "enum": [ "Alongside", "BowIn" ] },
     "berthSeparator": { "enum": [ "FingerPiers", "None", "FingerPier", "Piles", "Boom", "SinglePile", "PairedFingerPiers" ] },
     "berthLabelMode": { "enum": [ "None", "OnlyFree", "NonOccupied", "All" ] },
+    "pierLabelMode": { "enum": [ "None", "All" ] },
+    "quayLabelMode": { "enum": [ "None", "All" ] },
     "labelFont": { "enum": [ "Regular", "Bold", "Condensed", "Wide" ] },
     "labelTypeface": { "enum": [ "Sans", "Serif", "Slab" ] },
 
@@ -217,7 +219,9 @@
         "labels": { "$ref": "#/$defs/labels" },
         "selection": { "$ref": "#/$defs/selection" },
         "view": { "$ref": "#/$defs/view" },
-        "berthLabels": { "$ref": "#/$defs/berthLabelMode" }
+        "berthLabels": { "$ref": "#/$defs/berthLabelMode" },
+        "pierLabels": { "$ref": "#/$defs/pierLabelMode" },
+        "quayLabels": { "$ref": "#/$defs/quayLabelMode" }
       }
     },
     "water": {

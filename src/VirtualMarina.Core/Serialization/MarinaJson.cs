@@ -103,6 +103,8 @@ public static class MarinaJson
             new TolerantEnumConverter<BoatType>(),
             new TolerantEnumConverter<MooringStyle>(),
             new TolerantEnumConverter<BerthLabelMode>(),
+            new TolerantEnumConverter<PierLabelMode>(),
+            new TolerantEnumConverter<QuayLabelMode>(),
             new TolerantEnumConverter<LabelFont>(),
             new TolerantEnumConverter<LabelTypeface>(),
         },

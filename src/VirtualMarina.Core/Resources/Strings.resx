@@ -88,6 +88,19 @@
   <data name="BerthLabelsAll">
     <value>All</value>
   </data>
+  <!-- Pier and quay label modes -->
+  <data name="PierLabelsNone">
+    <value>None</value>
+  </data>
+  <data name="PierLabelsAll">
+    <value>All</value>
+  </data>
+  <data name="QuayLabelsNone">
+    <value>None</value>
+  </data>
+  <data name="QuayLabelsAll">
+    <value>All</value>
+  </data>
   <!-- Boat types -->
   <data name="BoatTypeMonohullSailboat">
     <value>Monohull Sailboat</value>

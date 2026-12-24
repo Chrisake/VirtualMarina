@@ -147,6 +147,12 @@
   <data name="MenuBerthLabels">
     <value>Berth &amp;Labels</value>
   </data>
+  <data name="MenuPierLabels">
+    <value>&amp;Pier Labels</value>
+  </data>
+  <data name="MenuQuayLabels">
+    <value>&amp;Quay Labels</value>
+  </data>
   <data name="MenuCameras">
     <value>&amp;Cameras</value>
   </data>
@@ -294,6 +300,18 @@
   </data>
   <data name="LogBerthLabelsHidden">
     <value>Berth labels hidden</value>
+  </data>
+  <data name="LogPierLabelsShown">
+    <value>Pier labels shown</value>
+  </data>
+  <data name="LogPierLabelsHidden">
+    <value>Pier labels hidden</value>
+  </data>
+  <data name="LogQuayLabelsShown">
+    <value>Quay labels shown</value>
+  </data>
+  <data name="LogQuayLabelsHidden">
+    <value>Quay labels hidden</value>
   </data>
   <data name="LogFailed">
     <value>{0}: {1}</value>

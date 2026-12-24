@@ -222,6 +222,8 @@ interface VirtualMarina.Core.Api.IMarinaVisualizer
     VirtualMarina.Core.Api.BerthLabelMode BerthLabelMode { get; set; }
     VirtualMarina.Core.Api.BerthPopup? ActivePopup { get; }
     VirtualMarina.Core.Api.MarinaStatistics GetStatistics()
+    VirtualMarina.Core.Api.PierLabelMode PierLabelMode { get; set; }
+    VirtualMarina.Core.Api.QuayLabelMode QuayLabelMode { get; set; }
     VirtualMarina.Core.Api.SelectionResult SetSelection(IEnumerable<string> berthIds, bool focusCamera = false, VirtualMarina.Core.Camera.CameraAngle? focusAngle = null)
     VirtualMarina.Core.Api.SelectionResult SetSelection(params string[] berthIds)
     VirtualMarina.Core.Camera.CameraAngle? DefaultFocusAngle { get; set; }
@@ -424,6 +426,8 @@ sealed class VirtualMarina.Core.Api.MarinaVisualizer : VirtualMarina.Core.Api.IM
     VirtualMarina.Core.Api.BerthLabelMode BerthLabelMode { get; set; }
     VirtualMarina.Core.Api.BerthPopup? ActivePopup { get; }
     VirtualMarina.Core.Api.MarinaStatistics GetStatistics()
+    VirtualMarina.Core.Api.PierLabelMode PierLabelMode { get; set; }
+    VirtualMarina.Core.Api.QuayLabelMode QuayLabelMode { get; set; }
     VirtualMarina.Core.Api.SelectionResult SetSelection(IEnumerable<string> berthIds, bool focusCamera = false, VirtualMarina.Core.Camera.CameraAngle? focusAngle = null)
     VirtualMarina.Core.Api.SelectionResult SetSelection(params string[] berthIds)
     VirtualMarina.Core.Api.StatusColorScheme Colors { get; }
@@ -578,6 +582,13 @@ sealed class VirtualMarina.Core.Api.MultiBerthSelectedEventArgs : EventArgs
     bool IsNewSelection { get; }
     bool OpensActions { get; }
 
+enum VirtualMarina.Core.Api.PierLabelMode : IComparable, IConvertible, IFormattable, ISpanFormattable
+    All = 1
+    None = 0
+
+static class VirtualMarina.Core.Api.PierLabelModeExtensions
+    static string GetDisplayName(VirtualMarina.Core.Api.PierLabelMode mode)
+
 sealed record VirtualMarina.Core.Api.PierUpdate : IEquatable<VirtualMarina.Core.Api.PierUpdate>
     .ctor(string PierId)
     Vector2? Center { get; init; }
@@ -599,6 +610,13 @@ sealed record VirtualMarina.Core.Api.PierUpdate : IEquatable<VirtualMarina.Core.
     string PierId { get; init; }
     string? Name { get; init; }
     void Deconstruct(out string PierId)
+
+enum VirtualMarina.Core.Api.QuayLabelMode : IComparable, IConvertible, IFormattable, ISpanFormattable
+    All = 1
+    None = 0
+
+static class VirtualMarina.Core.Api.QuayLabelModeExtensions
+    static string GetDisplayName(VirtualMarina.Core.Api.QuayLabelMode mode)
 
 sealed record VirtualMarina.Core.Api.RejectedBerth : IEquatable<VirtualMarina.Core.Api.RejectedBerth>
     .ctor(string BerthId, VirtualMarina.Core.Api.BerthSelectionRejection Reason)
@@ -2189,6 +2207,8 @@ sealed class VirtualMarina.Core.Serialization.MarinaDocument
     Task SaveAsync(Stream utf8Json, bool indented = true, bool stripOccupancy = true, CancellationToken cancellationToken = null)
     Version Version { get; }
     VirtualMarina.Core.Api.BerthLabelMode BerthLabels { get; set; }
+    VirtualMarina.Core.Api.PierLabelMode PierLabels { get; set; }
+    VirtualMarina.Core.Api.QuayLabelMode QuayLabels { get; set; }
     VirtualMarina.Core.Camera.CameraPose? Camera { get; set; }
     VirtualMarina.Core.Design.DesignerSettings? Designer { get; set; }
     VirtualMarina.Core.Domain.MarinaLayout Layout { get; set; }

@@ -602,6 +602,12 @@ public interface IMarinaVisualizer
     /// <summary>Which berths have their name written on the water: None (default), OnlyFree, NonOccupied or All.</summary>
     BerthLabelMode BerthLabelMode { get; set; }
 
+    /// <summary>Which piers have their name written along their deck: None (default) or All.</summary>
+    PierLabelMode PierLabelMode { get; set; }
+
+    /// <summary>Which quays have their name written on the ground: None (default) or All.</summary>
+    QuayLabelMode QuayLabelMode { get; set; }
+
     /// <summary>Statuses currently shown. Filtered-out berths keep their structure but lose status visuals, boats, labels and interaction.</summary>
     BerthStatusFilter StatusFilter { get; }
 

@@ -111,6 +111,12 @@ internal static class Strings
     /// <summary>"Berth &amp;Labels"</summary>
     internal static string MenuBerthLabels => Get("MenuBerthLabels");
 
+    /// <summary>"&amp;Pier Labels"</summary>
+    internal static string MenuPierLabels => Get("MenuPierLabels");
+
+    /// <summary>"&amp;Quay Labels"</summary>
+    internal static string MenuQuayLabels => Get("MenuQuayLabels");
+
     /// <summary>"&amp;Cameras"</summary>
     internal static string MenuCameras => Get("MenuCameras");
 
@@ -243,6 +249,18 @@ internal static class Strings
 
     /// <summary>"Berth labels hidden"</summary>
     internal static string LogBerthLabelsHidden => Get("LogBerthLabelsHidden");
+
+    /// <summary>"Pier labels shown"</summary>
+    internal static string LogPierLabelsShown => Get("LogPierLabelsShown");
+
+    /// <summary>"Pier labels hidden"</summary>
+    internal static string LogPierLabelsHidden => Get("LogPierLabelsHidden");
+
+    /// <summary>"Quay labels shown"</summary>
+    internal static string LogQuayLabelsShown => Get("LogQuayLabelsShown");
+
+    /// <summary>"Quay labels hidden"</summary>
+    internal static string LogQuayLabelsHidden => Get("LogQuayLabelsHidden");
 
     /// <summary>"{0}: {1}"</summary>
     internal static string LogFailed => Get("LogFailed");

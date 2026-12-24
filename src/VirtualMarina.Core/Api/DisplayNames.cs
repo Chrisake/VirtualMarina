@@ -11,7 +11,8 @@ namespace VirtualMarina.Core.Api;
 /// <remarks>
 /// The text comes from the core library's resources and follows <see cref="MarinaLocalization.Culture"/>.
 /// <see cref="Domain.Pier.GetDisplayName(PierType)"/>, <see cref="BoatTypeCatalog.GetDisplayName(BoatType)"/> and
-/// <c>GetDisplayName()</c> on <see cref="BerthStatus"/> and <see cref="BerthLabelMode"/> name the rest.
+/// <c>GetDisplayName()</c> on <see cref="BerthStatus"/>, <see cref="BerthLabelMode"/>, <see cref="PierLabelMode"/> and
+/// <see cref="QuayLabelMode"/> name the rest.
 /// </remarks>
 public static class DisplayNames
 {

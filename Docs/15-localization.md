@@ -60,7 +60,7 @@ comboBox.Items.Add(PierSides.Left.GetDisplayName());                  // "Boats 
 label.Text = berth.Status.GetDisplayName();                           // "Temporarily Free"
 ```
 
-`GetDisplayName()` is an extension method for `BerthStatus`, `BerthLabelMode`, `PierServices`, `PierSides`, `LandKind`, `HinterlandScenery`, `DividerType`, `MooringStyle` and `DesignTool`. Boat and pier types have static ones: `BoatTypeCatalog.GetDisplayName(type)` and `Pier.GetDisplayName(type)`.
+`GetDisplayName()` is an extension method for `BerthStatus`, `BerthLabelMode`, `PierLabelMode`, `QuayLabelMode`, `PierServices`, `PierSides`, `LandKind`, `HinterlandScenery`, `DividerType`, `MooringStyle` and `DesignTool`. Boat and pier types have static ones: `BoatTypeCatalog.GetDisplayName(type)` and `Pier.GetDisplayName(type)`.
 
 ## Adding a language
 

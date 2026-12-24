@@ -10,7 +10,7 @@ MarinaDocument.FromVisualizer(marina, generator: "My Designer 1.0").Save(@"C:\ma
 MarinaDocument.Load(@"C:\marinas\harbor.marina.json").ApplyTo(marinaView.Marina);
 ```
 
-That is the whole integration: `ApplyTo` sets the style (so the water grid is built at the stored size), loads the layout, sets the label mode, places the camera and restores the designer's tool settings.
+That is the whole integration: `ApplyTo` sets the style (so the water grid is built at the stored size), loads the layout, sets the label modes, places the camera and restores the designer's tool settings.
 
 ## MarinaDocument
 
@@ -19,7 +19,7 @@ That is the whole integration: `ApplyTo` sets the style (so the water grid is bu
 | `Name`, `Description` | Name of the marina (stored as `MarinaLayout.Name`) and a free-text note |
 | `Layout` | Land areas, piers, dividers, berths and multi-berths |
 | `Style` | The whole `MarinaStyle`: water and waves, lighting, status colors, land, piers, labels, selection, camera optics |
-| `BerthLabels` | Which berths show their name on the water |
+| `BerthLabels`, `PierLabels`, `QuayLabels` | Which berths, piers and quays show their name |
 | `Camera` | Where the view opens (`CameraPose`), or null for the automatic overview |
 | `Designer` | The designer's tool settings (`DesignerSettings`), so a design reopens the way it was left |
 | `ReferenceImage` | The photo the marina was traced on, with its place and scale (`ReferenceImageRecord`: an `Image` holding the original file bytes as a `byte[]` in `EncodedData`, plus `Center`, `MetersPerPixel`, `Opacity`, `Visible`, `AboveScene`), or null |
@@ -97,7 +97,7 @@ Keeping the photo in a separate file next to the design (or packing both into on
     "status": { "free": "#33C751", "occupied": "#E6332E", "padOpacity": 0.45 },
     "land": { "quay": "#BDB8AB", "grass": "#66944D", "building": "#CCC7BA", "roof": "#965440", "showTrees": true },
     "structures": { "pedestal": "#D1D4D9", "power": "#F2C21C", "water": "#2985D9" },
-    "berthLabels": "None"
+    "berthLabels": "None", "pierLabels": "None", "quayLabels": "None"
   },
   "camera": { "target": [12, 0, -40], "yawDegrees": 33, "pitchDegrees": 41, "distance": 180 },
   "designer": {

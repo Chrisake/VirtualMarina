@@ -142,6 +142,8 @@ internal sealed class MainForm : Form
         _commands[DesignerCommandId.Appearance] = () => _session.ToggleSidePanel(DesignerSidePanel.Look);
         _commands[DesignerCommandId.Cameras] = () => _session.ToggleSidePanel(DesignerSidePanel.Cameras);
         _commands[DesignerCommandId.BerthLabels] = _session.ToggleBerthLabels;
+        _commands[DesignerCommandId.PierLabels] = _session.TogglePierLabels;
+        _commands[DesignerCommandId.QuayLabels] = _session.ToggleQuayLabels;
         _commands[DesignerCommandId.Shortcuts] = ShowShortcuts;
         _commands[DesignerCommandId.About] = ShowAbout;
         _commands[DesignerCommandId.Escape] = () => Marina.Input.KeyDown(MarinaKey.Escape);
@@ -289,7 +291,7 @@ internal sealed class MainForm : Form
         var view = Menu(Strings.MenuView, DesignerCommandId.TopView, DesignerCommandId.FitMarina, DesignerCommandId.FitImage, null, DesignerCommandId.ShowLog);
 
         // Ticked when on: they show or hide something beside the marina, rather than open a window.
-        var marina = Menu(Strings.MenuMarina, DesignerCommandId.Appearance, DesignerCommandId.Cameras, DesignerCommandId.BerthLabels);
+        var marina = Menu(Strings.MenuMarina, DesignerCommandId.Appearance, DesignerCommandId.Cameras, null, DesignerCommandId.BerthLabels, DesignerCommandId.PierLabels, DesignerCommandId.QuayLabels);
         var help = Menu(Strings.MenuHelp, DesignerCommandId.Shortcuts, DesignerCommandId.About);
 
         // Under Open; filled in every time the menu opens, since other designer windows add to the same list.
@@ -623,6 +625,8 @@ internal sealed class MainForm : Form
         _menuItems[DesignerCommandId.Appearance].Checked = _session.SidePanel == DesignerSidePanel.Look;
         _menuItems[DesignerCommandId.Cameras].Checked = _session.SidePanel == DesignerSidePanel.Cameras;
         _menuItems[DesignerCommandId.BerthLabels].Checked = Marina.BerthLabelMode != BerthLabelMode.None;
+        _menuItems[DesignerCommandId.PierLabels].Checked = Marina.PierLabelMode != PierLabelMode.None;
+        _menuItems[DesignerCommandId.QuayLabels].Checked = Marina.QuayLabelMode != QuayLabelMode.None;
         _lookButton.Checked = _session.SidePanel == DesignerSidePanel.Look;
         _camerasButton.Checked = _session.SidePanel == DesignerSidePanel.Cameras;
     }

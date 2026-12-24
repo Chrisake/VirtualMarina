@@ -930,17 +930,23 @@ internal sealed class PresentationDto : ExtensibleDto
 
     public BerthLabelMode? BerthLabels { get; set; }
 
-    public static PresentationDto From(MarinaStyle style, BerthLabelMode labels) => new()
+    public PierLabelMode? PierLabels { get; set; }
+
+    public QuayLabelMode? QuayLabels { get; set; }
+
+    public static PresentationDto From(MarinaDocument document) => new()
     {
-        Water = WaterDto.From(style.Water),
-        Lighting = LightingDto.From(style.Lighting),
-        Status = StatusDto.From(style.Status),
-        Land = LandStyleDto.From(style.Land),
-        Structures = StructureDto.From(style.Piers),
-        Labels = LabelDto.From(style.Labels),
-        Selection = SelectionDto.From(style.Selection),
-        View = ViewDto.From(style.View),
-        BerthLabels = labels,
+        Water = WaterDto.From(document.Style.Water),
+        Lighting = LightingDto.From(document.Style.Lighting),
+        Status = StatusDto.From(document.Style.Status),
+        Land = LandStyleDto.From(document.Style.Land),
+        Structures = StructureDto.From(document.Style.Piers),
+        Labels = LabelDto.From(document.Style.Labels),
+        Selection = SelectionDto.From(document.Style.Selection),
+        View = ViewDto.From(document.Style.View),
+        BerthLabels = document.BerthLabels,
+        PierLabels = document.PierLabels,
+        QuayLabels = document.QuayLabels,
     };
 
     public MarinaStyle ToStyle()

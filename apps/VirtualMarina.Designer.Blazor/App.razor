@@ -206,7 +206,7 @@
         new("file", Strings.MenuFile, [DesignerCommandId.New, DesignerCommandId.Open, null, DesignerCommandId.Save, DesignerCommandId.SaveAs, null, DesignerCommandId.LoadImage]),
         new("edit", Strings.MenuEdit, [DesignerCommandId.Undo, DesignerCommandId.Redo, DesignerCommandId.CancelDraft, null, DesignerCommandId.MoveBerths, DesignerCommandId.Rename, null, DesignerCommandId.MarinaProperties]),
         new("view", Strings.MenuView, [DesignerCommandId.TopView, DesignerCommandId.FitMarina, DesignerCommandId.FitImage, null, DesignerCommandId.ShowLog]),
-        new("marina", Strings.MenuMarina, [DesignerCommandId.Appearance, DesignerCommandId.Cameras, DesignerCommandId.BerthLabels]),
+        new("marina", Strings.MenuMarina, [DesignerCommandId.Appearance, DesignerCommandId.Cameras, null, DesignerCommandId.BerthLabels, DesignerCommandId.PierLabels, DesignerCommandId.QuayLabels]),
         new("help", Strings.MenuHelp, [DesignerCommandId.Shortcuts, DesignerCommandId.About]),
     ];
 
@@ -267,6 +267,8 @@
         DesignerCommandId.Appearance => _session.SidePanel == DesignerSidePanel.Look,
         DesignerCommandId.Cameras => _session.SidePanel == DesignerSidePanel.Cameras,
         DesignerCommandId.BerthLabels => Marina.BerthLabelMode != BerthLabelMode.None,
+        DesignerCommandId.PierLabels => Marina.PierLabelMode != PierLabelMode.None,
+        DesignerCommandId.QuayLabels => Marina.QuayLabelMode != QuayLabelMode.None,
         _ => null,
     };
 
@@ -345,6 +347,8 @@
             case DesignerCommandId.Appearance: _session.ToggleSidePanel(DesignerSidePanel.Look); break;
             case DesignerCommandId.Cameras: _session.ToggleSidePanel(DesignerSidePanel.Cameras); break;
             case DesignerCommandId.BerthLabels: _session.ToggleBerthLabels(); break;
+            case DesignerCommandId.PierLabels: _session.TogglePierLabels(); break;
+            case DesignerCommandId.QuayLabels: _session.ToggleQuayLabels(); break;
             case DesignerCommandId.Shortcuts: await _dialogs.ShowTextAsync(Strings.ShortcutsTitle, ShortcutHelp.Build(DesignerPlatform.Browser)); break;
             case DesignerCommandId.About: await ShowAboutAsync(); break;
             case DesignerCommandId.Escape: Escape(); break;

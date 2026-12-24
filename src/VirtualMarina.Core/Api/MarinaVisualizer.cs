@@ -90,6 +90,8 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
     private string? _hoveredBerthId;
     private BerthStatusFilter _statusFilter = BerthStatusFilter.All;
     private BerthLabelMode _berthLabelMode = BerthLabelMode.None;
+    private PierLabelMode _pierLabelMode = PierLabelMode.None;
+    private QuayLabelMode _quayLabelMode = QuayLabelMode.None;
     private bool _redrawRequested = true;
     private (Matrix4x4 View, Matrix4x4 Projection, FrameLighting Lighting, FrameWater Water) _drawn;
     private int _updateDepth;
@@ -249,6 +251,41 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
         }
     }
 
+    /// <summary>
+    /// Which piers have their name (<see cref="Pier.Name"/>, or the id when it is blank) written along the middle of their
+    /// deck, sized to fit it. Default <see cref="PierLabelMode.None"/>.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not a defined <see cref="Api.PierLabelMode"/>.</exception>
+    public PierLabelMode PierLabelMode
+    {
+        get => _pierLabelMode;
+        set
+        {
+            if (!Enum.IsDefined(value)) throw new ArgumentOutOfRangeException(nameof(value), value, null);
+            if (value == _pierLabelMode) return;
+            _pierLabelMode = value;
+            Invalidate(SceneChanges.Structure);
+        }
+    }
+
+    /// <summary>
+    /// Which quays (land areas of kind <see cref="LandKind.Quay"/>) have their name (<see cref="LandArea.Name"/>, or the id when
+    /// it has none) written on the ground, where the outline leaves most room clear of the berths ashore. Default
+    /// <see cref="QuayLabelMode.None"/>.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not a defined <see cref="Api.QuayLabelMode"/>.</exception>
+    public QuayLabelMode QuayLabelMode
+    {
+        get => _quayLabelMode;
+        set
+        {
+            if (!Enum.IsDefined(value)) throw new ArgumentOutOfRangeException(nameof(value), value, null);
+            if (value == _quayLabelMode) return;
+            _quayLabelMode = value;
+            Invalidate(SceneChanges.Structure);
+        }
+    }
+
     /// <summary>Seconds of animation time accumulated through <see cref="Update(double, bool)"/>.</summary>
     public double Time => _time;
 
@@ -394,6 +431,8 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
         PrimarySelectedId = _selection.Count > 0 ? _selection[^1] : null,
         HoveredBerthId = _hoveredBerthId,
         LabelMode = _berthLabelMode,
+        PierLabelMode = _pierLabelMode,
+        QuayLabelMode = _quayLabelMode,
         Style = _style,
         Meshes = Meshes,
     };
@@ -570,7 +609,7 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
     private void OnLabelStyleChanged(object? sender, EventArgs e)
     {
         RegisterLabelFont(_style.Labels.Font);
-        MarkBerthsDirty();
+        MarkLabelsDirty();
     }
 
     /// <summary>
@@ -593,7 +632,14 @@ public sealed partial class MarinaVisualizer : IMarinaVisualizer
         }
 
         _registeredLabelFont = font;
-        MarkBerthsDirty();
+        MarkLabelsDirty();
+    }
+
+    /// <summary>The lettering changed: the berths are drawn again, and the piers and land too when they carry names.</summary>
+    private void MarkLabelsDirty()
+    {
+        var named = _pierLabelMode != PierLabelMode.None || _quayLabelMode != QuayLabelMode.None;
+        Invalidate(named ? SceneChanges.Structure | SceneChanges.Berths : SceneChanges.Berths);
     }
 
     private void OnViewStyleChanged(object? sender, EventArgs e) => ApplyViewStyle(_style.View);

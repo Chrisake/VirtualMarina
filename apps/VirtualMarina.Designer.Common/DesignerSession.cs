@@ -475,6 +475,22 @@ public sealed class DesignerSession : IDisposable
         Log.Add(Marina.BerthLabelMode == BerthLabelMode.None ? Strings.LogBerthLabelsHidden : Strings.LogBerthLabelsShown);
     }
 
+    /// <summary>Shows or hides the pier names, which is saved with the design.</summary>
+    public void TogglePierLabels()
+    {
+        Marina.PierLabelMode = Marina.PierLabelMode == PierLabelMode.None ? PierLabelMode.All : PierLabelMode.None;
+        MarkDirty();
+        Log.Add(Marina.PierLabelMode == PierLabelMode.None ? Strings.LogPierLabelsHidden : Strings.LogPierLabelsShown);
+    }
+
+    /// <summary>Shows or hides the quay names, which is saved with the design.</summary>
+    public void ToggleQuayLabels()
+    {
+        Marina.QuayLabelMode = Marina.QuayLabelMode == QuayLabelMode.None ? QuayLabelMode.All : QuayLabelMode.None;
+        MarkDirty();
+        Log.Add(Marina.QuayLabelMode == QuayLabelMode.None ? Strings.LogQuayLabelsHidden : Strings.LogQuayLabelsShown);
+    }
+
     /// <summary>Takes the mainland away, leaving the marina in open water. Undo brings it back.</summary>
     /// <returns>False when there was none.</returns>
     public bool RemoveShoreline()

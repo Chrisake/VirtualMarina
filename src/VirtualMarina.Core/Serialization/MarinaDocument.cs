@@ -84,6 +84,12 @@ public sealed class MarinaDocument
     /// <summary>Which berths show their name on the water.</summary>
     public BerthLabelMode BerthLabels { get; set; } = BerthLabelMode.None;
 
+    /// <summary>Which piers show their name along their deck.</summary>
+    public PierLabelMode PierLabels { get; set; } = PierLabelMode.None;
+
+    /// <summary>Which quays show their name on the ground.</summary>
+    public QuayLabelMode QuayLabels { get; set; } = QuayLabelMode.None;
+
     /// <summary>Where the camera should start, or null to use the automatic overview.</summary>
     public CameraPose? Camera { get; set; }
 
@@ -199,6 +205,8 @@ public sealed class MarinaDocument
         Layout = marina.GetLayout();
         Style = marina.Style.Clone();
         BerthLabels = marina.BerthLabelMode;
+        PierLabels = marina.PierLabelMode;
+        QuayLabels = marina.QuayLabelMode;
         Camera = includeCamera ? marina.Camera.DesiredPose : null;
         CameraPresets = includeCamera ? marina.CameraPresets.Where(preset => !preset.IsBuiltIn).ToArray() : Array.Empty<CameraPreset>();
         DisabledCameraPresets = includeCamera ? marina.DisabledCameraPresets.ToArray() : Array.Empty<string>();
@@ -243,6 +251,8 @@ public sealed class MarinaDocument
 
         marina.InitializeLayout(layout);
         marina.BerthLabelMode = BerthLabels;
+        marina.PierLabelMode = PierLabels;
+        marina.QuayLabelMode = QuayLabels;
         if (applyCamera)
         {
             marina.RestoreCameraPresets(CameraPresets, DisabledCameraPresets);
@@ -343,6 +353,8 @@ public sealed class MarinaDocument
             Layout = ReadLayout(dto.Layout, out var extras),
             Style = dto.Presentation?.ToStyle() ?? new MarinaStyle(),
             BerthLabels = dto.Presentation?.BerthLabels ?? BerthLabelMode.None,
+            PierLabels = dto.Presentation?.PierLabels ?? PierLabelMode.None,
+            QuayLabels = dto.Presentation?.QuayLabels ?? QuayLabelMode.None,
             Camera = dto.Camera is { } camera ? new CameraPose(camera.Target, camera.YawDegrees, camera.PitchDegrees, camera.Distance) : null,
             Designer = dto.Designer?.ToDomain(),
             ReferenceImage = dto.ReferenceImage?.ToDomain(),
@@ -523,7 +535,7 @@ public sealed class MarinaDocument
             SavedUtc = savedUtc,
             Marina = new MarinaDto { Name = Name, Description = Description, Extra = Restore("marina") },
             Layout = WriteLayout(stripOccupancy),
-            Presentation = PresentationDto.From(Style, BerthLabels),
+            Presentation = PresentationDto.From(this),
             Camera = Camera is { } pose
                 ? new CameraDto { Target = pose.Target, YawDegrees = pose.YawDegrees, PitchDegrees = pose.PitchDegrees, Distance = pose.Distance, Extra = Restore("camera") }
                 : null,

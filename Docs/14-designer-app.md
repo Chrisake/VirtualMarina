@@ -216,7 +216,7 @@ has **Open design…** and **Save design…** buttons on its Designer tab as a w
 | **File** | New, Open…, Open Recent, Save, Save As…, Reference Image…, Exit (desktop only) |
 | **Edit** | Undo, Redo, Cancel Drawing, Move Berths or Pier, Rename, Properties… (of the selected berth, pier or land area, or the marina's name) |
 | **View** | Top View (north up), Fit Marina, Fit Image, Activity Log |
-| **Marina** | Appearance (the Look panel), Cameras, Berth Labels |
+| **Marina** | Appearance (the Look panel), Cameras, Berth Labels, Pier Labels, Quay Labels |
 | **Help** | Shortcuts… (F1), About |
 
 **Properties…** follows the selection. With exactly one berth selected it shows everything the design says about that
