@@ -106,7 +106,12 @@ public class DesignerTextTests
         Assert.NotEmpty(DesignerText.CameraText(new MarinaVisualizer().Camera.Pose));
         Assert.Matches(@"^\d+\.\d+\.\d+$", DesignerText.Version(typeof(DesignerText)));
         Assert.StartsWith(Strings.AppName, DesignerText.Generator(typeof(DesignerText)), StringComparison.Ordinal);
-        Assert.Contains("Someone", DesignerText.About(typeof(DesignerText), "WebGL", "Someone", 2026), StringComparison.Ordinal);
+
+        var about = DesignerText.About(typeof(DesignerText), "WebGL", "Someone", 2026);
+        Assert.Equal(Strings.AppName, about.Name);
+        Assert.Contains(DesignerText.Version(typeof(DesignerText)), about.Version, StringComparison.Ordinal);
+        Assert.Contains(about.Details, detail => detail.Value == "WebGL");
+        Assert.Contains("2026 Someone", about.Copyright, StringComparison.Ordinal);
         Assert.Equal(Strings.Format(Strings.WindowTitle, Strings.UnsavedMarker, "x", Strings.AppName), DesignerText.WindowTitle(true, "x"));
     }
 

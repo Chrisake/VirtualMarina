@@ -19,6 +19,8 @@
   <ItemGroup>
     <!-- The executable's icon again, for the window: Windows Forms does not take it from the executable by itself. -->
     <EmbeddedResource Include="..\VirtualMarina.Designer.Common\designer.ico" LogicalName="designer.ico" />
+    <!-- The About box's picture: the Blazor designer's wwwroot/about.svg, drawn at its own size. -->
+    <EmbeddedResource Include="about.png" LogicalName="about.png" />
   </ItemGroup>
 
   <ItemGroup>

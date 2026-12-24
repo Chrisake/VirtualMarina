@@ -349,7 +349,7 @@
             case DesignerCommandId.BerthLabels: _session.ToggleBerthLabels(); break;
             case DesignerCommandId.PierLabels: _session.TogglePierLabels(); break;
             case DesignerCommandId.QuayLabels: _session.ToggleQuayLabels(); break;
-            case DesignerCommandId.Shortcuts: await _dialogs.ShowTextAsync(Strings.ShortcutsTitle, ShortcutHelp.Build(DesignerPlatform.Browser)); break;
+            case DesignerCommandId.Shortcuts: await _dialogs.ShowContentAsync(Strings.ShortcutsTitle, @<ShortcutList Sections="ShortcutHelp.Sections(DesignerPlatform.Browser)" />, "vm-modal--shortcuts"); break;
             case DesignerCommandId.About: await ShowAboutAsync(); break;
             case DesignerCommandId.Escape: Escape(); break;
             default: break;
@@ -449,6 +449,9 @@
 
     // ---- Help -----------------------------------------------------------------------------------
 
-    private Task ShowAboutAsync() =>
-        _dialogs.ShowTextAsync(Strings.AboutTitle, DesignerText.About(typeof(App), _rendererDescription ?? "WebGL", Author, DateTime.Now.Year));
+    private Task ShowAboutAsync()
+    {
+        var about = DesignerText.About(typeof(App), _rendererDescription ?? "WebGL", Author, DateTime.Now.Year);
+        return _dialogs.ShowContentAsync(Strings.AboutTitle, @<AboutContent About="about" />, "vm-modal--about");
+    }
 }

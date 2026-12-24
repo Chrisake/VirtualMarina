@@ -17,7 +17,7 @@ public partial class TranslationTests
         "TooltipSize", "TooltipBerthAndBoat", "OverlayMeters", "TreeDensity",
         "AppName", "WindowTitle", "UnsavedMarker", "StatusPointer", "LogEntry", "LogFailed", "WarnBody", "DialogOk",
         "ResetGlyph", "CameraGoToGlyph", "CameraDeleteGlyph", "Percent", "ValueMetersWhole", "ValueMeters", "ValueTimes",
-        "BerthFieldId",
+        "BerthFieldId", "AboutCopyright",
     };
 
     public static TheoryData<string> Projects()

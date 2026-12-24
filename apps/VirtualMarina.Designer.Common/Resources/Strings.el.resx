@@ -443,15 +443,23 @@
   <data name="AboutTitle">
     <value>Πληροφορίες</value>
   </data>
-  <data name="AboutBody" xml:space="preserve">
-    <value>{0}
-Έκδοση {1}
-
-Βιβλιοθήκη   VirtualMarina {2}
-Σχεδίαση 3D  {3}
-Περιβάλλον   {4}
-
-© {5} {6}</value>
+  <data name="AboutDescription">
+    <value>Σχεδιάστε τη μαρίνα σας υπό κλίμακα και δείτε την σε 3D.</value>
+  </data>
+  <data name="AboutVersion">
+    <value>Έκδοση {0}</value>
+  </data>
+  <data name="AboutLibrary">
+    <value>Βιβλιοθήκη</value>
+  </data>
+  <data name="AboutRenderer">
+    <value>Σχεδίαση 3D</value>
+  </data>
+  <data name="AboutRuntime">
+    <value>Περιβάλλον</value>
+  </data>
+  <data name="AboutCopyright">
+    <value>© {0} {1}</value>
   </data>
   <data name="ToolLook">
     <value>Εμφάνιση</value>
